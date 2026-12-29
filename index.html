@@ -121,6 +121,7 @@
     }
   }
   *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   html,body{height:100%}
   body{
     margin:0; background:var(--paper); color:var(--ink);
@@ -244,14 +245,6 @@
   @keyframes blink{0%,70%,100%{opacity:.25;transform:translateY(0)}35%{opacity:1;transform:translateY(-3px)}}
   @media (prefers-reduced-motion: reduce){.typing i{animation:none;opacity:.7}}
 
-  @media (max-width:520px){
-    .row{max-width:94%}
-    .chat-head{padding:10px 12px;gap:9px}
-    .avatar{width:38px;height:38px;font-size:19px;border-radius:10px}
-    .head-meta .status{white-space:normal;line-height:1.3;font-size:12px}
-    .lang-btn{padding:0 9px;font-size:13px}
-  }
-
   /* brief card */
   .brief{
     margin-top:8px;border:1px solid var(--gold);border-radius:var(--radius);
@@ -308,6 +301,42 @@
   }
   @media (prefers-color-scheme: dark){.search-btn{background:var(--gold);color:#171613!important}}
   .search-btn:hover{opacity:.88}
+  /* compact typography for phones and the small embedded panel (~360px) */
+  @media (max-width:640px){
+    body{font-size:14px;line-height:1.5}
+    .row{max-width:94%;gap:7px;margin-bottom:8px}
+    .messages{padding:12px 11px 6px;gap:2px}
+    .bubble{font-size:14px;line-height:1.5;padding:8px 11px;border-radius:9px}
+    .bot .bubble{border-top-left-radius:3px}
+    .user .bubble{border-top-right-radius:3px}
+    .bubble ul{padding-left:16px;margin:4px 0 1px}
+    .mini-avatar{width:24px;height:24px;font-size:12px;border-radius:7px}
+    .stamp{font-size:10px;margin-top:2px}
+    .day-line{font-size:11px;padding:1px 10px;margin-bottom:9px}
+    .chat-head{padding:9px 11px;gap:9px}
+    .avatar{width:36px;height:36px;font-size:18px;border-radius:10px}
+    .avatar::after{width:9px;height:9px}
+    .head-meta .name{font-size:16px}
+    .head-meta .status{white-space:normal;line-height:1.3;font-size:12px}
+    .head-actions{gap:6px}
+    .lang-btn{padding:0 8px;font-size:12.5px;min-height:34px;min-width:0;border-radius:8px}
+    .icon-btn{width:34px;min-width:34px;min-height:34px;border-radius:8px}
+    .icon-btn svg{width:15px;height:15px}
+    .typing{padding:10px 12px}
+    .composer{padding:9px 11px 6px}
+    .composer-row{gap:8px}
+    .composer textarea{font-size:16px;line-height:1.4;padding:9px 12px;min-height:42px;border-radius:10px}
+    .send-btn{width:42px;height:42px;border-radius:10px}
+    .send-btn svg{width:17px;height:17px}
+    .foot-line{font-size:11px;padding:6px 0 1px}
+    .brief .line{font-size:13px}
+    .brief-head{font-size:13px;padding:8px 12px}
+    .brief dl{padding:7px 12px 10px}
+    .brief-actions{padding:0 12px 12px}
+    .brief-actions button,.brief-actions a{min-height:36px;font-size:13px}
+    .search-btn{min-height:36px;padding:7px 13px;font-size:13px}
+  }
+
 </style>
 </head>
 <body>
@@ -336,7 +365,7 @@
       <div class="avatar" role="img" aria-label="Bonkiq chatbot by Bonkim Chakroborty">B</div>
       <div class="head-meta">
         <div class="name">Bonkiq<span class="sr-only"> — chatbot by Bonkim Chakroborty</span></div>
-        <div class="status" id="statusLine"><b>● Online</b> · সাধারণত সঙ্গে সঙ্গে উত্তর দেয়</div>
+        <div class="status" id="statusLine"><b>● Online</b> · সঙ্গে সঙ্গে উত্তর দেয়</div>
       </div>
       <div class="head-actions">
         <button class="lang-btn" id="langBtn" type="button" aria-label="Language / ভাষা">
@@ -378,7 +407,7 @@
 
   /* ---------------- copy ---------------- */
   var T = {
-    status:   {bn:"সাধারণত সঙ্গে সঙ্গে উত্তর দেয়", en:"Usually replies instantly"},
+    status:   {bn:"সঙ্গে সঙ্গে উত্তর দেয়", en:"Usually replies instantly"},
     placeholder:{bn:"Bonkiq-কে লিখুন…", en:"Message Bonkiq…"},
     today:    {bn:"আজ", en:"Today"},
     welcome: {
