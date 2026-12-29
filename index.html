@@ -583,7 +583,7 @@
     if(/[\u0980-\u09FF]/.test(text)) return "bn";
     var norm = normalizeBanglish(text);
     var tokens = norm.replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(Boolean);
-    var BL = {ami:1,apni:1,tumi:1,tomake:1,tomar:1,amar:1,apnar:1,apnake:1,chai:1,lagbe:1,hobe:1,koto:1,dam:1,ki:1,keno:1,kobe:1,kothay:1,kivabe:1,konta:1,kemon:1,valo:1,ache:1,nai:1,korbo:1,korbe:1,korte:1,korun:1,koro:1,korchi:1,bolo:1,bolun:1,bolbo:1,dao:1,dekhao:1,dekho:1,banate:1,banabo:1,baniyeche:1,banan:1,kisu:1,bujhcho:1,bujhe:1,bujhi:1,bujhte:1,erokom:1,sevabe:1,oivabe:1,ekrokom:1,kotha:1,bole:1,dekhba:1,sararat:1,aj:1,ajke:1,kalke:1,ekhon:1,ekta:1,ektu:1,onek:1,khub:1,sundor:1,bhai:1,vai:1,dada:1,apu:1,salam:1,allah:1,hafez:1,assalamu:1,alaikum:1,waalaikum:1,dhonnobad:1,accha:1,thik:1,gula:1,khoroch:1,somoy:1,koydin:1,kotodin:1,hazar:1,parba:1,parben:1,parbo:1,chaile:1,hocche:1,korche:1,achi:1,acho:1,achen:1,jani:1,bolte:1,shuni:1,dekhi:1,khobor:1,mojar:1,golpo:1,hasi:1,boyosh:1,shotkora:1,rajdhani:1,jogajog:1,oviggota:1,biswas:1,kom:1,beshi:1,taka:1,inbox:1,koren:1,diben:1,pabo:1,paben:1,lagbo:1,chao:1,bolcho:1,bolchen:1,korcho:1,asche:1,geche:1,hoye:1,hoyeche:1,dicchi:1,sahajjo:1,porashona:1,proshno:1,uttor:1,tarikh:1,baje:1,koyta:1,nam:1,malik:1,biday:1,shukriya:1,khabo:1,kheyecho:1,ghum:1,rat:1,sokal:1,cha:1,addah:1,adday:1,bondhu:1,manush:1,shikhiye:1,shikhte:1,likhe:1,likhun:1,poro:1,shuno:1,shunao:1,bolto:1,r:1,ar:1,tahole:1,seta:1,eta:1,ota:1,kichu:1,shob:1,sob:1,shudhu:1,age:1,pore:1,ekhane:1,okhane:1,kothao:1,ken:1,ke:1,kar:1,kake:1,jeta:1,jekhane:1,hoile:1,hole:1,gele:1,dile:1,nile:1,korle:1,bolle:1,lagle:1,thakle:1,achey:1,neya:1,deya:1,kora:1,bola:1,dekha:1,shona:1,jana:1,bujha:1,para:1,er:1,asbe:1,ashbe:1,dine:1,din:1,cholbe:1,moto:1,alada:1,kinte:1,dekhte:1,kajer:1,setar:1,ager:1,dite:1,percent:1};
+    var BL = {ami:1,apni:1,tumi:1,tomake:1,tomar:1,amar:1,apnar:1,apnake:1,chai:1,lagbe:1,hobe:1,koto:1,dam:1,ki:1,keno:1,kobe:1,kothay:1,kivabe:1,konta:1,kemon:1,valo:1,ache:1,nai:1,korbo:1,korbe:1,korte:1,korun:1,koro:1,korchi:1,bolo:1,bolun:1,bolbo:1,dao:1,dekhao:1,dekho:1,banate:1,banabo:1,baniyeche:1,banan:1,kisu:1,bujhcho:1,bujhe:1,bujhi:1,bujhte:1,erokom:1,sevabe:1,oivabe:1,ekrokom:1,kotha:1,bole:1,dekhba:1,sararat:1,aj:1,ajke:1,kalke:1,ekhon:1,ekta:1,ektu:1,onek:1,khub:1,sundor:1,bhai:1,vai:1,dada:1,apu:1,salam:1,allah:1,hafez:1,assalamu:1,alaikum:1,waalaikum:1,dhonnobad:1,accha:1,thik:1,gula:1,khoroch:1,somoy:1,koydin:1,kotodin:1,hazar:1,parba:1,parben:1,parbo:1,chaile:1,hocche:1,korche:1,achi:1,acho:1,achen:1,jani:1,bolte:1,shuni:1,dekhi:1,khobor:1,mojar:1,golpo:1,hasi:1,boyosh:1,shotkora:1,rajdhani:1,jogajog:1,oviggota:1,biswas:1,kom:1,beshi:1,taka:1,inbox:1,koren:1,diben:1,pabo:1,paben:1,lagbo:1,chao:1,bolcho:1,bolchen:1,korcho:1,asche:1,geche:1,hoye:1,hoyeche:1,dicchi:1,sahajjo:1,porashona:1,proshno:1,uttor:1,tarikh:1,baje:1,koyta:1,nam:1,malik:1,biday:1,shukriya:1,khabo:1,kheyecho:1,ghum:1,rat:1,sokal:1,cha:1,addah:1,adday:1,bondhu:1,manush:1,shikhiye:1,shikhte:1,likhe:1,likhun:1,poro:1,shuno:1,shunao:1,bolto:1,r:1,ar:1,tahole:1,seta:1,eta:1,ota:1,kichu:1,shob:1,sob:1,shudhu:1,age:1,pore:1,ekhane:1,okhane:1,kothao:1,ken:1,ke:1,kar:1,kake:1,jeta:1,jekhane:1,hoile:1,hole:1,gele:1,dile:1,nile:1,korle:1,bolle:1,lagle:1,thakle:1,achey:1,neya:1,deya:1,kora:1,bola:1,dekha:1,shona:1,jana:1,bujha:1,para:1,er:1,asbe:1,ashbe:1,dine:1,din:1,cholbe:1,moto:1,alada:1,kinte:1,dekhte:1,kajer:1,setar:1,ager:1,dite:1,percent:1,jabe:1,bosano:1,bosate:1,kore:1,lagano:1,jonno:1,sathe:1,theke:1,bolben:1,janaben:1,bujhiye:1,dekhiye:1,pathiye:1,diye:1,niye:1,rakhben:1,apnara:1,lekha:1};
     var EN = {the:1,how:1,what:1,when:1,where:1,why:1,can:1,could:1,please:1,want:1,need:1,make:1,build:1,price:1,cost:1,is:1,are:1,do:1,does:1,you:1,your:1,my:1,me:1,for:1,with:1,and:1,hello:1,hi:1,thanks:1,thank:1,much:1,many:1,long:1,who:1,which:1,tell:1,show:1,give:1};
     var bl=0, en=0, seen={};
     for(var i=0;i<tokens.length;i++){
@@ -832,7 +832,7 @@
     for(var i=0;i<order.length;i++){ if(!data[order[i]]) return order[i]; }
     return "phone";
   }
-  function startFlow(lang, introKey){
+  function startFlow(lang, introKey, introText){
     var data={};
     if(ctx.siteLabel) data.type=ctx.siteLabel[lang]||ctx.siteLabel.en;
     if(ctx.pages) data.pages=ctx.pages;
@@ -842,7 +842,7 @@
     var step=nextMissingStep(data);
     flow={step:step, lang:lang, data:data};
     ctx.topic="brief";
-    var intro = introKey ? tr(introKey,lang)+"\n\n" : "";
+    var intro = introText ? introText+"\n\n" : introKey ? tr(introKey,lang)+"\n\n" : "";
     var known = data.type && step!=="type"
       ? (lang==="en" ? "Great — a <strong>"+escapeHtml(data.type)+"</strong>. 🎯\n"
          : lang==="bl" ? "Darun — <strong>"+escapeHtml(data.type)+"</strong>. 🎯\n"
@@ -856,18 +856,48 @@
       flow=null; botSay(tr("cancelled",lang)); return true;
     }
     var isSkip = /skip|jani na|not sure|জানি না|পরে বলব|pore bolbo/i.test(t);
-    /* a price question mid-flow is a question, not flow data: answer it,
-       keep the current step, and resume the same question */
+    /* a short side question mid-brief ("r dam?", "payment?", "kotodine
+       hobe?") is a question, not flow data: answer it briefly, keep the
+       current step, and resume the same question. Real answers at their
+       own step (a budget amount, "1 soptahe", "online payment lagbe")
+       are still stored as flow data. */
     var nt=" "+normalizeBanglish(text).trim()+" ";
-    var priceQ = has(nt,["how much","koto hobe","koto lagbe","koto porbe","কত হবে","কত লাগবে"])
-      || (has(nt,["dam","price","khoroch","cost","দাম","খরচ"]) && has(nt,["koto","ki hobe","কত","কী হবে"]));
-    if(priceQ){
-      var priceNote = lang==="en"
-        ? "Good question — the price depends on the number of pages and the features you need, so I can't give an exact figure yet (and I won't invent one). Once this brief is complete, Bonkim will quote the exact price."
-        : lang==="bl"
-        ? "Valo proshno — dam ta page songkhya ar ki ki feature lagbe tar upor nirvor kore, tai ekhoni sothik dam bolte parbo na (banano dam o bolbo na). Brief ta sesh holei Bonkim sothik dam janiye deben."
-        : "ভালো প্রশ্ন — দামটা page সংখ্যা আর কী কী feature লাগবে তার ওপর নির্ভর করে, তাই এখনই সঠিক দাম বলতে পারব না (বানানো দামও বলব না)। Brief-টা শেষ হলেই Bonkim সঠিক দাম জানিয়ে দেবেন।";
-      botSay(priceNote+"\n\n"+questionForStep(flow.step,lang));
+    var trimmedFlow=normalizeBanglish(text).trim().replace(/[!?.।,]+$/,"").trim();
+    var wordCount=trimmedFlow.split(/\s+/).filter(Boolean).length;
+    var qLike = text.indexOf("?")>-1
+      || has(nt,[" koto "," kivabe "," kobe "," ki hobe"," ache"," pabo"," dekhao"," dekhte","কত","কীভাবে","কবে","আছে","পাব","দেখাও","দেখতে"]);
+    var shortQ = wordCount<=3;
+    var budgetAnswerLike = flow.step==="budget"
+      && (/[0-9০-৯]/.test(text) || has(nt,["kom","majhari","majhamajhi","beshi","hazar","lakh","taka","কম","মাঝারি","হাজার","লক্ষ","টাকা"]));
+    var timelineAnswerLike = flow.step==="timeline"
+      && (/[0-9০-৯]/.test(text) || has(nt,["soptaho","soptahe","mashe","mase","tara nai","সপ্তাহ","মাসে","তাড়া নেই"]));
+    var featuresAnswerLike = flow.step==="features" && text.indexOf("?")===-1
+      && has(nt,["lagbe","chai","add korte","bosate","লাগবে","চাই"]);
+    var sideTopic=null;
+    if(has(nt,["kobe theke kaj shuru","kaj shuru hobe kobe","order korle kobe","kobe kaj shuru","shuru hobe kobe","when will you start","when can you start","কবে থেকে কাজ শুরু","কাজ শুরু হবে কবে"])){
+      sideTopic="start";
+    } else if(has(nt,["payment","bkash","nagad","advance","পেমেন্ট","বিকাশ","নগদ","অগ্রিম"])
+        && (qLike || (shortQ && flow.step!=="features")) && !featuresAnswerLike){
+      sideTopic="payment";
+    } else if(!budgetAnswerLike
+        && ((has(nt,["dam","price","khoroch","cost","charge","দাম","খরচ"]) && (qLike || shortQ))
+          || has(nt,["how much","koto hobe","koto lagbe","koto porbe","কত হবে","কত লাগবে"])
+          || /^(r|ar)?\s*koto$/.test(trimmedFlow))){
+      sideTopic="price";
+    } else if(has(nt,["support","maintenance","সাপোর্ট","মেইনটেন্যান্স"])
+        && (qLike || (shortQ && flow.step!=="features")) && !featuresAnswerLike){
+      sideTopic="support";
+    } else if(!timelineAnswerLike
+        && has(nt,["kotodin","koydin","delivery","kobe pabo","kobe hobe","somoy lagbe","কতদিন","কয়দিন","কবে পাব","সময় লাগবে"])
+        && (qLike || shortQ)){
+      sideTopic="delivery";
+    } else if(has(nt,["portfolio","sample","ager kaj","kaj dekhao","kaj dekhte","পোর্টফোলিও","নমুনা","আগের কাজ"])
+        && (qLike || (shortQ && flow.step!=="type"))
+        && !(flow.step==="type" && has(nt,["website","site","ওয়েবসাইট","সাইট"]))){
+      sideTopic="portfolio";
+    }
+    if(sideTopic){
+      botSay(flowSideAnswer(sideTopic,lang)+"\n\n"+questionForStep(flow.step,lang));
       return true;
     }
     switch(flow.step){
@@ -979,15 +1009,15 @@
     return false;
   }
   var SITE_TYPES=[
-    ["ecommerce",{en:"E-commerce / Online Shop",bl:"E-commerce / Online Shop",bn:"E-commerce / অনলাইন শপ"},["ecommerce","e-commerce","online shop","woocommerce","dokan","shop banate","shop er website","store banate","product sell","sell korbo","bikri korbo"]],
+    ["ecommerce",{en:"E-commerce / Online Shop",bl:"E-commerce / Online Shop",bn:"E-commerce / অনলাইন শপ"},["ecommerce","e-commerce","online shop","woocommerce","dokan","shop banate","shop er website","store banate","product sell","sell korbo","bikri korbo","দোকান","অনলাইন শপ","অনলাইন দোকান"]],
     ["landing",{en:"Landing Page",bl:"Landing Page",bn:"Landing Page"},["landing"]],
     ["portfolio",{en:"Portfolio Website",bl:"Portfolio Website",bn:"Portfolio Website"},["portfolio website","portfolio site","amar portfolio","personal website","nijer website"]],
-    ["restaurant",{en:"Restaurant Website",bl:"Restaurant Website",bn:"Restaurant Website"},["restaurant","resturent","hotel website","cafe"]],
-    ["education",{en:"Education / School Website",bl:"Education / School Website",bn:"Education / School Website"},["school","college","madrasa","coaching","education","shikkha"]],
-    ["blog",{en:"Blog Website",bl:"Blog Website",bn:"Blog Website"},["blog","blogging"]],
-    ["news",{en:"News Portal",bl:"News Portal",bn:"News Portal"},["news portal","news website","khoborer website","patrika"]],
-    ["clinic",{en:"Clinic / Hospital Website",bl:"Clinic / Hospital Website",bn:"Clinic / Hospital Website"},["hospital","clinic","doctor","chamber"]],
-    ["business",{en:"Business Website",bl:"Business Website",bn:"Business Website"},["business website","company website","corporate","agency website","firm er website","business er jonno","companyr jonno"]]
+    ["restaurant",{en:"Restaurant Website",bl:"Restaurant Website",bn:"Restaurant Website"},["restaurant","resturent","hotel website","cafe","রেস্টুরেন্ট","রেস্তোরাঁ"]],
+    ["education",{en:"Education / School Website",bl:"Education / School Website",bn:"Education / School Website"},["school","college","madrasa","coaching","education","shikkha","স্কুল","কলেজ","মাদ্রাসা"]],
+    ["blog",{en:"Blog Website",bl:"Blog Website",bn:"Blog Website"},["blog","blogging","ব্লগ"]],
+    ["news",{en:"News Portal",bl:"News Portal",bn:"News Portal"},["news portal","news website","khoborer website","patrika","নিউজ","সংবাদ"]],
+    ["clinic",{en:"Clinic / Hospital Website",bl:"Clinic / Hospital Website",bn:"Clinic / Hospital Website"},["hospital","clinic","doctor","chamber","হাসপাতাল","ক্লিনিক"]],
+    ["business",{en:"Business Website",bl:"Business Website",bn:"Business Website"},["business website","company website","corporate","agency website","firm er website","business er jonno","companyr jonno","ব্যবসা","কোম্পানি"]]
   ];
   function detectSiteType(t){
     for(var i=0;i<SITE_TYPES.length;i++){
@@ -1101,6 +1131,73 @@
     if(lang==="en") return "Yes — support continues <strong>after launch</strong>. After delivery, if something breaks or you need a small change, you can reach Bonkim for <strong>bug fixing and maintenance</strong>. And with WordPress/Elementor builds, you'll be shown how to update text and photos yourself.\n\nIs this about a site Bonkim built, or an existing site you need help with?";
     if(lang==="bl") return "Ha — launch/deliveryr poreo <strong>support paben</strong>. Kichu vangle ba choto change lagle Bonkim er kache <strong>bug fix ar maintenance</strong> paben. WordPress/Elementor site hole lekha-chobi nije update korao dekhiye deya hoy.\n\nEta ki Bonkim er banano site niye, naki ekhonkar onno site er sahajjo lagbe?";
     return "হ্যাঁ — launch/delivery-র পরেও <strong>support পাবেন</strong>। কিছু ভাঙলে বা ছোট change লাগলে Bonkim-এর কাছে <strong>bug fix আর maintenance</strong> পাবেন। WordPress/Elementor সাইট হলে লেখা-ছবি নিজে আপডেট করাও দেখিয়ে দেওয়া হয়।\n\nএটা কি Bonkim-এর বানানো সাইট নিয়ে, নাকি এখনকার অন্য সাইটের সাহায্য লাগবে?";
+  }
+  function securityAnswer(lang){
+    if(lang==="en") return "Good thinking — security matters. No website can honestly be promised 100% hack-proof, and I won't pretend otherwise. What keeps a site safer is basic good practice: keeping WordPress and plugins updated, a strong unique password, and regular backups so the site can be restored if something goes wrong.\nIf a problem does happen, Bonkim offers <strong>bug fixing and maintenance</strong> help. The exact support arrangement is confirmed in the quote — mention security in the brief so it's covered from the start.";
+    if(lang==="bl") return "Valo vebechen — security joruri. Kono website kei sotti kore 100% hack-proof guarantee deya jay na, ami seta bolbo o na. Site nirapod rakhe basic valo ovvas: WordPress/plugin update rakha, shokto alada password, ar niyomito backup — jate somossa hole site firiye ana jay.\nSomossa hole Bonkim er <strong>bug fix ar maintenance</strong> sahajjo paben. Sothik support bebostha quote ei confirm hobe — brief e securityr kotha ullekh korun, jate shuru thekei thake.";
+    return "ভালো ভেবেছেন — security জরুরি। কোনো ওয়েবসাইটকেই সত্যি করে ১০০% hack-proof guarantee দেওয়া যায় না, আমি সেটা বলবও না। সাইট নিরাপদ রাখে basic ভালো অভ্যাস: WordPress/plugin আপডেট রাখা, শক্ত আলাদা password, আর নিয়মিত backup — যাতে সমস্যা হলে সাইট ফিরিয়ে আনা যায়।\nসমস্যা হলে Bonkim-এর <strong>bug fix আর maintenance</strong> সাহায্য পাবেন। সঠিক support ব্যবস্থা quote-এই confirm হবে — brief-এ security-র কথা উল্লেখ করুন, যাতে শুরু থেকেই থাকে।";
+  }
+  function logoAnswer(lang){
+    if(lang==="en") return "Honest answer: <strong>logo design isn't one of Bonkim's listed core services</strong> — his work is websites: business sites, WordPress, WooCommerce, landing pages, redesign, bug fixing and Figma to HTML.\nIf you need a logo along with the website, note it in the brief and Bonkim will confirm whether he can help with it. Shall I start the brief?";
+    if(lang==="bl") return "Sotti kotha bolchi: <strong>logo design Bonkim er listed core service gulor modhye nai</strong> — tar kaj website niye: business site, WordPress, WooCommerce, landing page, redesign, bug fix ar Figma to HTML.\nWebsite er sathe logo lagle brief e ullekh korun, Bonkim confirm korben tini eta niye sahajjo korte parben kina. Brief ta shuru kori?";
+    return "সত্যি কথা বলছি: <strong>logo design Bonkim-এর listed core service-গুলোর মধ্যে নেই</strong> — তাঁর কাজ ওয়েবসাইট নিয়ে: business site, WordPress, WooCommerce, landing page, redesign, bug fix আর Figma to HTML।\nওয়েবসাইটের সঙ্গে logo লাগলে brief-এ উল্লেখ করুন, Bonkim confirm করবেন তিনি এটা নিয়ে সাহায্য করতে পারবেন কিনা। Brief-টা শুরু করি?";
+  }
+  function contentAnswer(lang){
+    if(lang==="en") return "Usually the website's <strong>text and photos come from you</strong> — you know your business best, and that keeps the site accurate.\nIf writing the content is difficult, note what you need in the brief and Bonkim will confirm what help is possible before quoting. Shall I prepare the brief?";
+    if(lang==="bl") return "Sadharonoto website er <strong>lekha ar chobi apnar kach thekei ashe</strong> — apnar business apni e sobcheye valo janen, tate site ta sothik thake.\nContent lekha kothin hole ki ki lagbe brief e ullekh korun, quote er age Bonkim confirm korben ki sahajjo somvob. Brief ta toiri kore dei?";
+    return "সাধারণত ওয়েবসাইটের <strong>লেখা আর ছবি আপনার কাছ থেকেই আসে</strong> — আপনার business আপনি সবচেয়ে ভালো জানেন, তাতে সাইটটা সঠিক থাকে।\nContent লেখা কঠিন হলে কী কী লাগবে brief-এ উল্লেখ করুন, quote-এর আগে Bonkim confirm করবেন কী সাহায্য সম্ভব। Brief-টা তৈরি করে দিই?";
+  }
+  function orderStartAnswer(lang){
+    var intro = lang==="en"
+      ? "I can't honestly promise an exact start date before Bonkim sees the requirement — the start timing is confirmed by Bonkim together with the quote, so there are no surprises."
+      : lang==="bl"
+      ? "Requirement na dekhe kaj shurur nirdishto tarikh ami sotti kore promise korte parbo na — shurur somoy ta Bonkim quote er sathei confirm korben, jate pore obak howar kichu na thake."
+      : "Requirement না দেখে কাজ শুরুর নির্দিষ্ট তারিখ আমি সত্যি করে promise করতে পারব না — শুরুর সময়টা Bonkim quote-এর সঙ্গেই confirm করবেন, যাতে পরে অবাক হওয়ার কিছু না থাকে।";
+    return intro+"\n\n"+processAnswer(lang);
+  }
+  /* brief side-question answers: short, honest, then the flow resumes */
+  function flowSideAnswer(topic, lang){
+    if(topic==="price"){
+      return lang==="en"
+        ? "Good question — the price depends on the number of pages and the features you need, so I can't give an exact figure yet (and I won't invent one). Once this brief is complete, Bonkim will quote the exact price."
+        : lang==="bl"
+        ? "Valo proshno — dam ta page songkhya ar ki ki feature lagbe tar upor nirvor kore, tai ekhoni sothik dam bolte parbo na (banano dam o bolbo na). Brief ta sesh holei Bonkim sothik dam janiye deben."
+        : "ভালো প্রশ্ন — দামটা page সংখ্যা আর কী কী feature লাগবে তার ওপর নির্ভর করে, তাই এখনই সঠিক দাম বলতে পারব না (বানানো দামও বলব না)। Brief-টা শেষ হলেই Bonkim সঠিক দাম জানিয়ে দেবেন।";
+    }
+    if(topic==="payment"){
+      return lang==="en"
+        ? "Payment is kept simple: <strong>bKash, Nagad or bank transfer</strong> — usually part in advance to start, the rest on delivery. Bonkim confirms the exact arrangement with the quote."
+        : lang==="bl"
+        ? "Payment sohoj rakha hoy: <strong>bKash, Nagad ba bank transfer</strong> — sadharonoto shurute ek ongsho advance, baki ta delivery te. Sothik bebostha Bonkim quote er sathei confirm korben."
+        : "Payment সহজ রাখা হয়: <strong>bKash, Nagad বা bank transfer</strong> — সাধারণত শুরুতে এক অংশ advance, বাকিটা delivery-তে। সঠিক ব্যবস্থা Bonkim quote-এর সঙ্গেই confirm করবেন।";
+    }
+    if(topic==="delivery"){
+      return lang==="en"
+        ? "Timing depends on the site's size — a landing page is usually a few days, bigger sites and shops take longer. Bonkim confirms the exact timeline with the quote once this brief is done."
+        : lang==="bl"
+        ? "Somoy ta site er akarer upor nirvor kore — landing page sadharonoto olpo koyek din, boro site ar shop e ektu beshi somoy lage. Brief ta sesh hole Bonkim quote er sathe sothik somoy confirm korben."
+        : "সময়টা সাইটের আকারের ওপর নির্ভর করে — landing page সাধারণত অল্প কয়েক দিন, বড় সাইট আর শপে একটু বেশি সময় লাগে। Brief-টা শেষ হলে Bonkim quote-এর সঙ্গে সঠিক সময় confirm করবেন।";
+    }
+    if(topic==="support"){
+      return lang==="en"
+        ? "Yes — after delivery, <strong>bug fixing and maintenance</strong> help is available if something breaks or a small change is needed. The exact arrangement is confirmed in the quote."
+        : lang==="bl"
+        ? "Ha — deliveryr pore kichu vangle ba choto change lagle <strong>bug fix ar maintenance</strong> sahajjo paben. Sothik bebostha quote ei confirm hobe."
+        : "হ্যাঁ — delivery-র পরে কিছু ভাঙলে বা ছোট change লাগলে <strong>bug fix আর maintenance</strong> সাহায্য পাবেন। সঠিক ব্যবস্থা quote-এই confirm হবে।";
+    }
+    if(topic==="portfolio"){
+      return lang==="en"
+        ? "You can see Bonkim's work at <a href=\"https://bonkim.digital\" target=\"_blank\" rel=\"noopener\">bonkim.digital</a> — then come back and we'll finish this brief. 😊"
+        : lang==="bl"
+        ? "Bonkim er kaj dekhte parben <a href=\"https://bonkim.digital\" target=\"_blank\" rel=\"noopener\">bonkim.digital</a> e — tarpor fire eshe brief ta sesh kori. 😊"
+        : "Bonkim-এর কাজ দেখতে পারবেন <a href=\"https://bonkim.digital\" target=\"_blank\" rel=\"noopener\">bonkim.digital</a>-এ — তারপর ফিরে এসে brief-টা শেষ করি। 😊";
+    }
+    /* start */
+    return lang==="en"
+      ? "Work starts after the brief and quote are agreed — Bonkim confirms the exact start timing with the quote, so I won't invent a date here."
+      : lang==="bl"
+      ? "Brief ar quote thik holei kaj shuru hoy — shurur sothik somoy Bonkim quote er sathe confirm korben, tai ami ekhane banano tarikh bolbo na."
+      : "Brief আর quote ঠিক হলেই কাজ শুরু হয় — শুরুর সঠিক সময় Bonkim quote-এর সঙ্গে confirm করবেন, তাই আমি এখানে বানানো তারিখ বলব না।";
   }
   function deliveryAnswer(lang, urgent){
     var base=tr("delivery",lang);
@@ -1863,12 +1960,23 @@
     if(idAns){ sayTopic("identity",idAns,lang); return; }
 
     // name / budget statements — remember and respond like a person
-    if(/(amar nam|my name is|আমার নাম)/i.test(text) && ctx.name && trimmed.split(/\s+/).length<=6){
-      sayTopic("smalltalk",
-        lang==="en" ? "Nice to meet you, <strong>"+escapeHtml(ctx.name)+"</strong>! 😊 How can Bonkiq help you today?"
-        : lang==="bl" ? "Porichito hoye valo laglo, <strong>"+escapeHtml(ctx.name)+"</strong>! 😊 Aj Bonkiq kivabe sahajjo korte pare?"
-        : "পরিচিত হয়ে ভালো লাগল, <strong>"+escapeHtml(ctx.name)+"</strong>! 😊 আজ Bonkiq কীভাবে সাহায্য করতে পারে?",lang);
-      return;
+    // name statements — greet by name; if the same message also asks for
+    // a website, greet AND start the brief instead of ignoring the need
+    if(/(amar nam|my name is|আমার নাম)/i.test(text) && ctx.name){
+      var greetByName =
+        lang==="en" ? "Nice to meet you, <strong>"+escapeHtml(ctx.name)+"</strong>! 😊"
+        : lang==="bl" ? "Porichito hoye valo laglo, <strong>"+escapeHtml(ctx.name)+"</strong>! 😊"
+        : "পরিচিত হয়ে ভালো লাগল, <strong>"+escapeHtml(ctx.name)+"</strong>! 😊";
+      var wantsSiteWithName = has(t,["website lagbe","site lagbe","website chai","site chai","website banate","site banate","website banabo","site banabo","ওয়েবসাইট লাগবে","ওয়েবসাইট চাই","ওয়েবসাইট বানাতে","ওয়েবসাইট বানাব"])
+        || (has(t,["website","site","ওয়েবসাইট","সাইট"]) && has(t,["lagbe","chai","banate","banabo","need","want","লাগবে","চাই","বানাতে","বানাব"]));
+      if(wantsSiteWithName){ startFlow(lang,null,greetByName); return; }
+      if(trimmed.split(/\s+/).length<=6){
+        sayTopic("smalltalk", greetByName +
+          (lang==="en" ? " How can Bonkiq help you today?"
+           : lang==="bl" ? " Aj Bonkiq kivabe sahajjo korte pare?"
+           : " আজ Bonkiq কীভাবে সাহায্য করতে পারে?"),lang);
+        return;
+      }
     }
     if(has(t,["budget"]) && ctx.budget && !has(t,["banate","banabo","website chai","order"])){
       sayTopic("price",
@@ -1975,14 +2083,32 @@
        && !has(t,["seo ki","what is seo","seo mane"])){
       sayTopic("seo",seoSpeedAnswer(lang,"seo"),lang); pending="brief"; pendingLang=lang; return;
     }
+    // security / hacking worries get an honest answer (before the
+    // why-choose "guarantee" match can steal them)
+    if(hasFuzzy(t,["security","সিকিউরিটি"]) || has(t,["hack","হ্যাক","surakkha","নিরাপত্তা","malware","site safe","website safe","hack hole"])){
+      sayTopic("security",securityAnswer(lang),lang); pending="brief"; pendingLang=lang; return;
+    }
     if(has(t,["keno apni","keno bonkim","why choose","why you","apnakei keno","oviggota","experience","biswas korbo","trust","guarantee","কেন আপনি","অভিজ্ঞতা","বিশ্বাস","গ্যারান্টি","previous work quality"])){
       sayTopic("why",whyAnswer(lang),lang); return;
+    }
+    // "order now, when does work start?" — process flow, no invented date
+    if(has(t,["kobe theke kaj shuru","kaj shuru hobe kobe","order korle kobe","order korle kaj","kobe kaj shuru","shuru hobe kobe","when will you start","when can you start","when does work start","কবে থেকে কাজ শুরু","অর্ডার করলে কবে","কাজ শুরু হবে কবে"])){
+      sayTopic("process",orderStartAnswer(lang),lang); pending="brief"; pendingLang=lang; return;
     }
     if(has(t,["kivabe order","order kivabe","kaj shuru kivabe","process ki","kivabe shuru","how to order","how does it work","কীভাবে অর্ডার","কাজ শুরু কীভাবে","প্রসেস"])){
       sayTopic("process",processAnswer(lang),lang); pending="brief"; pendingLang=lang; return;
     }
     if(has(t,["ki ki lagbe","ki lagbe website","lagbe ki ki","requirements","what do you need","কী কী লাগবে","কি কি লাগবে","logo lagbe","chobi lagbe","content lagbe"])){
       sayTopic("requirements",requirementsAnswer(lang),lang); pending="brief"; pendingLang=lang; return;
+    }
+    // logo / content: honest scope answers (after requirements, so
+    // "logo lagbe" / "content lagbe" keep the requirements answer)
+    if(has(t,["logo design","logo baniye","logo kore","logo banate","লোগো ডিজাইন","লোগো বানিয়ে","লোগো করে"])
+       || (hasFuzzy(t,["logo","লোগো"]) && has(t,["diben","parben","chai","design","দেবেন","পারবেন"]))){
+      sayTopic("logo",logoAnswer(lang),lang); pending="brief"; pendingLang=lang; return;
+    }
+    if(has(t,["content lekha","content likhe","content ki","content diben","lekha likhe","lekha ki","lekha diben","apnara likhe","likhe diben","content writing","write the content","লেখা লিখে","লেখা কি","কনটেন্ট লেখা","কনটেন্ট কি"])){
+      sayTopic("content",contentAnswer(lang),lang); pending="brief"; pendingLang=lang; return;
     }
     if(has(t,["slow","site slow","website slow","speed barano","speed kom","সাইট স্লো","স্পিড"]) && !has(t,["speed of light","alor goti"])){
       sayTopic("speed",seoSpeedAnswer(lang,"speed"),lang); pending="brief"; pendingLang=lang; return;
@@ -2024,23 +2150,26 @@
       sayTopic("delivery",deliveryAnswer(lang,urgentQ),lang); pending="brief"; pendingLang=lang; return;
     }
 
+    // redesign wins over generic WordPress / e-commerce / landing
+    // answers; redesign + price still gets the price answer
+    if(hasFuzzy(t,["redesign","রিডিজাইন"]) || has(t,["রি-ডিজাইন","নতুন রূপ","purono site","purono website","পুরনো সাইট","পুরনো ওয়েবসাইট","site notun korte","website notun"])){
+      if(has(t,["koto","dam","khoroch","how much","price","cost","কত","দাম","খরচ"])){ sayTopic("price",priceAnswer(lang),lang); pending="brief"; pendingLang=lang; return; }
+      sayTopic("redesign",tr("redesign",lang),lang); pending="brief"; pendingLang=lang; return;
+    }
     if(hasFuzzy(t,["woocommerce","ecommerce","অনলাইন শপ"]) || has(t,["e-commerce","e commerce","online shop","ই-কমার্স","shop banate","dokaner website"])){
-      if(has(t,["koto","dam","khoroch","how much","price","cost"])){ sayTopic("price",priceAnswer(lang),lang); pending="brief"; pendingLang=lang; return; }
-      if(has(t,["banate chai","lagbe","banabo","order","chai"]) && !has(t,["koto","dam","khoroch"])){ startFlow(lang); return; }
+      if(has(t,["koto","dam","khoroch","how much","price","cost","কত","দাম","খরচ"])){ sayTopic("price",priceAnswer(lang),lang); pending="brief"; pendingLang=lang; return; }
+      if(has(t,["banate chai","lagbe","banabo","order","chai","বানাতে চাই","লাগবে","বানাব","চাই"]) && !has(t,["koto","dam","khoroch","কত","দাম","খরচ"])){ startFlow(lang); return; }
       sayTopic("ecommerce",tr("ecommerce",lang),lang); pending="brief"; pendingLang=lang; return;
     }
     if(hasFuzzy(t,["wordpress","elementor","ওয়ার্ডপ্রেস"])){
-      if(has(t,["koto","dam","khoroch","how much","price","cost"])){ sayTopic("price",priceAnswer(lang),lang); pending="brief"; pendingLang=lang; return; }
-      if(has(t,["banate chai","website lagbe","site lagbe","banabo"]) && !has(t,["koto","dam","khoroch"])){ startFlow(lang); return; }
+      if(has(t,["koto","dam","khoroch","how much","price","cost","কত","দাম","খরচ"])){ sayTopic("price",priceAnswer(lang),lang); pending="brief"; pendingLang=lang; return; }
+      if(has(t,["banate chai","website lagbe","site lagbe","banabo","বানাতে চাই","ওয়েবসাইট লাগবে","সাইট লাগবে","বানাব"]) && !has(t,["koto","dam","khoroch","কত","দাম","খরচ"])){ startFlow(lang); return; }
       sayTopic("wordpress",tr("wordpress",lang),lang); pending="brief"; pendingLang=lang; return;
     }
     if(hasFuzzy(t,["landing","ল্যান্ডিং"])){
-      if(has(t,["koto","dam","khoroch","how much","price","cost"])){ sayTopic("price",priceAnswer(lang),lang); pending="brief"; pendingLang=lang; return; }
-      if(has(t,["banate chai","lagbe","banabo"]) && !has(t,["koto","dam","khoroch"])){ startFlow(lang); return; }
+      if(has(t,["koto","dam","khoroch","how much","price","cost","কত","দাম","খরচ"])){ sayTopic("price",priceAnswer(lang),lang); pending="brief"; pendingLang=lang; return; }
+      if(has(t,["banate chai","lagbe","banabo","বানাতে চাই","লাগবে","বানাব"]) && !has(t,["koto","dam","khoroch","কত","দাম","খরচ"])){ startFlow(lang); return; }
       sayTopic("landing",tr("landing",lang),lang); pending="brief"; pendingLang=lang; return;
-    }
-    if(hasFuzzy(t,["redesign","রিডিজাইন"]) || has(t,["রি-ডিজাইন","নতুন রূপ","purono site","purono website","পুরনো সাইট","পুরনো ওয়েবসাইট","site notun korte","website notun"])){
-      sayTopic("redesign",tr("redesign",lang),lang); pending="brief"; pendingLang=lang; return;
     }
     if(hasFuzzy(t,["bug","error","বাগ"]) || has(t,["সমস্যা","somossa","fix","ঠিক করা","কাজ করছে না","kaj kore na","kaj korche na","ভেঙে","site kaj kore na","button kaj kore na"])){
       sayTopic("bugfix",tr("bugfix",lang),lang); return;
@@ -2049,6 +2178,15 @@
       sayTopic("maintenance",tr("maintenance",lang),lang); return;
     }
     if(hasFuzzy(t,["figma","ফিগমা"])){
+      // design already ready ("figma design ache...") — acknowledge it
+      // and offer the brief instead of asking whether it's ready
+      if(has(t,["design ache","design ase","design ready","design toiri","figma ache","figma file ache","ready design","html kore dite","html kore den","html kore diben","ডিজাইন আছে","ডিজাইন তৈরি"])){
+        sayTopic("figma",
+          lang==="en" ? "Great — since your <strong>Figma design is ready</strong>, Bonkim can turn it into pixel-perfect, responsive HTML/CSS code. 🎯\nShall I prepare a quick brief? Mention the design link or file there, and he'll quote the price and timeline."
+          : lang==="bl" ? "Darun — apnar <strong>Figma design ready ache</strong>, Bonkim seta pixel-perfect, responsive HTML/CSS code e rup dite parben. 🎯\nAmi ki choto ekta brief toiri kore dei? Sekhane design er link ba file er kotha bolun, tini dam ar somoy janiye deben."
+          : "দারুণ — আপনার <strong>Figma ডিজাইন তৈরি আছে</strong>, Bonkim সেটা pixel-perfect, responsive HTML/CSS code-এ রূপ দিতে পারবেন। 🎯\nআমি কি ছোট্ট একটা brief তৈরি করে দিই? সেখানে ডিজাইনের link বা file-এর কথা বলুন, তিনি দাম আর সময় জানিয়ে দেবেন।",lang);
+        pending="brief"; pendingLang=lang; return;
+      }
       sayTopic("figma",tr("figma",lang),lang); pending="brief"; pendingLang=lang; return;
     }
     if(hasFuzzy(t,["price","cost","charge","budget","দাম","খরচ"]) || has(t,["কত টাকা","koto taka","dam","khoroch","koto lagbe","koto porbe","rate koto","বাজেট","how much","dam koto","khoroch koto"])){
