@@ -520,6 +520,16 @@
       en:"Perfect. Last one — <strong>which features</strong> do you need? For example: online payment, a contact / booking form, a blog section — or just a basic website.",
       bl:"Thik ache. Shesh proshno — <strong>ki ki feature</strong> lagbe? Jemon: Online payment, Contact / Booking form, Blog section — othoba shudhu basic website holei cholbe kina likhun."
     },
+    askBudget:{
+      bn:"আরেকটা ছোট্ট বিষয় — আপনার <strong>budget</strong> সম্পর্কে কোনো ধারণা আছে? যেমন: “কম budget”, “মাঝারি”, বা নির্দিষ্ট অঙ্ক। না থাকলে “জানি না” বা “skip” লিখুন — Bonkim সঠিক দাম জানিয়ে দেবেন।",
+      en:"One more small thing — do you have a <strong>budget</strong> in mind? For example: “low budget”, “medium”, or a specific amount. If not, type “not sure” or “skip” — Bonkim will quote an exact price.",
+      bl:"Arekta chotto bishoy — apnar <strong>budget</strong> niye kono dharona ache? Jemon: “kom budget”, “majhari”, ba nirdishto ongko. Na thakle “jani na” ba “skip” likhun — Bonkim sothik dam janiye deben."
+    },
+    askTimeline:{
+      bn:"আর ওয়েবসাইটটা <strong>কতদিনের মধ্যে</strong> লাগবে? যেমন: “১ সপ্তাহে”, “১ মাসে”, বা “তাড়া নেই”। (না চাইলে “skip” লিখুন)",
+      en:"And <strong>when do you need</strong> the website? For example: “within a week”, “within a month”, or “no rush”. (Or type “skip”)",
+      bl:"Ar website ta <strong>kotodiner modhye</strong> lagbe? Jemon: “1 soptahe”, “1 mase”, ba “tara nai”. (Na chaile “skip” likhun)"
+    },
     askName:{
       bn:"প্রায় হয়ে গেছে! আপনার <strong>নামটা</strong> বলবেন? তাহলে brief-টা আপনার নামেই সাজিয়ে দেব। (না চাইলে “skip” লিখুন)",
       en:"Almost done! May I have <strong>your name</strong>? I'll put it on the brief. (Or type “skip”)",
@@ -558,6 +568,8 @@
       type:{bn:"ওয়েবসাইটের ধরন", en:"Website type", bl:"Website er dhoron"},
       pages:{bn:"Page সংখ্যা", en:"Pages", bl:"Page songkhya"},
       features:{bn:"Feature", en:"Features", bl:"Feature"},
+      budget:{bn:"Budget", en:"Budget", bl:"Budget"},
+      timeline:{bn:"কতদিনে লাগবে", en:"Timeline", bl:"Kotodine lagbe"},
       name:{bn:"নাম", en:"Name", bl:"Nam"},
       phone:{bn:"মোবাইল / WhatsApp", en:"Mobile / WhatsApp", bl:"Mobile / WhatsApp"}
     },
@@ -568,10 +580,20 @@
   /* ---------------- language detection ---------------- */
   function detectLang(text){
     if(/[\u0980-\u09FF]/.test(text)) return "bn";
-    var t = " " + text.toLowerCase() + " ";
-    var blWords = [" chai"," koto"," banate"," banabo"," dam"," ki ki"," ache"," hobe"," lagbe"," dekhao"," bolun"," kemon"," dhonnobad"," jogajog"," bujhlam"," thik"," valo"," bhalo"," ami"," apni"," tumi"," korun"," page lagbe"," website banai"," baniye"," tmi"," kmn"," aco"," acho"," acen"," achen"," koro"," bolo"," dao"," daw"," keno"," ken "," kokhon"," kothay"," kivabe"," kibhabe"," konta"," hocche"," korche"," parba"," parben"," bujhi"," jani"," nai"," accha"," acca"," thik ache"," salam"," vai"," bhai"," dada"," apu"," ekhon"," ajke"," kalke"," ekta"," ekhonkar"," tarikh"," hisab"," mojar"," sadharon"," proshno"," uttor"," bolte"," chaile"," parle"," dekhi"," shuni"," bolo to"," ki koro"," ki khobor"," khobor ki"," tmr"," tmke"," tmk"," tomake"," tomar"," baniyece"," baniyeche"," baniyese"," malik"," name ki"," nam ki"," tumi k"," tmi k"," aj "," ki bar"," koyta"," baje"," rajdhani"," bangladesher"," allah hafez"," gula"," khoroch"," khoroc"," tnx"," shukriya"," biday"," golpo"," hasi"," boyosh"," shotkora"," sotkora"," service gula"," ki bar"," somoy koto"," koydin"," kobe pabo"," amar "," apnar "," website er"," banano"," caile"," ki "];
-    for(var i=0;i<blWords.length;i++){ if(t.indexOf(blWords[i])>-1) return "bl"; }
-    if(/[a-z]/.test(t)) return "en";
+    var norm = normalizeBanglish(text);
+    var tokens = norm.replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(Boolean);
+    var BL = {ami:1,apni:1,tumi:1,tomake:1,tomar:1,amar:1,apnar:1,apnake:1,chai:1,lagbe:1,hobe:1,koto:1,dam:1,ki:1,keno:1,kobe:1,kothay:1,kivabe:1,konta:1,kemon:1,valo:1,ache:1,nai:1,korbo:1,korbe:1,korte:1,korun:1,koro:1,korchi:1,bolo:1,bolun:1,bolbo:1,dao:1,dekhao:1,dekho:1,banate:1,banabo:1,baniyeche:1,banan:1,kisu:1,bujhcho:1,bujhe:1,bujhi:1,bujhte:1,erokom:1,sevabe:1,oivabe:1,ekrokom:1,kotha:1,bole:1,dekhba:1,sararat:1,aj:1,ajke:1,kalke:1,ekhon:1,ekta:1,ektu:1,onek:1,khub:1,sundor:1,bhai:1,vai:1,dada:1,apu:1,salam:1,allah:1,hafez:1,assalamu:1,alaikum:1,waalaikum:1,dhonnobad:1,accha:1,thik:1,gula:1,khoroch:1,somoy:1,koydin:1,kotodin:1,hazar:1,parba:1,parben:1,parbo:1,chaile:1,hocche:1,korche:1,achi:1,acho:1,achen:1,jani:1,bolte:1,shuni:1,dekhi:1,khobor:1,mojar:1,golpo:1,hasi:1,boyosh:1,shotkora:1,rajdhani:1,jogajog:1,oviggota:1,biswas:1,kom:1,beshi:1,taka:1,inbox:1,koren:1,diben:1,pabo:1,paben:1,lagbo:1,chao:1,bolcho:1,bolchen:1,korcho:1,asche:1,geche:1,hoye:1,hoyeche:1,dicchi:1,sahajjo:1,porashona:1,proshno:1,uttor:1,tarikh:1,baje:1,koyta:1,nam:1,malik:1,biday:1,shukriya:1,khabo:1,kheyecho:1,ghum:1,rat:1,sokal:1,cha:1,addah:1,adday:1,bondhu:1,manush:1,shikhiye:1,shikhte:1,likhe:1,likhun:1,poro:1,shuno:1,shunao:1,bolto:1,r:1,ar:1,tahole:1,seta:1,eta:1,ota:1,kichu:1,shob:1,sob:1,shudhu:1,age:1,pore:1,ekhane:1,okhane:1,kothao:1,ken:1,ke:1,kar:1,kake:1,jeta:1,jekhane:1,hoile:1,hole:1,gele:1,dile:1,nile:1,korle:1,bolle:1,lagle:1,thakle:1,achey:1,neya:1,deya:1,kora:1,bola:1,dekha:1,shona:1,jana:1,bujha:1,para:1};
+    var EN = {the:1,how:1,what:1,when:1,where:1,why:1,can:1,could:1,please:1,want:1,need:1,make:1,build:1,price:1,cost:1,is:1,are:1,do:1,does:1,you:1,your:1,my:1,me:1,for:1,with:1,and:1,hello:1,hi:1,thanks:1,thank:1,much:1,many:1,long:1,who:1,which:1,tell:1,show:1,give:1};
+    var bl=0, en=0, seen={};
+    for(var i=0;i<tokens.length;i++){
+      var w=tokens[i];
+      if(seen[w]) continue; seen[w]=1;
+      if(BL[w]) bl++;
+      if(EN[w]) en++;
+    }
+    if(bl>=2) return "bl";
+    if(bl===1 && en===0) return "bl";
+    if(/[a-z]/.test(norm)) return "en";
     return uiLang;
   }
 
@@ -581,23 +603,100 @@
   var BL_DICT = {
     tmi:"tumi", tme:"tumi", tmke:"tomake", tmk:"tomake", tomak:"tomake",
     tmr:"tomar", tumar:"tomar", apnk:"apnake", kmn:"kemon", kemne:"kivabe",
-    aco:"acho", aso:"acho", acen:"achen", asen:"achen", aci:"achi",
-    k:"ke", kn:"keno", ken:"keno", caile:"chaile", chaile:"chaile",
+    aco:"acho", aso:"acho", acen:"achen", asen:"achen", aci:"achi", asi:"achi",
+    k:"ke", kn:"keno", ken:"keno", caile:"chaile", cai:"chai", cao:"chao",
     baniyece:"baniyeche", baniyese:"baniyeche", banaise:"baniyeche",
     baniyechhe:"baniyeche", banayeche:"baniyeche", banaiyeche:"baniyeche",
-    banano:"banate", banai:"banate", khoroc:"khoroch", khoros:"khoroch",
-    gulo:"gula", guli:"gula", dekhan:"dekhao", dekhi:"dekhao",
-    tnx:"dhonnobad", thnx:"dhonnobad", thnks:"dhonnobad",
-    bhalo:"valo", ajke:"aj", akhon:"ekhon", shomoy:"somoy",
+    banano:"banate", banai:"banate", banabo:"banabo", banaba:"banabo",
+    khoroc:"khoroch", khoros:"khoroch", khorochta:"khoroch",
+    gulo:"gula", guli:"gula", dekhan:"dekhao", dkhao:"dekhao", dkho:"dekho",
+    tnx:"dhonnobad", thnx:"dhonnobad", thnks:"dhonnobad", dhonnobad:"dhonnobad",
+    bhalo:"valo", vlo:"valo", valoi:"valo", ajke:"ajke", ajk:"ajke",
+    akhon:"ekhon", ekhn:"ekhon", shomoy:"somoy", smy:"somoy",
     hishab:"hisab", bhag:"vag", sotkora:"shotkora", shotokra:"shotkora",
-    boyos:"boyosh", porasuna:"porashona", pora:"porashona",
-    bangladesher:"bangladesh", bangladeshe:"bangladesh",
-    bolen:"bolun", blen:"bolun", diben:"diben", koren:"korun",
-    krte:"korte", krbo:"korbo", krben:"korben", hbe:"hobe", lgbe:"lagbe",
-    jnno:"jonno", thke:"theke", thk:"thik", acca:"accha", accha:"accha",
-    sadharon:"sadharon", proshno:"proshno", prosno:"proshno",
-    uttor:"uttor", jante:"jante", chai:"chai", lagbo:"lagbe",
-    pabo:"pabo", paben:"paben", koydin:"koydin", kotodin:"kotodin"
+    boyos:"boyosh", porasuna:"porashona", pora:"porashona", porasona:"porashona",
+    bangladesher:"bangladesh", bangladeshe:"bangladesh", banglades:"bangladesh",
+    bolen:"bolun", blen:"bolun", koren:"korun", krte:"korte", krbo:"korbo",
+    krbe:"korbe", krben:"korben", krba:"korba", krci:"korchi", krcho:"korcho",
+    hbe:"hobe", lgbe:"lagbe", lagbo:"lagbe", jnno:"jonno", thke:"theke",
+    thk:"thik", tik:"thik", acca:"accha", accha:"accha", acha:"accha",
+    prosno:"proshno", kcu:"kisu", kichu:"kisu", kisu:"kisu", kicui:"kisui",
+    buje:"bujhe", bujco:"bujhcho", bujso:"bujhcho", bujhso:"bujhcho",
+    bujla:"bujhla", bujhla:"bujhla", bujina:"bujhi", bujhina:"bujhi",
+    arkm:"erokom", erkm:"erokom", erokom:"erokom", akrkm:"ekrokom",
+    sevbe:"sevabe", sebhabe:"sevabe", oivbe:"oivabe", oibhabe:"oivabe",
+    sararat:"sararat", sara:"sara", dakhba:"dekhba", dekhba:"dekhba",
+    kivbe:"kivabe", kibhabe:"kivabe", kivabe:"kivabe", kvbe:"kivabe",
+    kta:"kotha", kotha:"kotha", ble:"bole", bole:"bole", blbo:"bolbo",
+    bolci:"bolchi", bolco:"bolcho", blci:"bolchi", bolchen:"bolchen",
+    krao:"korao", koro:"koro", krso:"korcho", korco:"korcho",
+    sundr:"sundor", shundor:"sundor", sundor:"sundor", onk:"onek",
+    kub:"khub", aktu:"ektu", akta:"ekta", kalk:"kalke", kal:"kalke",
+    gce:"geche", asce:"asche", asche:"asche", hye:"hoye", hyece:"hoyeche",
+    hoyese:"hoyeche", dicci:"dicchi", dci:"dicchi", jni:"jani", jnina:"jani",
+    parina:"parbo", prba:"parba", prben:"parben", parben:"parben",
+    websait:"website", websit:"website", websitee:"website", wbsite:"website",
+    webcite:"website", webside:"website", sait:"site", sit:"site",
+    sarvis:"service", servis:"service", servise:"service", sarvice:"service",
+    portfolo:"portfolio", portfoli:"portfolio", portofolio:"portfolio",
+    oviggota:"oviggota", obiggota:"oviggota", ovigota:"oviggota",
+    biswas:"biswas", bishwas:"biswas", bissas:"biswas",
+    ager:"ager", purono:"purono", purano:"purono",
+    inbox:"inbox", inboks:"inbox", bkash:"bkash", bikash:"bkash", nagad:"nagad",
+    payment:"payment", pement:"payment", paymnt:"payment",
+    dam:"dam", daam:"dam", koto:"koto", kto:"koto", kotho:"koto",
+    kobe:"kobe", kbe:"kobe", kothay:"kothay", kthy:"kothay", kotai:"kothay",
+    konta:"konta", knta:"konta", kon:"kon", kono:"kono",
+    lagbe:"lagbe", lgbo:"lagbe", chai:"chai", chaai:"chai",
+    hobe:"hobe", hbena:"hobe", hobena:"hobe",
+    somoy:"somoy", smoy:"somoy", kotodin:"kotodin", koydin:"koydin",
+    kotodine:"kotodin", koydinlagbe:"koydin",
+    taka:"taka", tka:"taka", tk:"taka", hazar:"hazar", hajar:"hazar",
+    lakh:"lakh", lac:"lakh", lokkho:"lakh",
+    sahajjo:"sahajjo", sahajyo:"sahajjo", help:"help",
+    likhe:"likhe", likho:"likho", likhun:"likhun", likha:"likhe",
+    shikhte:"shikhte", sikhte:"shikhte", shikhiye:"shikhiye",
+    bondhu:"bondhu", bondo:"bondhu", manush:"manush", manus:"manush",
+    khaiso:"kheyecho", khaicho:"kheyecho", khawa:"khawa",
+    ghum:"ghum", ghumao:"ghumao", sokal:"sokal", shokal:"sokal",
+    bikal:"bikal", dupur:"dupur", rat:"rat", raat:"rat",
+    adda:"adda", golpo:"golpo", glpo:"golpo", hasi:"hasi", hashi:"hasi",
+    mojar:"mojar", moja:"mojar", fun:"fun",
+    bisoy:"bishoy", bishoy:"bishoy", bisoye:"bishoy",
+    somossa:"somossa", somosa:"somossa", somosya:"somossa",
+    druto:"druto", taratari:"taratarai", taratarai:"taratarai",
+    aste:"aste", dhire:"dhire", sohoj:"sohoj", shohoj:"sohoj",
+    kothin:"kothin", kotin:"kothin", sohoje:"sohoj",
+    notun:"notun", noton:"notun", puraton:"purono",
+    boro:"boro", choto:"choto", chhoto:"choto", lomba:"lomba",
+    kom:"kom", besi:"beshi", beshi:"beshi", bashi:"beshi",
+    sosta:"sosta", shosta:"sosta", dami:"dami",
+    free:"free", fri:"free", discount:"discount", char:"char",
+    order:"order", ordar:"order", booking:"booking",
+    delivery:"delivery", delivary:"delivery", support:"support", saport:"support",
+    guarantee:"guarantee", garenti:"guarantee", warranty:"warranty",
+    revision:"revision", change:"change", poriborton:"poriborton",
+    update:"update", apdet:"update", design:"design", dizain:"design",
+    logo:"logo", chobi:"chobi", chhobi:"chobi", photo:"photo", foto:"photo",
+    content:"content", lekha:"lekha",
+    hosting:"hosting", hostin:"hosting", domain:"domain", domen:"domain",
+    speed:"speed", spid:"speed", slow:"slow", selo:"slow",
+    security:"security", hack:"hack", surakkha:"surakkha",
+    seo:"seo", google:"google", facebook:"facebook", messenger:"messenger",
+    whatsapp:"whatsapp", watsapp:"whatsapp", whatsapps:"whatsapp",
+    number:"number", nambar:"number", nomber:"number", phone:"phone", fon:"phone",
+    email:"email", imel:"email", mail:"mail",
+    customer:"customer", kastomar:"customer", client:"client", klayent:"client",
+    business:"business", bebsa:"business", bebsha:"business", byabsa:"business",
+    dokan:"dokan", shop:"shop", store:"store",
+    restaurant:"restaurant", resturent:"restaurant", school:"school", skul:"school",
+    college:"college", hospital:"hospital", clinic:"clinic",
+    blog:"blog", news:"news", khoborer:"news", patrika:"news",
+    caption:"caption", kapson:"caption", post:"post", status:"status",
+    message:"message", meseg:"message", sms:"message",
+    translate:"translate", onubad:"onubad", mane:"mane", ortho:"ortho",
+    english:"english", ingreji:"english", bangla:"bangla", bengali:"bangla",
+    train:"train", training:"training", shikhano:"shikhano"
   };
   function normalizeBanglish(text){
     var words = text.toLowerCase().replace(/([a-z]+)/g, function(w){
@@ -612,6 +711,20 @@
       if(/^boyosh\w*$/.test(w)) return "boyosh";
       if(/^moja\w*$/.test(w)) return "mojar";
       if(/^banate\w*$/.test(w)) return "banate";
+      if(/^kor(b|t|ch|)\w*$/.test(w) && /^(kr|kor)/.test(w) && w.length<=7 && BL_DICT[w]) return BL_DICT[w];
+      if(/^(hob|hb)e$/.test(w)) return "hobe";
+      if(/^(lagb|lgbe|lagbe)$/.test(w)) return "lagbe";
+      if(/^(buj|bujhe|bujhi|bujh)/.test(w) && w.length>4 && /(cho|so|co|la|na|te)$/.test(w)) return w.replace(/so$/,"cho").replace(/co$/,"cho");
+      if(/^(dhonnobad|dhonno)/.test(w)) return "dhonnobad";
+      if(/^(websa|websi|webci)/.test(w)) return "website";
+      if(/^(portfol)/.test(w)) return "portfolio";
+      if(/^(servi|sarvi)/.test(w)) return "service";
+      if(/^(khoroch|khoroc|khoros)/.test(w)) return "khoroch";
+      if(/^(ovig|obig)/.test(w)) return "oviggota";
+      if(/^(sundor|shundor|sundr)/.test(w)) return "sundor";
+      if(/^(kivabe|kivbe|kibhabe|kemne)/.test(w)) return "kivabe";
+      if(/^(erokom|arkm|erkm)/.test(w)) return "erokom";
+      if(/^(sevabe|sevbe|oivabe|oivbe)/.test(w)) return /^(oiv)/.test(w) ? "oivabe" : "sevabe";
       if(/^website\w*$/.test(w)) return "website";
       return w;
     });
@@ -659,6 +772,7 @@
     setTimeout(function(){
       hideTyping();
       addMessage("bot", html);
+      if(typeof ctx!=="undefined" && ctx) ctx.lastAnswer=html;
       busy=false;
     }, wait);
   }
@@ -669,6 +783,7 @@
     function line(k,v){ return v ? '<div class="line"><dt>'+L[k][lang]+'</dt><dd>'+escapeHtml(v)+'</dd></div>' : ""; }
     return '<div class="brief"><div class="brief-head">'+tr("briefTitle",lang)+'<span>BONKIQ</span></div><dl>'
       + line("type",data.type) + line("pages",data.pages) + line("features",data.features)
+      + line("budget",data.budget) + line("timeline",data.timeline)
       + line("name",data.name) + line("phone",data.phone)
       + '</dl><div class="brief-actions">'
       + '<button type="button" class="copy-btn" data-copy>'+tr("copyBtn",lang)+'</button>'
@@ -677,7 +792,7 @@
   }
   function briefPlainText(data, lang){
     var L=T.labels, lines=["Project Brief — via Bonkiq"];
-    ["type","pages","features","name","phone"].forEach(function(k){
+    ["type","pages","features","budget","timeline","name","phone"].forEach(function(k){
       if(data[k]) lines.push(L[k][lang]+": "+data[k]);
     });
     lines.push("bonkim.digital");
@@ -702,24 +817,54 @@
   }
 
   /* ---------------- lead flow ---------------- */
+  function questionForStep(step, lang){
+    if(step==="type") return tr("startLead",lang);
+    if(step==="pages") return tr("askPages",lang);
+    if(step==="features") return tr("askFeatures",lang);
+    if(step==="budget") return tr("askBudget",lang);
+    if(step==="timeline") return tr("askTimeline",lang);
+    if(step==="name") return tr("askName",lang);
+    return tr("askPhone",lang);
+  }
+  function nextMissingStep(data){
+    var order=["type","pages","features","budget","timeline","name","phone"];
+    for(var i=0;i<order.length;i++){ if(!data[order[i]]) return order[i]; }
+    return "phone";
+  }
   function startFlow(lang, introKey){
-    flow={step:"type", lang:lang, data:{}};
+    var data={};
+    if(ctx.siteLabel) data.type=ctx.siteLabel[lang]||ctx.siteLabel.en;
+    if(ctx.pages) data.pages=ctx.pages;
+    if(ctx.features) data.features=ctx.features;
+    if(ctx.budget) data.budget=ctx.budget;
+    if(ctx.name) data.name=ctx.name;
+    var step=nextMissingStep(data);
+    flow={step:step, lang:lang, data:data};
+    ctx.topic="brief";
     var intro = introKey ? tr(introKey,lang)+"\n\n" : "";
-    botSay(intro + tr("startLead",lang));
+    var known = data.type && step!=="type"
+      ? (lang==="en" ? "Great — a <strong>"+escapeHtml(data.type)+"</strong>. 🎯\n"
+         : lang==="bl" ? "Darun — <strong>"+escapeHtml(data.type)+"</strong>. 🎯\n"
+         : "দারুণ — <strong>"+escapeHtml(data.type)+"</strong>। 🎯\n")
+      : "";
+    botSay(intro + known + questionForStep(step,lang));
   }
   function flowStep(text, lang){
     var t=text.toLowerCase();
     if(/^(বাতিল|cancel|batil|বাদ|stop)/.test(t) || t.indexOf("বাতিল করুন")>-1 || t==="cancel"){
       flow=null; botSay(tr("cancelled",lang)); return true;
     }
-    var isSkip = /skip/i.test(t);
+    var isSkip = /skip|jani na|not sure|জানি না|পরে বলব|pore bolbo/i.test(t);
     switch(flow.step){
       case "type":
-        flow.data.type=text; flow.step="pages";
-        botSay(tr("askPages",lang));
+        flow.data.type=text;
+        var st2=detectSiteType(" "+normalizeBanglish(text)+" ");
+        if(st2){ ctx.siteType=st2.key; ctx.siteLabel=st2.label; }
+        flow.step=flow.data.pages ? "features" : "pages";
+        botSay(questionForStep(flow.step,lang));
         return true;
       case "pages":
-        flow.data.pages=text; flow.step="features";
+        flow.data.pages=text; ctx.pages=text; flow.step="features";
         botSay(tr("askFeatures",lang));
         return true;
       case "features":
@@ -727,11 +872,25 @@
           botSay(lang==="en"?"Sure — type the features you need below. 👇":lang==="bl"?"Obosshoi — ki ki feature lagbe niche likhun. 👇":"অবশ্যই — কী কী feature লাগবে, নিচে লিখুন। 👇");
           return true;
         }
-        flow.data.features=text; flow.step="name";
-        botSay(tr("askName",lang));
+        flow.data.features=text; flow.step=flow.data.budget ? "timeline" : "budget";
+        botSay(questionForStep(flow.step,lang));
+        return true;
+      case "budget":
+        if(!isSkip) flow.data.budget=text;
+        flow.step="timeline";
+        botSay(tr("askTimeline",lang));
+        return true;
+      case "timeline":
+        if(!isSkip) flow.data.timeline=text;
+        flow.step=flow.data.name ? "phone" : "name";
+        botSay(questionForStep(flow.step,lang));
         return true;
       case "name":
-        if(!isSkip) flow.data.name=text;
+        if(!isSkip){
+          var nm2=text.match(/(?:amar nam|my name is|আমার নাম)\s+(.+)$/i);
+          flow.data.name=nm2 ? nm2[1].trim() : text;
+          ctx.name=flow.data.name;
+        }
         flow.step="phone";
         botSay(tr("askPhone",lang));
         return true;
@@ -745,6 +904,9 @@
           flow.data.phone=text;
         }
         var data=flow.data; flow=null;
+        if(data.budget) ctx.budget=data.budget;
+        if(data.name) ctx.name=data.name;
+        ctx.topic="brief";
         busy=true; showTyping();
         setTimeout(function(){
           hideTyping();
@@ -759,6 +921,341 @@
         return true;
     }
     return false;
+  }
+
+  /* ---------------- context memory + modern assistant brain ---------------- */
+  var ctx=null, turnCount=0;
+  function resetCtx(){
+    ctx={name:"", siteType:"", siteLabel:null, budget:"", pages:"", features:"",
+         topic:"", lastAnswer:"", greeted:false, lang:"en"};
+    turnCount=0;
+  }
+  resetCtx();
+  function pickRotate(arr){ return arr[turnCount % arr.length]; }
+  function sayTopic(topic, html, lang){
+    ctx.topic=topic; if(lang) ctx.lang=lang;
+    botSay(html);
+  }
+  function lev(a,b){
+    var m=a.length,n=b.length,i,j,prev=[],cur=[];
+    if(Math.abs(m-n)>2) return 99;
+    for(j=0;j<=n;j++) prev[j]=j;
+    for(i=1;i<=m;i++){
+      cur[0]=i;
+      for(j=1;j<=n;j++){
+        cur[j]=Math.min(prev[j]+1, cur[j-1]+1, prev[j-1]+(a[i-1]===b[j-1]?0:1));
+      }
+      prev=cur.slice();
+    }
+    return prev[n];
+  }
+  /* substring match first, then fuzzy token match for misspelled Banglish/English */
+  function hasFuzzy(t, words){
+    if(has(t,words)) return true;
+    var tokens=t.replace(/[^a-z0-9\u0980-\u09FF ]/g," ").split(/\s+/).filter(Boolean);
+    for(var i=0;i<words.length;i++){
+      var w=words[i];
+      if(w.indexOf(" ")>-1 || w.length<5) continue;
+      var maxD = w.length>=9 ? 2 : 1;
+      for(var j=0;j<tokens.length;j++){
+        if(tokens[j].length>=4 && lev(tokens[j],w)<=maxD) return true;
+      }
+    }
+    return false;
+  }
+  var SITE_TYPES=[
+    ["ecommerce",{en:"E-commerce / Online Shop",bl:"E-commerce / Online Shop",bn:"E-commerce / অনলাইন শপ"},["ecommerce","e-commerce","online shop","woocommerce","dokan","shop banate","shop er website","store banate","product sell","sell korbo","bikri korbo"]],
+    ["landing",{en:"Landing Page",bl:"Landing Page",bn:"Landing Page"},["landing"]],
+    ["portfolio",{en:"Portfolio Website",bl:"Portfolio Website",bn:"Portfolio Website"},["portfolio website","portfolio site","amar portfolio","personal website","nijer website"]],
+    ["restaurant",{en:"Restaurant Website",bl:"Restaurant Website",bn:"Restaurant Website"},["restaurant","resturent","hotel website","cafe"]],
+    ["education",{en:"Education / School Website",bl:"Education / School Website",bn:"Education / School Website"},["school","college","madrasa","coaching","education","shikkha"]],
+    ["blog",{en:"Blog Website",bl:"Blog Website",bn:"Blog Website"},["blog","blogging"]],
+    ["news",{en:"News Portal",bl:"News Portal",bn:"News Portal"},["news portal","news website","khoborer website","patrika"]],
+    ["clinic",{en:"Clinic / Hospital Website",bl:"Clinic / Hospital Website",bn:"Clinic / Hospital Website"},["hospital","clinic","doctor","chamber"]],
+    ["business",{en:"Business Website",bl:"Business Website",bn:"Business Website"},["business website","company website","corporate","agency website","firm er website","business er jonno","companyr jonno"]]
+  ];
+  function detectSiteType(t){
+    for(var i=0;i<SITE_TYPES.length;i++){
+      if(has(t,SITE_TYPES[i][2])) return {key:SITE_TYPES[i][0], label:SITE_TYPES[i][1]};
+    }
+    return null;
+  }
+  function extractContext(text, lang){
+    var t=" "+normalizeBanglish(text).trim()+" ";
+    var nm=text.match(/(?:amar nam|my name is|nam holo|ami holo|আমার নাম|নাম হলো)\s+([A-Za-z\u0980-\u09FF]{2,20})/i);
+    if(nm && !/^(website|site|bonkiq|bonkim)$/i.test(nm[1])){
+      ctx.name=nm[1].charAt(0).toUpperCase()+nm[1].slice(1);
+    }
+    var bm=t.match(/budget[^0-9]{0,12}(\d+(?:\.\d+)?)\s*(k|hazar|lakh)?/)
+        || t.match(/(\d+(?:\.\d+)?)\s*(hazar|lakh)\s*(taka)?\s*(budget|er modhye|moddhe)?/)
+        || t.match(/(\d+)\s*k\s*(taka|budget|er modhye)?/);
+    if(bm && (t.indexOf("budget")>-1 || bm[2])){
+      ctx.budget=bm[1]+(bm[2]&&bm[2]!=="k"?" "+bm[2]:"")+(bm[2]==="k"?" hazar":"")+" taka";
+      if(bm[2]==="lakh") ctx.budget=bm[1]+" lakh taka";
+    }
+    var st=detectSiteType(t);
+    if(st){ ctx.siteType=st.key; ctx.siteLabel=st.label; }
+    var pg=t.match(/(\d{1,3})\s*(ta\s*)?(page|pages|পেজ)/);
+    if(pg) ctx.pages=pg[1]+" page";
+    var feats=[];
+    if(has(t,["online payment","payment gateway","bkash payment"])) feats.push("Online payment");
+    if(has(t,["contact form","booking form","order form","form lagbe"])) feats.push("Form");
+    if(has(t,["blog section","blog lagbe"])) feats.push("Blog");
+    if(has(t,["messenger chat","live chat","chat button"])) feats.push("Messenger chat");
+    if(has(t,["google map","map lagbe"])) feats.push("Google Map");
+    if(feats.length) ctx.features=feats.join(", ");
+    return t;
+  }
+  function namePrefix(lang){
+    if(!ctx.name) return "";
+    return lang==="en" ? ctx.name+", " : ctx.name+", ";
+  }
+  function greetingReply(lang){
+    var again=ctx.greeted; ctx.greeted=true;
+    var who=ctx.name ? " "+ctx.name : "";
+    if(lang==="en") return pickRotate(again
+      ? ["Hello again"+who+"! 😊 What shall we do next — check services, pricing, or start your website brief?",
+         "Hi again"+who+"! Tell me what you need, I'll sort it out."]
+      : ["Hello"+who+"! Great to see you. 😊\nI'm Bonkiq. Planning a website? Ask me about services, pricing or timelines — or ask me anything general.",
+         "Hi"+who+"! 😊 Bonkiq here. Website, general question, calculation — whatever you need, just type it.",
+         "Hello"+who+"! How can I help today? If it's about a website, tell me what kind you're thinking of."]);
+    if(lang==="bl") return pickRotate(again
+      ? ["Abar hello"+who+"! 😊 Ebar ki korbo — service dekhben, dam janben, naki brief shuru korbo?",
+         "Hi abar"+who+"! Bolun ki lagbe, guchiye dicchi."]
+      : ["Hello! Kemon achen"+who+"? 😊\nAmi Bonkiq. Website niye plan thakle bolun — service, dam, kotodin lagbe sob bujhiye dicchi. Sadharon proshno-o korte paren.",
+         "Hi"+who+"! 😊 Bonkiq bolchi. Website, hisab, ba sadharon proshno — ja lagbe likhun.",
+         "Hello"+who+"! Aj kivabe sahajjo korte pari? Website er kotha hole bolun ki dhoroner website vabchen."]);
+    return pickRotate(again
+      ? ["আবার হ্যালো"+who+"! 😊 এবার কী করব — সার্ভিস দেখবেন, দাম জানবেন, নাকি brief শুরু করব?",
+         "হাই আবার"+who+"! বলুন কী লাগবে, গুছিয়ে দিচ্ছি।"]
+      : ["ওয়ালাইকুম আসসালাম! কেমন আছেন"+who+"? 😊\nআমি Bonkiq। ওয়েবসাইট নিয়ে পরিকল্পনা থাকলে বলুন — সার্ভিস, দাম, কতদিন লাগবে সব বুঝিয়ে দিচ্ছি। সাধারণ প্রশ্নও করতে পারেন।",
+         "হাই"+who+"! 😊 Bonkiq বলছি। ওয়েবসাইট, হিসাব বা সাধারণ প্রশ্ন — যা লাগবে লিখুন।"]);
+  }
+  function thanksReply(lang){
+    if(lang==="en") return pickRotate(["You're most welcome! 🙏 Anything else on your mind?",
+      "Anytime! 😊 If a website idea comes up later, Bonkiq is right here.",
+      "Glad I could help! Ask me anything else whenever you like."]);
+    if(lang==="bl") return pickRotate(["Apnakeo dhonnobad! 🙏 Aro kichu jante chaile jigges korun.",
+      "Jekono somoy! 😊 Website er kotha mone porle Bonkiq ekhanei ache.",
+      "Sahajjo korte pere valo laglo! Aro proshno thakle bolun."]);
+    return pickRotate(["আপনাকেও ধন্যবাদ! 🙏 আর কিছু জানতে চাইলে জিজ্ঞেস করুন।",
+      "যেকোনো সময়! 😊 ওয়েবসাইটের কথা মনে পড়লে Bonkiq এখানেই আছে।",
+      "সাহায্য করতে পেরে ভালো লাগল! আর প্রশ্ন থাকলে বলুন।"]);
+  }
+  function paymentAnswer(lang){
+    if(lang==="en") return "Payment is kept simple — <strong>bKash, Nagad or bank transfer</strong>, whichever suits you.\nUsually a part is paid to start the work and the rest on delivery, so you can see progress before paying in full. Bonkim confirms the exact arrangement with you directly before starting.\n\nShall I prepare your brief so he can quote the price and payment plan together?";
+    if(lang==="bl") return "Payment sohoj rakha hoy — <strong>bKash, Nagad ba bank transfer</strong>, jetay apnar subidha.\nSadharonoto kaj shurute ek ongsho, baki ta delivery te — jate kaj dekhe tarpor baki payment korte paren. Kaj shurur age Bonkim nijei apnar sathe sothik bebostha confirm korben.\n\nAmi ki brief ta toiri kore dei, jate dam ar payment plan ek sathe jante paren?";
+    return "Payment সহজ রাখা হয় — <strong>bKash, Nagad বা bank transfer</strong>, যেটায় আপনার সুবিধা।\nসাধারণত কাজ শুরুতে এক অংশ, বাকিটা delivery-তে — যাতে কাজ দেখে তারপর বাকি payment করতে পারেন। কাজ শুরুর আগে Bonkim নিজেই আপনার সঙ্গে সঠিক ব্যবস্থা confirm করবেন।\n\nআমি কি brief-টা তৈরি করে দিই, যাতে দাম আর payment plan একসঙ্গে জানতে পারেন?";
+  }
+  function objectionAnswer(lang){
+    if(lang==="en") return "I understand — budget matters. 🙂\nThe honest answer: price follows the work. Fewer pages and only essential features keep it lower; extra features raise it. Bonkim doesn't quote a made-up number first and change it later.\n\nTell me your budget and what the site must have — I'll note both in the brief, and he'll tell you straight what's possible within it.";
+    if(lang==="bl") return "Bujhlam — budget ta joruri. 🙂\nSotti kotha holo: dam kaj onujayi hoy. Page kom ar shudhu dorkari feature thakle khoroch kom thake; feature barle dam bare. Bonkim age banano dam bole pore bodlay na.\n\nApnar budget ar ki ki obosshoi lagbe bolun — brief e dutoi likhe debo, tini soja bole deben oi budget e ki ki somvob.";
+    return "বুঝলাম — budget-টা জরুরি। 🙂\nসত্যি কথা হলো: দাম কাজ অনুযায়ী হয়। Page কম আর শুধু দরকারি feature থাকলে খরচ কম থাকে; feature বাড়লে দাম বাড়ে। Bonkim আগে বানানো দাম বলে পরে বদলান না।\n\nআপনার budget আর কী কী অবশ্যই লাগবে বলুন — brief-এ দুটোই লিখে দেব, তিনি সোজা বলে দেবেন ওই budget-এ কী কী সম্ভব।";
+  }
+  function whyAnswer(lang){
+    if(lang==="en") return "Fair question. A few honest reasons:\n<ul><li><strong>Direct contact</strong> — you talk to Bonkim himself, not a middleman</li><li><strong>Mobile-first, responsive</strong> design on every site</li><li><strong>WordPress/Elementor</strong> builds you can update yourself later</li><li><strong>Clear quote first</strong> — price and timeline agreed before work starts</li></ul>\nSee his work at <a href=\"https://bonkim.digital\" target=\"_blank\" rel=\"noopener\">bonkim.digital</a> and judge for yourself.";
+    if(lang==="bl") return "Thik proshno korechen. Kichu sotti karon:\n<ul><li><strong>Sorasori jogajog</strong> — majhkhane keu nai, Bonkim er sathei kotha</li><li><strong>Mobile-first responsive</strong> design protita site e</li><li><strong>WordPress/Elementor</strong> — pore nijei update korte parben</li><li><strong>Age clear quote</strong> — dam ar somoy thik kore tarpor kaj shuru</li></ul>\nKaj dekhun <a href=\"https://bonkim.digital\" target=\"_blank\" rel=\"noopener\">bonkim.digital</a> e, nijei bichar korun.";
+    return "ঠিক প্রশ্ন করেছেন। কিছু সত্যি কারণ:\n<ul><li><strong>সরাসরি যোগাযোগ</strong> — মাঝখানে কেউ নেই, Bonkim-এর সঙ্গেই কথা</li><li><strong>Mobile-first responsive</strong> ডিজাইন প্রতিটা সাইটে</li><li><strong>WordPress/Elementor</strong> — পরে নিজেই আপডেট করতে পারবেন</li><li><strong>আগে clear quote</strong> — দাম আর সময় ঠিক করে তারপর কাজ শুরু</li></ul>\nকাজ দেখুন <a href=\"https://bonkim.digital\" target=\"_blank\" rel=\"noopener\">bonkim.digital</a>-এ, নিজেই বিচার করুন।";
+  }
+  function processAnswer(lang){
+    if(lang==="en") return "Here's how it works, step by step:\n<ul><li><strong>1. Brief</strong> — you share the type of site, pages and features (I can prepare this now)</li><li><strong>2. Quote</strong> — Bonkim confirms exact price and timeline</li><li><strong>3. Start</strong> — work begins after you agree</li><li><strong>4. Review</strong> — you see the site and ask for changes</li><li><strong>5. Delivery</strong> — site goes live on your domain</li></ul>\nShall we start with step 1?";
+    if(lang==="bl") return "Kaj ta evabe hoy:\n<ul><li><strong>1. Brief</strong> — ki dhoroner site, koy page, ki feature bolun (ami ekhoni toiri kore dite pari)</li><li><strong>2. Quote</strong> — Bonkim sothik dam ar somoy confirm korben</li><li><strong>3. Shuru</strong> — apni raji hole kaj shuru</li><li><strong>4. Review</strong> — site dekhe change chaite parben</li><li><strong>5. Delivery</strong> — apnar domain e site live</li></ul>\nProthom dhap ta shuru kori?";
+    return "কাজটা এভাবে হয়:\n<ul><li><strong>1. Brief</strong> — কী ধরনের সাইট, কয় page, কী feature বলুন (আমি এখনই তৈরি করে দিতে পারি)</li><li><strong>2. Quote</strong> — Bonkim সঠিক দাম আর সময় confirm করবেন</li><li><strong>3. শুরু</strong> — আপনি রাজি হলে কাজ শুরু</li><li><strong>4. Review</strong> — সাইট দেখে change চাইতে পারবেন</li><li><strong>5. Delivery</strong> — আপনার domain-এ সাইট live</li></ul>\nপ্রথম ধাপটা শুরু করি?";
+  }
+  function requirementsAnswer(lang){
+    if(lang==="en") return "To start a website you mainly need:\n<ul><li>Your business name and what you offer</li><li>Logo, photos and text — if you have them (if not, tell Bonkim)</li><li>A domain name idea (like yourbusiness.com)</li><li>Contact details to show on the site</li></ul>\nDon't worry if some of these aren't ready — share what you have in the brief and Bonkim will guide the rest.";
+    if(lang==="bl") return "Website shuru korte ja ja lagbe:\n<ul><li>Business er nam ar ki service/product den</li><li>Logo, chobi ar lekha — thakle valo, na thakle Bonkim ke bolun</li><li>Domain namer dharona (jemon apnarbusiness.com)</li><li>Site e dekhano contact details</li></ul>\nSob ready na thakleo somossa nai — ja ache brief e bolun, baki ta Bonkim guide korben.";
+    return "ওয়েবসাইট শুরু করতে যা যা লাগবে:\n<ul><li>Business-এর নাম আর কী service/product দেন</li><li>Logo, ছবি আর লেখা — থাকলে ভালো, না থাকলে Bonkim-কে বলুন</li><li>Domain নামের ধারণা (যেমন apnarbusiness.com)</li><li>সাইটে দেখানোর contact details</li></ul>\nসব ready না থাকলেও সমস্যা নেই — যা আছে brief-এ বলুন, বাকিটা Bonkim guide করবেন।";
+  }
+  function seoSpeedAnswer(lang, kind){
+    if(kind==="speed"){
+      if(lang==="en") return "A slow site loses visitors — most people leave if a page takes more than a few seconds.\nBonkim builds lightweight, mobile-first sites and can also look at an existing slow site: heavy images, too many plugins and weak hosting are the usual culprits.\n\nIs your current site slow, or are you planning a new fast one?";
+      if(lang==="bl") return "Slow site visitor haray — page khulte koyek second er beshi lagle beshirvag manush chole jay.\nBonkim halka, mobile-first site banan, ar purono slow site o dekhe dite paren: boro chobi, beshi plugin ar durbol hosting sadharonoto karon.\n\nApnar ekhonkar site ki slow, naki notun fast site banaben?";
+      return "Slow সাইট visitor হারায় — page খুলতে কয়েক সেকেন্ডের বেশি লাগলে বেশিরভাগ মানুষ চলে যায়।\nBonkim হালকা, mobile-first সাইট বানান, আর পুরনো slow সাইটও দেখে দিতে পারেন: বড় ছবি, বেশি plugin আর দুর্বল hosting সাধারণত কারণ।\n\nআপনার এখনকার সাইট কি slow, নাকি নতুন fast সাইট বানাবেন?";
+    }
+    if(lang==="en") return "Yes — <strong>SEO basics</strong> are part of a proper build: clean headings, page titles and descriptions, fast loading, mobile-friendly layout and sitemap, so Google can find and rank your pages.\nSEO is a long game though — no honest person can promise “#1 on Google tomorrow”.\n\nIs this for a new site or an existing one?";
+    if(lang==="bl") return "Ha — <strong>SEO basics</strong> valo build er ongsho: clean heading, page title-description, fast loading, mobile-friendly layout ar sitemap, jate Google apnar page khuje pay.\nTobe SEO lomba khela — keu sotti kore “kalkei Google e #1” bolte pare na.\n\nEta ki notun site er jonno, naki ekhonkar site er?";
+    return "হ্যাঁ — <strong>SEO basics</strong> ভালো build-এর অংশ: clean heading, page title-description, fast loading, mobile-friendly layout আর sitemap, যাতে Google আপনার page খুঁজে পায়।\nতবে SEO লম্বা খেলা — কেউ সত্যি করে “কালকেই Google-এ #1” বলতে পারে না।\n\nএটা কি নতুন সাইটের জন্য, নাকি এখনকার সাইটের?";
+  }
+  function hostingDomainAnswer(lang){
+    if(lang==="en") return "Quick guide:\n<ul><li><strong>Domain</strong> — your address, like yourbusiness.com (paid yearly)</li><li><strong>Hosting</strong> — the space where your site lives (paid yearly/monthly)</li></ul>\nBoth should be registered in <strong>your own name/account</strong> so you always own your site. If you're unsure where to buy, Bonkim can guide you — mention it in the brief.\n\nDo you already have a domain name in mind?";
+    if(lang==="bl") return "Chotto guide:\n<ul><li><strong>Domain</strong> — apnar thikana, jemon apnarbusiness.com (bochore ekbar khoroch)</li><li><strong>Hosting</strong> — site rakhar jayga (bochor/mas hisabe khoroch)</li></ul>\nDutoi <strong>apnar nijer name/account e</strong> neya uchit, jate site sobsomoy apnar e thake. Kotha theke kinben bujhte na parle Bonkim guide korben — brief e ullekh korun.\n\nDomain nam niye ki kichu vebechen?";
+    return "ছোট্ট guide:\n<ul><li><strong>Domain</strong> — আপনার ঠিকানা, যেমন apnarbusiness.com (বছরে একবার খরচ)</li><li><strong>Hosting</strong> — সাইট রাখার জায়গা (বছর/মাস হিসাবে খরচ)</li></ul>\nদুটোই <strong>আপনার নিজের নামে/account-এ</strong> নেওয়া উচিত, যাতে সাইট সবসময় আপনারই থাকে। কোথা থেকে কিনবেন বুঝতে না পারলে Bonkim guide করবেন — brief-এ উল্লেখ করুন।\n\nDomain নাম নিয়ে কি কিছু ভেবেছেন?";
+  }
+  function supportAnswer(lang){
+    if(lang==="en") return "Yes — after delivery, if something breaks or you need a small change, you can reach Bonkim for <strong>bug fixing and maintenance</strong>. And with WordPress/Elementor builds, you'll be shown how to update text and photos yourself.\n\nIs this about a site Bonkim built, or an existing site you need help with?";
+    if(lang==="bl") return "Ha — deliveryr pore kichu vangle ba choto change lagle Bonkim er kache <strong>bug fix ar maintenance</strong> paben. WordPress/Elementor site hole lekha-chobi nije update korao dekhiye deya hoy.\n\nEta ki Bonkim er banano site niye, naki ekhonkar onno site er sahajjo lagbe?";
+    return "হ্যাঁ — delivery-র পরে কিছু ভাঙলে বা ছোট change লাগলে Bonkim-এর কাছে <strong>bug fix আর maintenance</strong> পাবেন। WordPress/Elementor সাইট হলে লেখা-ছবি নিজে আপডেট করাও দেখিয়ে দেওয়া হয়।\n\nএটা কি Bonkim-এর বানানো সাইট নিয়ে, নাকি এখনকার অন্য সাইটের সাহায্য লাগবে?";
+  }
+  function priceAnswer(lang){
+    var typeBit = ctx.siteLabel ? (lang==="en" ? " for a <strong>"+ctx.siteLabel.en+"</strong>" : lang==="bl" ? " <strong>"+ctx.siteLabel.bl+"</strong> er jonno" : " <strong>"+ctx.siteLabel.bn+"</strong>-এর জন্য") : "";
+    var budgetBit = ctx.budget ? (lang==="en" ? "\nI've noted your budget: <strong>"+ctx.budget+"</strong>." : lang==="bl" ? "\nApnar budget note korechi: <strong>"+ctx.budget+"</strong>." : "\nআপনার budget note করেছি: <strong>"+ctx.budget+"</strong>।") : "";
+    if(lang==="en") return "The price"+typeBit+" depends on pages and features — a small site and a full online shop are very different amounts of work, so a made-up flat number would mislead you."+budgetBit+"\n\nAnswer 3–4 quick questions and Bonkim will quote an exact price. Shall we start?";
+    if(lang==="bl") return "Dam ta"+typeBit+" page ar feature er upor nirvor kore — choto site ar puro online shop er kaj ek na, tai banano ekta dam bolle vul hobe."+budgetBit+"\n\n3–4 ta choto proshner uttor din, Bonkim sothik dam bole deben. Shuru kori?";
+    return "দামটা"+typeBit+" page আর feature-এর ওপর নির্ভর করে — ছোট সাইট আর পুরো অনলাইন শপের কাজ এক না, তাই বানানো একটা দাম বললে ভুল হবে।"+budgetBit+"\n\n৩–৪টা ছোট প্রশ্নের উত্তর দিন, Bonkim সঠিক দাম বলে দেবেন। শুরু করি?";
+  }
+  var DETAIL={
+    price:{en:"What moves the price most: number of pages, online payment, product count for shops, custom design vs ready layout, and content writing. Keeping only must-have features is the easiest way to stay in budget.",
+           bl:"Dam sobcheye beshi bodlay: page songkhya, online payment, shop hole product songkhya, custom design naki ready layout, ar content lekha. Shudhu obosshoi lagbe emon feature rakhlei budget e thaka sohoj.",
+           bn:"দাম সবচেয়ে বেশি বদলায়: page সংখ্যা, online payment, শপ হলে product সংখ্যা, custom design নাকি ready layout, আর content লেখা। শুধু অবশ্যই লাগবে এমন feature রাখলেই budget-এ থাকা সহজ।"},
+    delivery:{en:"A landing page is usually the fastest. Business sites take longer with more pages, and shops need product + payment setup time. Having your logo, photos and text ready speeds everything up.",
+           bl:"Landing page sadharonoto sobcheye druto hoy. Business site e page barle somoy bare, shop e product + payment setup er somoy lage. Logo, chobi ar lekha ready thakle kaj onek egiye jay.",
+           bn:"Landing page সাধারণত সবচেয়ে দ্রুত হয়। Business সাইটে page বাড়লে সময় বাড়ে, শপে product + payment setup-এর সময় লাগে। Logo, ছবি আর লেখা ready থাকলে কাজ অনেক এগিয়ে যায়।"},
+    payment:{en:"Keep payment records (bKash/Nagad transaction ID or bank slip) — that protects both sides. And never pay the full amount to an unknown person before seeing any work.",
+           bl:"Payment er proman (bKash/Nagad transaction ID ba bank slip) rekhe din — duto pokkher e surakkha. Ar kaj na dekhe ochena kauke puro taka age diye deben na.",
+           bn:"Payment-এর প্রমাণ (bKash/Nagad transaction ID বা bank slip) রেখে দিন — দুটো পক্ষেরই সুরক্ষা। আর কাজ না দেখে অচেনা কাউকে পুরো টাকা আগে দিয়ে দেবেন না।"},
+    ecommerce:{en:"A shop site usually includes: product pages, cart, checkout, order management, and mobile-friendly buying. You can add products yourself from the dashboard after delivery.",
+           bl:"Shop site e sadharonoto thake: product page, cart, checkout, order management, ar mobile theke sohoje kena. Deliveryr pore dashboard theke nijei product add korte parben.",
+           bn:"শপ সাইটে সাধারণত থাকে: product page, cart, checkout, order management, আর মোবাইল থেকে সহজে কেনা। Delivery-র পরে dashboard থেকে নিজেই product add করতে পারবেন।"},
+    wordpress:{en:"With Elementor you edit text and photos visually — no code needed. WordPress also has plugins for forms, SEO, security and shops, so the site can grow with your business.",
+           bl:"Elementor diye lekha-chobi chokhe dekhe bodlano jay — code lagbe na. WordPress e form, SEO, security ar shop er plugin o ache, tai business barle site o barano jay.",
+           bn:"Elementor দিয়ে লেখা-ছবি চোখে দেখে বদলানো যায় — code লাগবে না। WordPress-এ form, SEO, security আর শপের plugin-ও আছে, তাই business বাড়লে সাইটও বাড়ানো যায়।"},
+    services:{en:"Not sure which service fits? Tell me your goal in one line — sell products, get calls, show your work — and I'll point you to the right one.",
+           bl:"Kon service ta lagbe bujhte parchen na? Ek line e lokkho ta bolun — product bikri, call pawa, kaj dekhano — ami thik ta bole dicchi.",
+           bn:"কোন সার্ভিসটা লাগবে বুঝতে পারছেন না? এক লাইনে লক্ষ্যটা বলুন — product বিক্রি, call পাওয়া, কাজ দেখানো — আমি ঠিকটা বলে দিচ্ছি।"},
+    portfolio:{en:"On bonkim.digital you'll find his services and the kind of work he does. If you want a site in a similar style, mention it in the brief.",
+           bl:"bonkim.digital e tar service ar kajer dhoron dekhte paben. Oi style e site chaile brief e ullekh korun.",
+           bn:"bonkim.digital-এ তাঁর সার্ভিস আর কাজের ধরন দেখতে পাবেন। ওই style-এ সাইট চাইলে brief-এ উল্লেখ করুন।"},
+    seo:{en:"Good SEO starts with: fast site, clear page titles, useful content people search for, and Google Business Profile for local customers. Results build over weeks, not days.",
+           bl:"Valo SEO shuru hoy: fast site, clear page title, manush ja khuje emon upokari content, ar local customer er jonno Google Business Profile diye. Fol aste koyek soptaho lage, koyek din na.",
+           bn:"ভালো SEO শুরু হয়: fast সাইট, clear page title, মানুষ যা খোঁজে এমন উপকারী content, আর local customer-এর জন্য Google Business Profile দিয়ে। ফল আসতে কয়েক সপ্তাহ লাগে, কয়েক দিন না।"},
+    hosting:{en:"For a small business site, shared hosting is usually enough to start. As visitors grow, you can upgrade. Always keep domain and hosting login details with yourself.",
+           bl:"Choto business site er jonno shared hosting diyei shuru kora jay. Visitor barle upgrade korben. Domain ar hosting er login sobsomoy nijer kache rakhun.",
+           bn:"ছোট business সাইটের জন্য shared hosting দিয়েই শুরু করা যায়। Visitor বাড়লে upgrade করবেন। Domain আর hosting-এর login সবসময় নিজের কাছে রাখুন।"}
+  };
+  function detailAnswer(lang){
+    var d=DETAIL[ctx.topic];
+    if(d) return d[lang]||d.en;
+    if(lang==="en") return "Sure — about which part? Price, delivery time, payment, or a specific service like WooCommerce or WordPress?";
+    if(lang==="bl") return "Obosshoi — kon bishoy ta niye? Dam, deliveryr somoy, payment, naki WooCommerce/WordPress er moto nirdishto service?";
+    return "অবশ্যই — কোন বিষয়টা নিয়ে? দাম, delivery-র সময়, payment, নাকি WooCommerce/WordPress-এর মতো নির্দিষ্ট সার্ভিস?";
+  }
+  /* ---- translation ---- */
+  var TRANS=[
+    ["dhonnobad","Thank you","ধন্যবাদ"],["valo achi","I am fine","ভালো আছি"],
+    ["kemon acho","How are you?","কেমন আছো?"],["kemon achen","How are you?","কেমন আছেন?"],
+    ["ami valo achi","I am fine","আমি ভালো আছি"],["shuvo sokal","Good morning","শুভ সকাল"],
+    ["shuvo rat","Good night","শুভ রাত্রি"],["allah hafez","Goodbye (may Allah protect you)","আল্লাহ হাফেজ"],
+    ["assalamu alaikum","Peace be upon you","আসসালামু আলাইকুম"],
+    ["ami website chai","I want a website","আমি ওয়েবসাইট চাই"],
+    ["dam koto","How much is the price?","দাম কত?"],["kobe pabo","When will I get it?","কবে পাব?"],
+    ["jogajog korun","Please contact me","যোগাযোগ করুন"],
+    ["ekhon busy achi","I am busy now","এখন ব্যস্ত আছি"],
+    ["pore kotha hobe","We will talk later","পরে কথা হবে"],
+    ["bujhi nai","I did not understand","বুঝি নাই"],["abar bolo","Say it again","আবার বলো"],
+    ["opekkha korun","Please wait","অপেক্ষা করুন"],["shagotom","Welcome","স্বাগতম"],
+    ["obhinondon","Congratulations","অভিনন্দন"],["shuvo jonmodin","Happy birthday","শুভ জন্মদিন"],
+    ["valobashi","I love you","ভালোবাসি"],["bondhu","Friend","বন্ধু"],
+    ["poribar","Family","পরিবার"],["bari","Home / house","বাড়ি"],["kaj","Work","কাজ"],
+    ["somoy","Time","সময়"],["taka","Money / taka","টাকা"],["khabar","Food","খাবার"],
+    ["pani","Water","পানি"],["boi","Book","বই"],["valo","Good","ভালো"],
+    ["sundor","Beautiful","সুন্দর"],["onek","Many / a lot","অনেক"],["kom","Less / low","কম"],
+    ["beshi","More / too much","বেশি"],["ekhon","Now","এখন"],["ajke","Today","আজকে"],
+    ["kalke","Tomorrow","কালকে"],["gotokal","Yesterday","গতকাল"],
+    ["thank you","Dhonnobad","ধন্যবাদ"],["how are you","Kemon achen?","কেমন আছেন?"],
+    ["good morning","Shuvo sokal","শুভ সকাল"],["good night","Shuvo rat","শুভ রাত্রি"],
+    ["welcome","Shagotom","স্বাগতম"],["congratulations","Obhinondon","অভিনন্দন"],
+    ["happy birthday","Shuvo jonmodin","শুভ জন্মদিন"],["i love you","Ami tomake valobashi","আমি তোমাকে ভালোবাসি"],
+    ["please wait","Opekkha korun","অপেক্ষা করুন"],["see you later","Pore dekha hobe","পরে দেখা হবে"],
+    ["what is your name","Tomar nam ki?","তোমার নাম কী?"],["my name is","Amar nam holo","আমার নাম হলো"],
+    ["where are you from","Tumi kotha theke eshecho?","তুমি কোথা থেকে এসেছো?"],
+    ["i want a website","Ami website chai","আমি ওয়েবসাইট চাই"]
+  ];
+  function translationAnswer(text, lang){
+    var t=" "+normalizeBanglish(text).replace(/[^a-z0-9\u0980-\u09FF ]/g," ")+" ";
+    var wantBn=/banglay|bangla te|bengali te|বাংলায়|বাংলাতে/.test(t);
+    var best=null;
+    for(var i=0;i<TRANS.length;i++){
+      var key=TRANS[i][0];
+      if(t.indexOf(" "+key+" ")>-1 || t.indexOf(key)>-1){
+        if(!best || key.length>best[0].length) best=TRANS[i];
+      }
+    }
+    if(best){
+      if(wantBn) return "<strong>"+best[2]+"</strong>\n(Banglish: "+best[0]+")";
+      if(lang==="bn") return "ইংরেজিতে: <strong>"+best[1]+"</strong>";
+      if(lang==="bl") return "English e: <strong>"+best[1]+"</strong>\nBanglay: "+best[2];
+      return "In Bangla: <strong>"+best[2]+"</strong> (Banglish: "+best[0]+")";
+    }
+    var phrase=text.replace(/translate|onubad|mane ki|english e ki hobe|english ki|banglay ki bole|banglay ki|ki hobe|bolun|bolo|[:?]/gi,"").trim();
+    if(phrase.length>1){
+      var url="https://translate.google.com/?sl=auto&tl="+(wantBn?"bn":"en")+"&text="+encodeURIComponent(phrase)+"&op=translate";
+      var label=lang==="en"?"🌐 Open in Google Translate":lang==="bl"?"🌐 Google Translate e dekhun":"🌐 Google Translate-এ দেখুন";
+      return (lang==="en"?"I don't have that exact phrase memorised, but here it is translated:"
+            :lang==="bl"?"Ei bakko ta amar mukhosto nai, tobe ekhane onubad dekhte paren:"
+            :"এই বাক্যটা আমার মুখস্থ নেই, তবে এখানে অনুবাদ দেখতে পারেন:")
+        +'\n<a class="search-btn" href="'+url+'" target="_blank" rel="noopener">'+label+'</a>';
+    }
+    return lang==="en" ? "Sure — which word or sentence should I translate? Write it like: “dhonnobad mane ki” or “translate: good morning”."
+         : lang==="bl" ? "Obosshoi — kon shobdo ba bakko onubad korbo? Evabe likhun: “dhonnobad mane ki” ba “translate: good morning”."
+         : "অবশ্যই — কোন শব্দ বা বাক্য অনুবাদ করব? এভাবে লিখুন: “ধন্যবাদ মানে কী” বা “translate: good morning”।";
+  }
+  /* ---- writing help ---- */
+  function writingAnswer(text, lang){
+    var t=" "+normalizeBanglish(text)+" ";
+    var topic="";
+    var m=text.match(/(?:niye|about|for|:)\s+(.+)$/i);
+    if(m) topic=m[1].replace(/caption|post|message|email|likhe dao|likhun|write/gi,"").trim();
+    if(!topic){
+      if(has(t,["restaurant"])) topic="restaurant";
+      else if(has(t,["website","web design"])) topic="website service";
+      else if(has(t,["jonmodin","birthday"])) topic="birthday";
+      else if(has(t,["eid"])) topic="Eid";
+      else if(has(t,["shop","dokan","product"])) topic="online shop";
+    }
+    var subject=topic||"your business";
+    if(has(t,["email","mail","ইমেইল"])){
+      if(lang==="bl") return "Ekta sohoj email template dilam — nam ar bishoy bodle nilei hobe:\n\n<strong>Subject:</strong> "+subject+" niye jante chai\n\nAssalamu alaikum,\nAmi "+subject+" somporke bistarito jante chai. Dayakore dam, somoy ar ki ki thakbe janaben.\n\nDhonnobad,\n[Apnar nam]\n[Mobile number]";
+      if(lang==="bn") return "একটা সহজ email template দিলাম — নাম আর বিষয় বদলে নিলেই হবে:\n\n<strong>Subject:</strong> "+subject+" নিয়ে জানতে চাই\n\nআসসালামু আলাইকুম,\nআমি "+subject+" সম্পর্কে বিস্তারিত জানতে চাই। দয়াকরে দাম, সময় আর কী কী থাকবে জানাবেন।\n\nধন্যবাদ,\n[আপনার নাম]\n[মোবাইল নম্বর]";
+      return "Here's a simple email template — just change the name and topic:\n\n<strong>Subject:</strong> Enquiry about "+subject+"\n\nHello,\nI would like to know more about "+subject+". Please share the price, timeline and what's included.\n\nThank you,\n[Your name]\n[Mobile number]";
+    }
+    if(has(t,["message","meseg","sms","মেসেজ"])){
+      if(lang==="bl") return "Ei message ta pathate paren:\n\n“Assalamu alaikum, ami "+subject+" niye kotha bolte chai. Apnar subidha moto somoye ektu janaben ki? Dhonnobad.”\n\nChaile kar jonno message ta bolun, aro sajiye dicchi.";
+      if(lang==="bn") return "এই message-টা পাঠাতে পারেন:\n\n“আসসালামু আলাইকুম, আমি "+subject+" নিয়ে কথা বলতে চাই। আপনার সুবিধামতো সময়ে একটু জানাবেন কি? ধন্যবাদ।”\n\nচাইলে কার জন্য message-টা বলুন, আরও সাজিয়ে দিচ্ছি।";
+      return "You can send this message:\n\n“Hello, I'd like to talk about "+subject+". Could you please let me know a convenient time? Thank you.”\n\nTell me who it's for and I'll polish it further.";
+    }
+    // caption / post
+    if(lang==="bl") return "Caption er ekta ready version dilam:\n\n“"+subject+" niye vabchen? Sothik somoy ekhoni! ✨\nMan-sommoto kaj, porishkar dam ar druto delivery — bistarito jante inbox korun. 📩”\n\nProduct/business er nam ar offer thakle bolun, caption ta aro specific kore dicchi.";
+    if(lang==="bn") return "Caption-এর একটা ready version দিলাম:\n\n“"+subject+" নিয়ে ভাবছেন? সঠিক সময় এখনই! ✨\nমানসম্মত কাজ, পরিষ্কার দাম আর দ্রুত delivery — বিস্তারিত জানতে inbox করুন। 📩”\n\nProduct/business-এর নাম আর offer থাকলে বলুন, caption-টা আরও specific করে দিচ্ছি।";
+    return "Here's a ready caption:\n\n“Thinking about "+subject+"? Now is the right time! ✨\nQuality work, clear pricing and fast delivery — inbox us for details. 📩”\n\nShare your product/business name and any offer, and I'll make it more specific.";
+  }
+  function adviceAnswer(text, lang){
+    var t=" "+normalizeBanglish(text)+" ";
+    if(has(t,["facebook page","page naki website","website naki page"])){
+      if(lang==="en") return "Both help, but they do different jobs:\n<ul><li><strong>Facebook page</strong> — quick reach, but you don't own it; rules and reach can change anytime</li><li><strong>Website</strong> — your own address on Google, builds trust, works 24/7</li></ul>\nMost businesses do best with a page <em>plus</em> a website linked together.";
+      if(lang==="bl") return "Dutoi kaje lage, tobe kaj alada:\n<ul><li><strong>Facebook page</strong> — druto manush pay, kintu eta apnar nijer na; niyom ar reach jekono somoy bodlate pare</li><li><strong>Website</strong> — Google e apnar nijer thikana, biswas bare, 24/7 kaj kore</li></ul>\nBesirvag business er jonno page <em>ar</em> website eksathe thaklei sobcheye valo.";
+      return "দুটোই কাজে লাগে, তবে কাজ আলাদা:\n<ul><li><strong>Facebook page</strong> — দ্রুত মানুষ পায়, কিন্তু এটা আপনার নিজের না; নিয়ম আর reach যেকোনো সময় বদলাতে পারে</li><li><strong>Website</strong> — Google-এ আপনার নিজের ঠিকানা, বিশ্বাস বাড়ে, 24/7 কাজ করে</li></ul>\nবেশিরভাগ business-এর জন্য page <em>আর</em> website একসঙ্গে থাকলেই সবচেয়ে ভালো।";
+    }
+    if(lang==="en") return "A few things that genuinely help get customers online:\n<ul><li>A fast, mobile-friendly website with clear prices/services and a WhatsApp button</li><li>Google Business Profile so nearby people find you</li><li>Regular Facebook posts showing real work, not just offers</li><li>Reply to messages quickly — speed wins customers</li></ul>\nWant me to note your business type in a brief so Bonkim can suggest the right site?";
+    if(lang==="bl") return "Online e customer pete ja sotti kaje lage:\n<ul><li>Fast, mobile-friendly website — clear service/dam ar WhatsApp button shoho</li><li>Google Business Profile, jate kacher manush khuje pay</li><li>Facebook e niyomito asol kajer post, shudhu offer na</li><li>Message er uttor druto din — druto reply manei customer</li></ul>\nApnar business er dhoron ta brief e likhe dei, Bonkim thik site ta suggest korte parben?";
+    return "Online-এ customer পেতে যা সত্যি কাজে লাগে:\n<ul><li>Fast, mobile-friendly ওয়েবসাইট — clear service/দাম আর WhatsApp button-সহ</li><li>Google Business Profile, যাতে কাছের মানুষ খুঁজে পায়</li><li>Facebook-এ নিয়মিত আসল কাজের post, শুধু offer না</li><li>Message-এর উত্তর দ্রুত দিন — দ্রুত reply মানেই customer</li></ul>\nআপনার business-এর ধরনটা brief-এ লিখে দিই, Bonkim ঠিক সাইটটা suggest করতে পারবেন?";
+  }
+  function clarifyingFallback(text, lang){
+    var questionLike=/\?|^(ke|kobe|kothay|keno|kivabe|konta|ki|who|when|where|why|how|what)\b/i.test(normalizeBanglish(text).trim())
+      || /(কে|কবে|কোথায়|কেন|কীভাবে|কী)/.test(text);
+    if(questionLike){
+      return (lang==="en"
+        ? pickRotate(["Honestly, I don't know that one yet 🙏 I won't guess — here's the exact answer on Google:",
+                      "That's beyond what I know for sure 🙏 Better to check the real source than hear a guess from me:"])
+        : lang==="bl"
+        ? pickRotate(["Sotti bolte, eta ami ekhono thik jani na 🙏 Onuman kore bolbo na — Google e sothik uttor ta dekhun:",
+                      "Eta niye ami nishchit na 🙏 Vul onumaner cheye asol jaygay dekha valo:"])
+        : pickRotate(["সত্যি বলতে, এটা আমি এখনো ঠিক জানি না 🙏 অনুমান করে বলব না — Google-এ সঠিক উত্তরটা দেখুন:",
+                      "এটা নিয়ে আমি নিশ্চিত না 🙏 ভুল অনুমানের চেয়ে আসল জায়গায় দেখা ভালো:"]))
+        + googleBtn(text,lang)
+        + (lang==="en" ? "\n\nOr ask me about websites, calculations, or general topics I do know."
+           : lang==="bl" ? "\n\nBa website, hisab, ba sadharon bishoy niye jigges korun — ogulo ami pari."
+           : "\n\nবা ওয়েবসাইট, হিসাব, বা সাধারণ বিষয় নিয়ে জিজ্ঞেস করুন — ওগুলো আমি পারি।");
+    }
+    if(lang==="en") return pickRotate([
+      "I want to help with that — could you tell me a little more? Is it about a <strong>website</strong> (price, service, order), a <strong>general question</strong>, or a <strong>calculation</strong>?",
+      "Hmm, I didn't quite catch that. 🙂 Are you asking about website pricing, a service, or something general? One more line will help me answer properly."]);
+    if(lang==="bl") return pickRotate([
+      "Sahajjo korte chai — arektu bolben ki? Eta ki <strong>website</strong> niye (dam, service, order), <strong>sadharon proshno</strong>, naki <strong>hisab</strong>?",
+      "Hmm, thik bujhlam na. 🙂 Website er dam, service, naki sadharon kichu jante chan? Arek line likhle thik moto uttor dite parbo."]);
+    return pickRotate([
+      "সাহায্য করতে চাই — আরেকটু বলবেন কি? এটা কি <strong>ওয়েবসাইট</strong> নিয়ে (দাম, সার্ভিস, order), <strong>সাধারণ প্রশ্ন</strong>, নাকি <strong>হিসাব</strong>?",
+      "হুম, ঠিক বুঝলাম না। 🙂 ওয়েবসাইটের দাম, সার্ভিস, নাকি সাধারণ কিছু জানতে চান? আরেক লাইন লিখলে ঠিকমতো উত্তর দিতে পারব।"]);
   }
 
   /* ---------------- general brain ---------------- */
@@ -1126,7 +1623,7 @@
            : lang==="bl" ? "🪙 Toss e uthlo <strong>"+(coin?"Heads":"Tails")+"</strong>!"
            : "🪙 টসে উঠলো <strong>"+(coin?"হেড (Heads)":"টেল (Tails)")+"</strong>!";
     }
-    if(has(t,["ছক্কা","লুডু","dice","ডাইস"])){
+    if(has(t,["ছক্কা","লুডু","dice","ডাইস","chokka","ludu"])){
       var d=1+Math.floor(Math.random()*6);
       return lang==="en" ? "🎲 You rolled a <strong>"+d+"</strong>!"
            : lang==="bl" ? "🎲 Chokkay uthlo <strong>"+d+"</strong>!"
@@ -1142,7 +1639,7 @@
            : "🎲 "+lo+" থেকে "+hi+"-এর মধ্যে এলোমেলো সংখ্যা: <strong>"+r+"</strong>";
     }
     // multiplication table
-    var tbl=t.match(/(\d{1,2})\s*(?:এর|er)?\s*(?:নামতা|multiplication table|table)/);
+    var tbl=t.match(/(\d{1,2})\s*(?:এর|er)?\s*(?:নামতা|namta|multiplication table|table)/);
     if(tbl){
       var n=parseInt(tbl[1],10), lines=[];
       for(var k=1;k<=10;k++) lines.push(n+" × "+k+" = "+(n*k));
@@ -1176,6 +1673,114 @@
     for(var g=0;g<GK.length;g++){
       if(has(t,GK[g][0])) return lang==="en" ? GK[g][2] : lang==="bl" ? (GK[g][3]||GK[g][1]) : GK[g][1];
     }
+    if(has(t,["train","training","shikhba","shikhte thak","onnoder ai","onno ai bot","chatgpt er moto","gemini er moto"])){
+      return lang==="en" ? "I'm learning every day — Bonkim keeps training me to understand Bangla, Banglish and English better, and to talk naturally like modern AI assistants. 😊 Try me: ask about a website, or anything general."
+           : lang==="bl" ? "Ami protidin shikhchi — Bonkim amake train korchen jate Bangla, Banglish ar English aro valo bujhi, ar adhunik AI bot der moto savabik vabe kotha bolte pari. 😊 Test kore dekhun: website niye ba sadharon kichu jigges korun."
+           : "আমি প্রতিদিন শিখছি — Bonkim আমাকে train করছেন যাতে বাংলা, Banglish আর English আরও ভালো বুঝি, আর আধুনিক AI bot-দের মতো স্বাভাবিকভাবে কথা বলতে পারি। 😊 Test করে দেখুন: ওয়েবসাইট নিয়ে বা সাধারণ কিছু জিজ্ঞেস করুন।";
+    }
+    // capabilities / help
+    if(has(t,["ki paro","ki ki paro","ki korte paro","what can you do","sahajjo koro","help koro","menu","তুমি কী পারো","কী কী পারো","সাহায্য করো"])){
+      return lang==="en" ? "Quite a lot! 😊 I can:\n<ul><li>Explain Bonkim's <strong>website services, pricing and process</strong> and prepare your project brief</li><li>Answer <strong>general questions</strong> — Bangladesh, science, technology</li><li>Do <strong>calculations and conversions</strong></li><li><strong>Translate</strong> Bangla ↔ English ↔ Banglish</li><li>Help write a <strong>caption, message or email</strong></li><li>Tell a joke, or motivate you on a tough day</li></ul>\nJust type what you need."
+           : lang==="bl" ? "Onek kichui pari! 😊 Ami:\n<ul><li>Bonkim er <strong>website service, dam ar process</strong> bujhiye project brief toiri korte pari</li><li><strong>Sadharon proshner</strong> uttor dite pari — Bangladesh, biggan, technology</li><li><strong>Hisab ar conversion</strong> korte pari</li><li>Bangla ↔ English ↔ Banglish <strong>onubad</strong> korte pari</li><li><strong>Caption, message ba email</strong> likhte sahajjo korte pari</li><li>Mojar kotha bolte pari, mon kharap thakle utsaho dite pari</li></ul>\nJa lagbe likhun."
+           : "অনেক কিছুই পারি! 😊 আমি:\n<ul><li>Bonkim-এর <strong>ওয়েবসাইট সার্ভিস, দাম আর process</strong> বুঝিয়ে project brief তৈরি করতে পারি</li><li><strong>সাধারণ প্রশ্নের</strong> উত্তর দিতে পারি — বাংলাদেশ, বিজ্ঞান, প্রযুক্তি</li><li><strong>হিসাব আর conversion</strong> করতে পারি</li><li>বাংলা ↔ English ↔ Banglish <strong>অনুবাদ</strong> করতে পারি</li><li><strong>Caption, message বা email</strong> লিখতে সাহায্য করতে পারি</li><li>মজার কথা বলতে পারি, মন খারাপ থাকলে উৎসাহ দিতে পারি</li></ul>\nযা লাগবে লিখুন।";
+    }
+    // small talk
+    if(has(t,["ki koro","ki korcho","ki korchen","what are you doing","কী করো","কি করো","কী করছ"])){
+      return lang==="en" ? "Just here, ready to help you! 😊 Thinking about a website, or shall we chat about something else?"
+           : lang==="bl" ? "Ekhanei achi, apnake sahajjo korar jonno ready! 😊 Website niye vabchen, naki onno kichu niye kotha bolbo?"
+           : "এখানেই আছি, আপনাকে সাহায্য করার জন্য ready! 😊 ওয়েবসাইট নিয়ে ভাবছেন, নাকি অন্য কিছু নিয়ে কথা বলব?";
+    }
+    if(has(t,["kheyecho","khaiso","khaicho","have you eaten","খেয়েছ","খাইছ"])){
+      return lang==="en" ? "Ha, I run on electricity, not rice! 😄 Have you eaten? Take care of yourself."
+           : lang==="bl" ? "Ha, ami bhat na, current e choli! 😄 Apni kheyechen to? Nijer jotno nin."
+           : "হা, আমি ভাত না, কারেন্টে চলি! 😄 আপনি খেয়েছেন তো? নিজের যত্ন নিন।";
+    }
+    if(has(t,["tumi ki manush","manush naki","are you human","robot naki","তুমি কি মানুষ","মানুষ নাকি"])){
+      return lang==="en" ? "No, I'm <strong>Bonkiq</strong>, a chatbot built by Bonkim Chakrobarty — but I try to talk as naturally as I can. 😊"
+           : lang==="bl" ? "Na, ami <strong>Bonkiq</strong>, Bonkim Chakrobarty-r banano chatbot — tobe jotota pari savabik vabe kotha bolar chesta kori. 😊"
+           : "না, আমি <strong>Bonkiq</strong>, Bonkim Chakrobarty-র বানানো chatbot — তবে যতটা পারি স্বাভাবিকভাবে কথা বলার চেষ্টা করি। 😊";
+    }
+    if(has(t,["tomar boyosh","boyosh koto tomar","how old are you","তোমার বয়স"])){
+      return lang==="en" ? "I'm quite new — Bonkim built me recently, so I'm still learning every day. 😊"
+           : lang==="bl" ? "Ami ekdom notun — Bonkim amake kichudin agei baniyechen, tai protidin shikhchi. 😊"
+           : "আমি একদম নতুন — Bonkim আমাকে কিছুদিন আগেই বানিয়েছেন, তাই প্রতিদিন শিখছি। 😊";
+    }
+    if(has(t,["kothay thako","where do you live","kothay thaken","কোথায় থাকো","কোথায় থাকেন"])){
+      return lang==="en" ? "I live right here on the internet — on bonkim.digital and wherever Bonkim puts me. 😊"
+           : lang==="bl" ? "Ami internet ei thaki — bonkim.digital e, ar Bonkim jekhane bosan sekhanei. 😊"
+           : "আমি ইন্টারনেটেই থাকি — bonkim.digital-এ, আর Bonkim যেখানে বসান সেখানেই। 😊";
+    }
+    if(has(t,["bored","valo lagche na","valo lage na","mon valo na","একঘেয়ে","ভালো লাগছে না"])){
+      var bArr=JOKES[lang]||JOKES.bn;
+      return (lang==="en" ? "Let's fix that mood. 😊\n" : lang==="bl" ? "Mon ta valo kore dei. 😊\n" : "মনটা ভালো করে দিই। 😊\n")
+        + bArr[jokeIdx++ % bArr.length]
+        + (lang==="en" ? "\n\nWant another, or shall we plan something useful?" : lang==="bl" ? "\n\nArekta shunben, naki kajer kichu plan korbo?" : "\n\nআরেকটা শুনবেন, নাকি কাজের কিছু plan করব?");
+    }
+    if(has(t,["sundor","darun","osadharon","tumi smart","valo laglo","সুন্দর","দারুণ","অসাধারণ","ভালো লাগল"]) && !has(t,["website","site","design"])){
+      return lang==="en" ? "Thank you, that means a lot! 😊 Bonkim trained me to be helpful — tell me what else you need."
+           : lang==="bl" ? "Dhonnobad, khub valo laglo shune! 😊 Bonkim amake sahajjo korar jonnoi train korechen — bolun aro ki lagbe."
+           : "ধন্যবাদ, খুব ভালো লাগল শুনে! 😊 Bonkim আমাকে সাহায্য করার জন্যই train করেছেন — বলুন আর কী লাগবে।";
+    }
+    if(has(t,["sorry","dukkhito","maaf koro","সরি","দুঃখিত","মাফ করো"])){
+      return lang==="en" ? "No need to say sorry at all! 😊 Tell me what you need."
+           : lang==="bl" ? "Sorry bolar kichui nai! 😊 Bolun ki lagbe."
+           : "সরি বলার কিছুই নেই! 😊 বলুন কী লাগবে।";
+    }
+    if(has(t,["eid mubarak","ঈদ মোবারক"])){
+      return lang==="en" ? "Eid Mubarak to you and your family! 🌙✨" : lang==="bl" ? "Apnake ar apnar poribarke Eid Mubarak! 🌙✨" : "আপনাকে আর আপনার পরিবারকে ঈদ মোবারক! 🌙✨";
+    }
+    // tomorrow / yesterday date
+    if(has(t,["kalke koto tarikh","kal koto tarikh","tomorrow date","tomorrow's date","gotokal koto tarikh","yesterday date","কালকে কত তারিখ","গতকাল কত তারিখ"])){
+      var off=/gotokal|yesterday|গতকাল/.test(t) ? -1 : 1;
+      var d2=new Date(Date.now()+off*86400000);
+      var loc2=lang==="bn"?"bn-BD":"en-GB";
+      var ds=new Intl.DateTimeFormat(loc2,{timeZone:"Asia/Dhaka",weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d2);
+      return lang==="en" ? (off>0?"Tomorrow is ":"Yesterday was ")+"<strong>"+ds+"</strong>."
+           : lang==="bl" ? (off>0?"Kalke ":"Gotokal ")+"<strong>"+ds+"</strong>."
+           : (off>0?"কালকে ":"গতকাল ")+"<strong>"+ds+"</strong>।";
+    }
+    // discount calculation
+    if(/\d+(?:\.\d+)?\s*%/.test(t) && has(t,["discount","char"])){
+      var pctM=t.match(/(\d+(?:\.\d+)?)\s*%/);
+      var nums=t.match(/\d+(?:\.\d+)?/g)||[];
+      var pctD=parseFloat(pctM[1]), baseD=null;
+      for(var di=0;di<nums.length;di++){ if(parseFloat(nums[di])!==pctD){ baseD=parseFloat(nums[di]); break; } }
+      if(baseD!==null && isFinite(baseD) && pctD<=100){
+        var cut=baseD*pctD/100, finalP=baseD-cut;
+        return lang==="en" ? baseD+" with "+pctD+"% discount = <strong>"+fmtNum(finalP)+"</strong> (you save "+fmtNum(cut)+")"
+             : lang==="bl" ? baseD+" takay "+pctD+"% discount e dam hobe <strong>"+fmtNum(finalP)+"</strong> taka (char "+fmtNum(cut)+" taka)"
+             : baseD+" টাকায় "+pctD+"% discount-এ দাম হবে <strong>"+fmtNum(finalP)+"</strong> টাকা (ছাড় "+fmtNum(cut)+" টাকা)";
+      }
+    }
+    // unit price: "5 tar dam 100 taka hole 1 tar dam koto"
+    var unit=t.match(/(\d+(?:\.\d+)?)\s*(?:tar|ta|ti|er|r|টি|টা)?\s*(?:dam|দাম)\s*(\d+(?:\.\d+)?)/);
+    if(unit && has(t,["1 tar","ekta","একটার","proti","প্রতি","per"])){
+      var qty=parseFloat(unit[1]), tot=parseFloat(unit[2]);
+      if(qty>0) return lang==="en" ? "Each one costs <strong>"+fmtNum(tot/qty)+" taka</strong> ("+tot+" ÷ "+qty+")."
+        : lang==="bl" ? "Proti tar dam <strong>"+fmtNum(tot/qty)+" taka</strong> ("+tot+" ÷ "+qty+")."
+        : "প্রতিটার দাম <strong>"+fmtNum(tot/qty)+" টাকা</strong> ("+tot+" ÷ "+qty+")।";
+    }
+    // extra general knowledge
+    if(has(t,["everest","এভারেস্ট","highest mountain","sobcheye uchu pahar","সবচেয়ে উঁচু পাহাড়"])){
+      return lang==="en" ? "The highest mountain on Earth is <strong>Mount Everest</strong> (about 8,849 m) in the Himalayas. 🏔️"
+           : lang==="bl" ? "Prithibir sobcheye uchu pahar <strong>Mount Everest</strong> (pray 8,849 meter), Himalaya te. 🏔️"
+           : "পৃথিবীর সবচেয়ে উঁচু পাহাড় <strong>মাউন্ট এভারেস্ট</strong> (প্রায় ৮,৮৪৯ মিটার), হিমালয়ে। 🏔️";
+    }
+    if(has(t,["longest river","sobcheye lomba nodi","সবচেয়ে লম্বা নদী","nile","নীল নদ"])){
+      return lang==="en" ? "The longest river in the world is generally considered the <strong>Nile</strong> (about 6,650 km) in Africa."
+           : lang==="bl" ? "Bishwer sobcheye lomba nodi sadharonoto <strong>Nile</strong> (pray 6,650 km), Africa te."
+           : "বিশ্বের সবচেয়ে লম্বা নদী সাধারণত <strong>নীল নদ</strong> (প্রায় ৬,৬৫০ কিমি), আফ্রিকায়।";
+    }
+    if(has(t,["cox's bazar","coxs bazar","কক্সবাজার","longest beach"])){
+      return lang==="en" ? "<strong>Cox's Bazar</strong> in Bangladesh has one of the longest natural sea beaches in the world (about 120 km). 🏖️"
+           : lang==="bl" ? "Bangladesh er <strong>Cox's Bazar</strong> bishwer onnotomo lomba prakritik somudro soikot (pray 120 km). 🏖️"
+           : "বাংলাদেশের <strong>কক্সবাজার</strong> বিশ্বের অন্যতম লম্বা প্রাকৃতিক সমুদ্র সৈকত (প্রায় ১২০ কিমি)। 🏖️";
+    }
+    if(has(t,["sundarban","সুন্দরবন"])){
+      return lang==="en" ? "The <strong>Sundarbans</strong> is the world's largest mangrove forest, shared by Bangladesh and India — home of the Bengal tiger. 🌿🐅"
+           : lang==="bl" ? "<strong>Sundarban</strong> bishwer sobcheye boro mangrove bon, Bangladesh ar Bharat jure — Bengal tiger er bari. 🌿🐅"
+           : "<strong>সুন্দরবন</strong> বিশ্বের সবচেয়ে বড় ম্যানগ্রোভ বন, বাংলাদেশ আর ভারত জুড়ে — বেঙ্গল টাইগারের বাড়ি। 🌿🐅";
+    }
     // time-sensitive: honest + google
     if(has(t,["আবহাওয়া","weather","আজকের খবর","খবর কী","news today","latest news","সংবাদ","স্কোর","score","live match","খেলার ফল","সোনার দাম","gold price","তাপমাত্রা আজ","বৃষ্টি হবে"])){
       return (lang==="en"
@@ -1194,147 +1799,262 @@
     return false;
   }
   function respond(text){
+    turnCount++;
     var lang=detectLang(text);
     var t=" "+normalizeBanglish(text).trim()+" ";
+    var trimmed=normalizeBanglish(text).trim().replace(/[!?.।,]+$/,"").trim();
 
     if(flow){
-      if(/[\u0980-\u09FF]/.test(text)) lang="bn"; else lang=flow.lang||lang;
+      if(/[\u0980-\u09FF]/.test(text)) lang="bn"; else if(lang!=="en" || flow.lang==="bl") lang=flow.lang||lang;
       flow.lang=lang;
       if(flowStep(text,lang)) return;
     }
 
+    extractContext(text,lang);
+
     // typed yes/no to Bonkiq's last question
     if(pending){
-      var tt=text.toLowerCase().trim().replace(/[!।.]+$/,"");
-      var yesWords=["হ্যাঁ","হ্যা","ha","haa","yes","ok","okay","ঠিক আছে","thik ache","শুরু করো","shuru koro","করো","koro","দাও","dao","চলো","cholo","অবশ্যই","obosshoi","হ্যাঁ করো","ha koro","yes please","আরেকটা","arekta","আরেকটা বলো","arekta bolo"];
-      var noWords=["না","na","no","এখন না","ekhon na","পরে","pore","থাক","thak","না থাক"];
-      var wasPending=pending, pLang=pendingLang; pending=null;
+      var tt=trimmed;
+      var yesWords=["হ্যাঁ","হ্যা","ha","haa","hya","yes","ok","okay","ঠিক আছে","thik ache","শুরু করো","shuru koro","shuru","করো","koro","দাও","dao","চলো","cholo","অবশ্যই","obosshoi","হ্যাঁ করো","ha koro","ha obosshoi","yes please","আরেকটা","arekta","আরেকটা বলো","arekta bolo","ji","ji ha","accha","bolo","start","hmm ha","de dao","kore dao","thikache"];
+      var noWords=["না","na","no","এখন না","ekhon na","পরে","pore","থাক","thak","না থাক","na thak","lagbe na","chai na"];
+      var wasPending=pending, pLang=pendingLang;
       if(yesWords.indexOf(tt)>-1){
+        pending=null;
         if(wasPending==="brief"){ startFlow(pLang); return; }
-        botSay(generalAnswer("joke",pLang)); pending="joke"; pendingLang=pLang; return;
+        sayTopic("joke",generalAnswer("joke",pLang),pLang); pending="joke"; pendingLang=pLang; return;
       }
       if(noWords.indexOf(tt)>-1){
+        pending=null;
         botSay(pLang==="en" ? "No problem at all. 😊 Ask me anything else whenever you like."
              : pLang==="bl" ? "Thik ache, kono somossa nai. 😊 Onno kichu jante chaile jigges korun."
              : "ঠিক আছে, কোনো সমস্যা নেই। 😊 অন্য কিছু জানতে চাইলে জিজ্ঞেস করুন।");
         return;
       }
+      pending=null; // they moved on to something else — answer that instead
     }
 
     // creator / identity wins before greeting, sales intents and fallback
     var idAns=identityAnswer(text,lang);
-    if(idAns){ botSay(idAns); return; }
+    if(idAns){ sayTopic("identity",idAns,lang); return; }
+
+    // name / budget statements — remember and respond like a person
+    if(/(amar nam|my name is|আমার নাম)/i.test(text) && ctx.name && trimmed.split(/\s+/).length<=6){
+      sayTopic("smalltalk",
+        lang==="en" ? "Nice to meet you, <strong>"+escapeHtml(ctx.name)+"</strong>! 😊 How can Bonkiq help you today?"
+        : lang==="bl" ? "Porichito hoye valo laglo, <strong>"+escapeHtml(ctx.name)+"</strong>! 😊 Aj Bonkiq kivabe sahajjo korte pare?"
+        : "পরিচিত হয়ে ভালো লাগল, <strong>"+escapeHtml(ctx.name)+"</strong>! 😊 আজ Bonkiq কীভাবে সাহায্য করতে পারে?",lang);
+      return;
+    }
+    if(has(t,["budget"]) && ctx.budget && !has(t,["banate","banabo","website chai","order"])){
+      sayTopic("price",
+        (lang==="en" ? "Noted — budget <strong>"+ctx.budget+"</strong>. 👍 Bonkim will tell you honestly what's possible within it once he sees the requirement.\nShall I prepare the brief with this budget included?"
+         : lang==="bl" ? "Note korlam — budget <strong>"+ctx.budget+"</strong>. 👍 Requirement dekhle Bonkim sotti kore bole deben ei budget e ki ki somvob.\nBudget shoho brief ta toiri kore dei?"
+         : "Note করলাম — budget <strong>"+ctx.budget+"</strong>। 👍 Requirement দেখলে Bonkim সত্যি করে বলে দেবেন এই budget-এ কী কী সম্ভব।\nBudget-সহ brief-টা তৈরি করে দিই?"),lang);
+      pending="brief"; pendingLang=lang; return;
+    }
+
+    // follow-ups that only make sense with context
+    if(/^(aro bolo|aro bolun|details|detail bolo|bistarito|bistarito bolo|example dao|udhahoron dao|udhahoron|আরো বলো|বিস্তারিত|উদাহরণ দাও|tell me more|more details)$/.test(trimmed)){
+      sayTopic(ctx.topic||"general",detailAnswer(lang),lang); return;
+    }
+    if(/^(bujhi nai|bujhi na|bujhlam na|bujlam na|abar bolo|sohoj kore bolo|বুঝি নাই|বুঝলাম না|আবার বলো)$/.test(trimmed)){
+      var simple=DETAIL[ctx.topic] ? (DETAIL[ctx.topic][lang]||DETAIL[ctx.topic].en) : "";
+      sayTopic(ctx.topic||"general",
+        (lang==="en" ? "No worries, let me say it simply. 🙂 " : lang==="bl" ? "Somossa nai, sohoj kore bolchi. 🙂 " : "সমস্যা নেই, সহজ করে বলছি। 🙂 ")
+        + (simple || (lang==="en" ? "Tell me which part was unclear — price, time, payment, or the service itself?" : lang==="bl" ? "Kon ongsho ta bujhen ni bolun — dam, somoy, payment, naki service tai?" : "কোন অংশটা বোঝেননি বলুন — দাম, সময়, payment, নাকি সার্ভিসটাই?")),lang);
+      return;
+    }
+    if(/^(r|ar|tahole|then|and)?\s*(dam|price|khoroch|koto|koto taka|দাম|কত)$/.test(trimmed) || trimmed==="দাম কত"){
+      if(ctx.topic || ctx.siteType){ sayTopic("price",priceAnswer(lang),lang); pending="brief"; pendingLang=lang; return; }
+      sayTopic("price", lang==="en" ? "Price of what exactly — a business website, an online shop, or a landing page? Tell me the type and I'll explain how the price is worked out."
+        : lang==="bl" ? "Kiser dam jante chan — business website, online shop, naki landing page? Dhoron ta bolun, dam kivabe hisab hoy bujhiye dicchi."
+        : "কীসের দাম জানতে চান — business website, অনলাইন শপ, নাকি landing page? ধরনটা বলুন, দাম কীভাবে হিসাব হয় বুঝিয়ে দিচ্ছি।",lang);
+      return;
+    }
+    if(/^(r|ar|tahole|then)?\s*(payment|bkash|nagad|পেমেন্ট)$/.test(trimmed)){
+      sayTopic("payment",paymentAnswer(lang),lang); pending="brief"; pendingLang=lang; return;
+    }
+    if(/^(seta|eta|ota|that|it)\s+(ki hobe|ki|kivabe hobe|kobe hobe|hobe to|সেটা কী হবে)$/.test(trimmed) || trimmed==="সেটা কি হবে"){
+      sayTopic(ctx.topic||"general",detailAnswer(lang),lang); return;
+    }
+    if(/^(ha|yes|ok|accha|thik ache|হ্যাঁ)$/.test(trimmed)){
+      sayTopic("general", lang==="en" ? "Great! 😊 What would you like to do — start a website brief, see services, or ask something general?"
+        : lang==="bl" ? "Darun! 😊 Ki korte chan — website er brief shuru, service dekha, naki sadharon proshno?"
+        : "দারুণ! 😊 কী করতে চান — ওয়েবসাইটের brief শুরু, সার্ভিস দেখা, নাকি সাধারণ প্রশ্ন?",lang);
+      return;
+    }
 
     // "how are you" wins over a plain greeting (e.g. "Hi tmi kmn aco")
     if(has(t,["কেমন আছ","how are you","kemon acho","kemon achen","ki khobor","khobor ki"])){
-      botSay(generalAnswer(text,lang)); return;
+      sayTopic("smalltalk",generalAnswer(text,lang),lang); return;
     }
 
     // explicit brief actions first
-    if(has(t,["brief তৈরি","create my brief","brief toiri","আরেকটা brief","another brief","arektu brief","brief তৈরি করি"])){
+    if(has(t,["brief তৈরি","create my brief","brief toiri","আরেকটা brief","another brief","arekta brief","brief তৈরি করি","brief baniye dao","brief banate"])){
       startFlow(lang); return;
     }
     if(has(t,["আগে সার্ভিস","services first","age service"])){
-      botSay(tr("services",lang)); return;
+      sayTopic("services",tr("services",lang),lang); return;
     }
     if(has(t,["সাধারণ প্রশ্ন","general questions","sadharon proshno"])){
-      botSay(lang==="en"
+      sayTopic("general",lang==="en"
         ? "Of course! Ask me anything — Bangladesh, the world, science, technology… For example: “What is the capital of Bangladesh?”, “How many planets are there?”, “What is HTML?” 💡"
         : lang==="bl"
         ? "Obosshoi! Ja iccha jigges korun — Bangladesh, bishwa, biggan, technology… Jemon: “Bangladesher rajdhani kothay?”, “HTML ki?” 💡"
-        : "অবশ্যই! যা ইচ্ছা জিজ্ঞেস করুন — বাংলাদেশ, বিশ্ব, বিজ্ঞান, প্রযুক্তি… যেমন: “বাংলাদেশের রাজধানী কোথায়?”, “কয়টা গ্রহ আছে?”, “HTML কী?” 💡");
+        : "অবশ্যই! যা ইচ্ছা জিজ্ঞেস করুন — বাংলাদেশ, বিশ্ব, বিজ্ঞান, প্রযুক্তি… যেমন: “বাংলাদেশের রাজধানী কোথায়?”, “কয়টা গ্রহ আছে?”, “HTML কী?” 💡",lang);
       return;
     }
     if(has(t,["হিসাব করো","do a calculation","hisab koro","হিসাব"])){
-      botSay(lang==="en"
+      sayTopic("math",lang==="en"
         ? "Sure! Type any calculation — like <strong>25*4+10</strong>, or ask “20% of 500”. I can also convert km↔mile, kg↔pound, °C↔°F. 🧮"
         : lang==="bl"
         ? "Obosshoi! Jekono hisab likhun — jemon <strong>25*4+10</strong>, ba “500 er 20%”. km↔mile, kg↔pound, °C↔°F o convert korte pari. 🧮"
-        : "অবশ্যই! যেকোনো হিসাব লিখুন — যেমন <strong>25*4+10</strong>, অথবা “৫০০-এর ২০%”। km↔mile, kg↔pound, °C↔°F-ও রূপান্তর করতে পারি। 🧮");
+        : "অবশ্যই! যেকোনো হিসাব লিখুন — যেমন <strong>25*4+10</strong>, অথবা “৫০০-এর ২০%”। km↔mile, kg↔pound, °C↔°F-ও রূপান্তর করতে পারি। 🧮",lang);
       return;
     }
 
-    if(has(t,["আসসালামু","assalamu","hello","হাই"," hi ","hey","হ্যালো","salam"])){
-      botSay(tr("greeting",lang)); return;
+    // translation / writing / advice before generic website matching
+    if(has(t,["mane ki","english e ki","english ki hobe","banglay ki","bangla te ki","translate","onubad","মানে কী","ইংরেজিতে কী","বাংলায় কী","অনুবাদ"]) && !has(t,["website banate","dam koto hobe website"])){
+      sayTopic("translation",translationAnswer(text,lang),lang); return;
     }
-    if(has(t,["ধন্যবাদ","thank","dhonnobad","শুকরিয়া","shukriya"])){
-      botSay(tr("thanks",lang)); return;
+    if(hasFuzzy(t,["caption","ক্যাপশন"]) && has(t,["likhe","likho","likhun","write","dao","লিখে","লিখুন","baniye dao"])
+       || has(t,["post likhe","status likhe","message likhe","email likhe","mail likhe","পোস্ট লিখে","মেসেজ লিখে","ইমেইল লিখে","write a caption","write a post","write an email","write a message"])){
+      sayTopic("writing",writingAnswer(text,lang),lang); return;
     }
-    if(has(t,["বিদায়","bye","আল্লাহ হাফেজ","allah hafez","goodbye","biday"])){
-      botSay(tr("bye",lang)); return;
+    if(has(t,["customer pabo","customer kivabe","sell barabo","bikri barabo","online business","business barabo","facebook page naki","page naki website","website naki page","কাস্টমার পাব","বিক্রি বাড়াব","অনলাইন ব্যবসা"])){
+      sayTopic("advice",adviceAnswer(text,lang),lang); pending="brief"; pendingLang=lang; return;
     }
-    // lead triggers
-    if(has(t,["ওয়েবসাইট বানাতে চাই","website banate chai","site banate chai","shop banate chai","website chai","site chai","website banabo","site banabo","want a website","need a website","ওয়েবসাইট লাগবে","website lagbe","site lagbe","ওয়েবসাইট বানাব","কাজ দিতে চাই","hire","order করতে","অর্ডার","quote","ওয়েবসাইট বানিয়ে","website baniye dao","get started","শুরু করতে চাই"])){
-      startFlow(lang); return;
+
+    // sales-assistant intents (before price/generic website)
+    if(hasFuzzy(t,["payment","bkash","nagad","পেমেন্ট","বিকাশ","নগদ"]) || has(t,["advance dite","kisti","installment","bank transfer","taka kivabe dibo","taka kivabe pathabo","payment kivabe","how do i pay","how to pay","pay korte","pay korbo"])){
+      sayTopic("payment",paymentAnswer(lang),lang); pending="brief"; pendingLang=lang; return;
     }
-    if(has(t,["দাম","খরচ","price","cost","কত টাকা","koto taka","dam","khoroch","koto lagbe","koto porbe","rate koto","charge","বাজেট","budget","how much"])){
-      flow={step:"type",lang:lang,data:{}};
-      botSay(tr("priceIntro",lang)+"\n\n"+tr("startLead",lang));
+    // maths / currency questions beat the sales price branch
+    if(/\d+\s*%/.test(t) && has(t,["discount","char"])
+       || has(t,["dollar","usd"]) && has(t,["taka","rate"])
+       || /\d+\s*(tar|ta|ti|er|r)?\s*dam\s*\d+/.test(t)){
+      var mathAns=generalAnswer(text,lang);
+      if(mathAns){ sayTopic("math",mathAns,lang); return; }
+    }
+    if(has(t,["dam beshi","dam besi","eto dam","kom hobe na","komano jabe","discount","char diben","budget kom","sosta","দাম বেশি","কম হবে না","ডিসকাউন্ট","সস্তা","too expensive","price is high","can you reduce"])){
+      sayTopic("price",objectionAnswer(lang),lang); pending="brief"; pendingLang=lang; return;
+    }
+    if(has(t,["keno apni","keno bonkim","why choose","why you","apnakei keno","oviggota","experience","biswas korbo","trust","guarantee","কেন আপনি","অভিজ্ঞতা","বিশ্বাস","গ্যারান্টি","ager kaj","previous work quality"])){
+      sayTopic("why",whyAnswer(lang),lang); return;
+    }
+    if(has(t,["kivabe order","order kivabe","kaj shuru kivabe","process ki","kivabe shuru","how to order","how does it work","কীভাবে অর্ডার","কাজ শুরু কীভাবে","প্রসেস"])){
+      sayTopic("process",processAnswer(lang),lang); pending="brief"; pendingLang=lang; return;
+    }
+    if(has(t,["ki ki lagbe","ki lagbe website","lagbe ki ki","requirements","what do you need","কী কী লাগবে","কি কি লাগবে","logo lagbe","chobi lagbe","content lagbe"])){
+      sayTopic("requirements",requirementsAnswer(lang),lang); pending="brief"; pendingLang=lang; return;
+    }
+    if(has(t,[" seo ","seo kore","seo lagbe","seo diben","seo service","google e asbe","google e pabo","rank korbe","এসইও","গুগলে আসবে"]) && !has(t,["seo ki","what is seo","seo mane"])){
+      sayTopic("seo",seoSpeedAnswer(lang,"seo"),lang); pending="brief"; pendingLang=lang; return;
+    }
+    if(has(t,["slow","site slow","website slow","speed barano","speed kom","সাইট স্লো","স্পিড"]) && !has(t,["speed of light","alor goti"])){
+      sayTopic("speed",seoSpeedAnswer(lang,"speed"),lang); pending="brief"; pendingLang=lang; return;
+    }
+    if(hasFuzzy(t,["hosting","domain","হোস্টিং","ডোমেইন"]) && !has(t,["hosting ki","domain ki","what is hosting","what is a domain","হোস্টিং কী","ডোমেইন কী"])){
+      sayTopic("hosting",hostingDomainAnswer(lang),lang); pending="brief"; pendingLang=lang; return;
+    }
+    if(has(t,["support pabo","pore support","deliveryr pore","shikhiye diben","training diben","update korte parbo","nije update","সাপোর্ট পাব","শিখিয়ে দেবেন","আপডেট করতে পারব"])){
+      sayTopic("support",supportAnswer(lang),lang); return;
+    }
+    if(has(t,["revision","change kora jabe","koybar change","poriborton kora jabe","রিভিশন","চেঞ্জ করা যাবে"])){
+      sayTopic("revision",
+        lang==="en" ? "Yes — during review you can ask for changes to text, colours and layout so the site matches what you want. Agree the main structure first, then fine-tune. Bonkim confirms the exact revision arrangement in the quote."
+        : lang==="bl" ? "Ha — review er somoy lekha, rong ar layout e change chaite parben, jate site ta apnar mon moto hoy. Age main kathamo thik kore pore fine-tune kora valo. Sothik revision bebostha Bonkim quote ei confirm korben."
+        : "হ্যাঁ — review-এর সময় লেখা, রং আর layout-এ change চাইতে পারবেন, যাতে সাইটটা আপনার মনমতো হয়। আগে মূল কাঠামো ঠিক করে পরে fine-tune করা ভালো। সঠিক revision ব্যবস্থা Bonkim quote-এই confirm করবেন।",lang);
       return;
     }
-    if(has(t,["সার্ভিস","service","কী কী করেন","ki ki koren","কি কি করেন","offer","ki ki service","service gula","ki ki kaj koren","ki ki kaj koro","kaj gula ki"])){
-      botSay(tr("services",lang)); return;
+    if(has(t,["messenger chat","chat button","whatsapp button","google map","map bosano","contact form lagbe","booking system","লাইভ চ্যাট","ম্যাপ"])){
+      sayTopic("features",
+        lang==="en" ? "Yes, that can be added — Messenger/WhatsApp chat button, Google Map, contact or booking form are common features. I've noted it; mention everything you need in the brief so the quote covers it all."
+        : lang==="bl" ? "Ha, eta add kora jabe — Messenger/WhatsApp chat button, Google Map, contact ba booking form sadharon feature. Note korechi; brief e ja ja lagbe sob bolun, jate quote e sob thake."
+        : "হ্যাঁ, এটা add করা যাবে — Messenger/WhatsApp chat button, Google Map, contact বা booking form সাধারণ feature। Note করেছি; brief-এ যা যা লাগবে সব বলুন, যাতে quote-এ সব থাকে।",lang);
+      pending="brief"; pendingLang=lang; return;
     }
-    if(has(t,["skill","দক্ষতা","কী জানেন","technology","টেকনোলজি"])){
-      botSay(tr("skills",lang)); return;
+
+    if(hasFuzzy(t,["woocommerce","ecommerce","অনলাইন শপ"]) || has(t,["e-commerce","e commerce","online shop","ই-কমার্স","shop banate","dokaner website"])){
+      if(has(t,["koto","dam","khoroch","how much","price","cost"])){ sayTopic("price",priceAnswer(lang),lang); pending="brief"; pendingLang=lang; return; }
+      if(has(t,["banate chai","lagbe","banabo","order","chai"]) && !has(t,["koto","dam","khoroch"])){ startFlow(lang); return; }
+      sayTopic("ecommerce",tr("ecommerce",lang),lang); pending="brief"; pendingLang=lang; return;
     }
-    if(has(t,["woocommerce","e-commerce","ecommerce","e commerce","অনলাইন শপ","online shop","ই-কমার্স","shop"])){
-      botSay(tr("ecommerce",lang)); pending="brief"; pendingLang=lang; return;
+    if(hasFuzzy(t,["wordpress","elementor","ওয়ার্ডপ্রেস"])){
+      if(has(t,["koto","dam","khoroch","how much","price","cost"])){ sayTopic("price",priceAnswer(lang),lang); pending="brief"; pendingLang=lang; return; }
+      if(has(t,["banate chai","website lagbe","site lagbe","banabo"]) && !has(t,["koto","dam","khoroch"])){ startFlow(lang); return; }
+      sayTopic("wordpress",tr("wordpress",lang),lang); pending="brief"; pendingLang=lang; return;
     }
-    if(has(t,["wordpress","ওয়ার্ডপ্রেস","elementor"])){
-      botSay(tr("wordpress",lang)); return;
+    if(hasFuzzy(t,["landing","ল্যান্ডিং"])){
+      if(has(t,["koto","dam","khoroch","how much","price","cost"])){ sayTopic("price",priceAnswer(lang),lang); pending="brief"; pendingLang=lang; return; }
+      if(has(t,["banate chai","lagbe","banabo"]) && !has(t,["koto","dam","khoroch"])){ startFlow(lang); return; }
+      sayTopic("landing",tr("landing",lang),lang); pending="brief"; pendingLang=lang; return;
     }
-    if(has(t,["landing","ল্যান্ডিং"])){
-      botSay(tr("landing",lang)); return;
+    if(hasFuzzy(t,["redesign","রিডিজাইন"]) || has(t,["রি-ডিজাইন","নতুন রূপ","purono site","purono website","পুরনো সাইট","পুরনো ওয়েবসাইট","site notun korte","website notun"])){
+      sayTopic("redesign",tr("redesign",lang),lang); pending="brief"; pendingLang=lang; return;
     }
-    if(has(t,["redesign","রি-ডিজাইন","রিডিজাইন","নতুন রূপ","purono site","purono website","পুরনো সাইট","পুরনো ওয়েবসাইট"])){
-      botSay(tr("redesign",lang)); pending="brief"; pendingLang=lang; return;
+    if(hasFuzzy(t,["bug","error","বাগ"]) || has(t,["সমস্যা","somossa","fix","ঠিক করা","কাজ করছে না","kaj kore na","kaj korche na","ভেঙে","site kaj kore na","button kaj kore na"])){
+      sayTopic("bugfix",tr("bugfix",lang),lang); return;
     }
-    if(has(t,["bug","বাগ","সমস্যা","somossa","fix","ঠিক করা","কাজ করছে না","kaj kore na","kaj korche na","error","ভেঙে"])){
-      botSay(tr("bugfix",lang)); return;
+    if(hasFuzzy(t,["maintenance","মেইনটেন্যান্স"]) || has(t,["যত্ন","jotno","আপডেট রাখা","update rakha","site er jotno"])){
+      sayTopic("maintenance",tr("maintenance",lang),lang); return;
     }
-    if(has(t,["maintenance","মেইনটেন্যান্স","যত্ন","jotno","আপডেট রাখা","update rakha"])){
-      botSay(tr("maintenance",lang)); return;
+    if(hasFuzzy(t,["figma","ফিগমা"])){
+      sayTopic("figma",tr("figma",lang),lang); pending="brief"; pendingLang=lang; return;
     }
-    if(has(t,["figma","ফিগমা"])){
-      botSay(tr("figma",lang)); return;
+    if(hasFuzzy(t,["responsive"]) || has(t,["মোবাইল friendly","mobile friendly","mobile-friendly","mobile e thik dekhabe","phone e dekhabe"])){
+      sayTopic("responsive",tr("responsive",lang),lang); return;
     }
-    if(has(t,["responsive","মোবাইল","mobile friendly","mobile-friendly"])){
-      botSay(tr("responsive",lang)); return;
+    if(hasFuzzy(t,["price","cost","charge","budget","দাম","খরচ"]) || has(t,["কত টাকা","koto taka","dam","khoroch","koto lagbe","koto porbe","rate koto","বাজেট","how much","dam koto","khoroch koto"])){
+      sayTopic("price",priceAnswer(lang),lang);
+      pending="brief"; pendingLang=lang; return;
     }
-    if(has(t,["কতদিন","কত দিন","kotodin","koydin","kobe pabo","kobe paben","how long","delivery","সময় লাগবে","somoy lagbe","timeline","কবে পাব"])){
-      botSay(tr("delivery",lang)); pending="brief"; pendingLang=lang; return;
+
+    // lead triggers — including misspelled / vowel-dropped Banglish combos
+    var wantsSite = has(t,["ওয়েবসাইট বানাতে চাই","website banate chai","site banate chai","shop banate chai","website chai","site chai","website banabo","site banabo","want a website","need a website","ওয়েবসাইট লাগবে","website lagbe","site lagbe","ওয়েবসাইট বানাব","কাজ দিতে চাই","hire","order করতে","অর্ডার করতে চাই","quote","ওয়েবসাইট বানিয়ে","website baniye dao","get started","শুরু করতে চাই","website banate","site banate","baniye din","baniye den"])
+      || (hasFuzzy(t,["website","ওয়েবসাইট"]) && has(t,["banate","banabo","chai","lagbe","baniye","need","want","make","build","বানাতে","বানাব","চাই","লাগবে"]));
+    if(wantsSite){ startFlow(lang); return; }
+
+    if(hasFuzzy(t,["service","services","সার্ভিস"]) || has(t,["কী কী করেন","ki ki koren","কি কি করেন","offer","ki ki service","service gula","ki ki kaj koren","ki ki kaj koro","kaj gula ki","ki kaj koren"])){
+      sayTopic("services",tr("services",lang),lang); return;
     }
-    if(has(t,["portfolio","পোর্টফোলিও","কাজ দেখাও","kaj dekhao","কাজের নমুনা","sample","নমুনা","previous work"])){
-      botSay(tr("portfolio",lang)); return;
+    if(hasFuzzy(t,["skill","skills","দক্ষতা"]) || has(t,["কী জানেন","technology","টেকনোলজি","ki ki janen","ki janen"])){
+      sayTopic("skills",tr("skills",lang),lang); return;
     }
-    if(has(t,["যোগাযোগ","contact","jogajog","whatsapp","হোয়াটসঅ্যাপ","ফোন নম্বর","phone number","number dao","email","ইমেইল","কথা বলতে","kotha bolte"])){
-      botSay(tr("contact",lang)); pending="brief"; pendingLang=lang; return;
+    if(has(t,["কতদিন","কত দিন","kotodin","koydin","kobe pabo","kobe paben","how long","delivery","সময় লাগবে","somoy lagbe","timeline","কবে পাব","kobe delivery","kotodine hobe","somoy koto lagbe"])){
+      sayTopic("delivery",tr("delivery",lang),lang); pending="brief"; pendingLang=lang; return;
     }
-    if(has(t,["ওয়েবসাইট","website","ওয়েব সাইট","site banate","সাইট বানাতে"])){
-      botSay(
+    if(hasFuzzy(t,["portfolio","পোর্টফোলিও"]) || has(t,["কাজ দেখাও","kaj dekhao","kaj dekhte chai","ager kaj","কাজের নমুনা","sample","নমুনা","previous work","project gula","kaj gula dekhao"])){
+      sayTopic("portfolio",tr("portfolio",lang),lang); return;
+    }
+    if(hasFuzzy(t,["contact","jogajog","whatsapp","যোগাযোগ","হোয়াটসঅ্যাপ"]) || has(t,["ফোন নম্বর","phone number","number dao","number den","email","ইমেইল","কথা বলতে","kotha bolte","inbox korbo","inbox e knock"])){
+      sayTopic("contact",tr("contact",lang),lang); pending="brief"; pendingLang=lang; return;
+    }
+
+    // greetings / thanks / bye (varied, remembers name)
+    if(has(t,["আসসালামু","assalamu","hello","হাই"," hi "," hey ","হ্যালো","salam","good morning","good evening","shuvo sokal","শুভ সকাল"])){
+      sayTopic("greeting",greetingReply(lang),lang); return;
+    }
+    if(has(t,["ধন্যবাদ","thank","dhonnobad","শুকরিয়া","shukriya","thanks"])){
+      sayTopic("thanks",thanksReply(lang),lang); return;
+    }
+    if(has(t,["বিদায়","bye","আল্লাহ হাফেজ","allah hafez","goodbye","biday","good night","shuvo rat","শুভ রাত্রি"])){
+      sayTopic("bye",tr("bye",lang),lang); return;
+    }
+    if(hasFuzzy(t,["website","ওয়েবসাইট"]) || has(t,["ওয়েব সাইট","site banate","সাইট বানাতে"])){
+      sayTopic("website",
         lang==="en" ? "Sure! Bonkim builds business websites, e-commerce shops, portfolios and landing pages. Shall I prepare a quick brief so he can quote you exactly?"
         : lang==="bl" ? "Obosshoi! Bonkim business website, e-commerce shop, portfolio ar landing page banan. Ami ki ekta choto brief toiri kore dei, jate tini sothik dam bolte paren?"
-        : "অবশ্যই! Bonkim business website, e-commerce shop, portfolio আর landing page বানান। আমি কি ছোট্ট একটা brief তৈরি করে দিই, যাতে তিনি সঠিক দামটা বলতে পারেন? “হ্যাঁ” লিখলেই শুরু করছি।"
-      ); pending="brief"; pendingLang=lang; return;
+        : "অবশ্যই! Bonkim business website, e-commerce shop, portfolio আর landing page বানান। আমি কি ছোট্ট একটা brief তৈরি করে দিই, যাতে তিনি সঠিক দামটা বলতে পারেন? “হ্যাঁ” লিখলেই শুরু করছি।",lang);
+      pending="brief"; pendingLang=lang; return;
     }
     var general=generalAnswer(text,lang);
     if(general){
-      if(has(t,["মজার কথা","joke","কৌতুক","হাসির","mojar kotha","funny"])){ pending="joke"; pendingLang=lang; }
-      botSay(general);
+      if(has(t,["মজার কথা","joke","কৌতুক","হাসির","mojar kotha","mojar","funny","golpo"])){ pending="joke"; pendingLang=lang; sayTopic("joke",general,lang); }
+      else sayTopic("general",general,lang);
       return;
     }
-    botSay(
-      (lang==="en"
-        ? "Honestly, I don't know the answer to that yet 🙏 Try asking in a different way — or search Google for the exact answer:"
-        : lang==="bl"
-        ? "Sotti bolte, etar uttor ami ekhono jani na 🙏 Onnovabe jigges kore dekhun — ba Google-e khuje nin:"
-        : "সত্যি বলতে, এটার উত্তর আমি এখনো জানি না 🙏 অন্যভাবে জিজ্ঞেস করে দেখুন — অথবা Google-এ খুঁজে নিন:")
-      + googleBtn(text,lang)
-      + (lang==="en" ? "\n\nMeanwhile, I can help with general questions, calculations, or websites — just type your question."
-         : lang==="bl" ? "\n\nEr modhye ami sadharon proshno, hisab ba website niye sahajjo korte pari — proshno ta likhun."
-         : "\n\nএর মধ্যে আমি সাধারণ প্রশ্ন, হিসাব বা ওয়েবসাইট নিয়ে সাহায্য করতে পারি — প্রশ্নটা লিখুন।")
-    );
+    sayTopic("clarify",clarifyingFallback(text,lang),lang);
   }
 
   function handleUser(text){
@@ -1385,6 +2105,7 @@
 
   function startChat(){
     messagesEl.innerHTML=""; flow=null; pending=null; busy=false;
+    resetCtx(); ctx.lang=uiLang;
     var day=document.createElement("div"); day.className="day-line"; day.textContent=tr("today",uiLang);
     messagesEl.appendChild(day);
     botSay(tr("welcome",uiLang), 600);
