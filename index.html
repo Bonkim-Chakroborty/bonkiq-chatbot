@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -347,7 +347,7 @@
     <div>
       <div class="mark" role="img" aria-label="Bonkiq chatbot by Bonkim Chakroborty">B</div>
       <h1>Bonkiq<span>.</span><span class="sr-only"> Chatbot by Bonkim Chakroborty — Bonkim Chakrobarty, Front-End Web Developer &amp; WordPress Expert, Bangladesh</span></h1>
-      <p>ওয়েবসাইট নিয়ে যেকোনো প্রশ্ন করুন — সার্ভিস, দাম, সময়, পোর্টফোলিও। উত্তর সঙ্গে সঙ্গেই।</p>
+      <p>Ask anything about websites — services, pricing, timelines, portfolio. Instant answers.</p>
       <div class="who">
         <strong>Bonkim Chakroborty</strong>
         Front-End Web Developer | WordPress Expert · Bangladesh
@@ -366,11 +366,11 @@
       <div class="avatar" role="img" aria-label="Bonkiq chatbot by Bonkim Chakroborty">B</div>
       <div class="head-meta">
         <div class="name">Bonkiq<span class="sr-only"> — chatbot by Bonkim Chakroborty</span></div>
-        <div class="status" id="statusLine"><b>● Online</b> · সঙ্গে সঙ্গে উত্তর দেয়</div>
+        <div class="status" id="statusLine"><b>● Online</b> · replies instantly</div>
       </div>
       <div class="head-actions">
         <button class="lang-btn" id="langBtn" type="button" aria-label="Language / ভাষা">
-          <span id="langBn" class="on">বাংলা</span><span class="sep">/</span><span id="langEn">EN</span>
+          <span id="langBn">বাংলা</span><span class="sep">/</span><span id="langEn" class="on">EN</span>
         </button>
         <button class="icon-btn" id="clearBtn" type="button" aria-label="Clear chat / চ্যাট মুছুন" title="Clear chat">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
@@ -382,7 +382,7 @@
 
     <div class="composer">
       <form class="composer-row" id="composerForm">
-        <textarea id="input" rows="1" placeholder="Bonkiq-কে লিখুন…" aria-label="Message"></textarea>
+        <textarea id="input" rows="1" placeholder="Message Bonkiq..." aria-label="Message"></textarea>
         <button class="send-btn" id="sendBtn" type="submit" aria-label="Send / পাঠান" disabled>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
         </button>
@@ -400,20 +400,20 @@
   var sendBtn = document.getElementById("sendBtn");
   var form = document.getElementById("composerForm");
 
-  var uiLang = "bn";        // toggle language for chrome + default replies
+  var uiLang = "en";        // toggle language for chrome + default replies (English by default)
   var flow = null;          // lead-capture state machine
   var pending = null;       // "brief" | "joke" — awaiting a typed yes/no
-  var pendingLang = "bn";
+  var pendingLang = "en";
   var busy = false;
 
   /* ---------------- copy ---------------- */
   var T = {
-    status:   {bn:"সঙ্গে সঙ্গে উত্তর দেয়", en:"Usually replies instantly"},
-    placeholder:{bn:"Bonkiq-কে লিখুন…", en:"Message Bonkiq…"},
+    status:   {bn:"সঙ্গে সঙ্গে উত্তর দেয়", en:"replies instantly"},
+    placeholder:{bn:"Bonkiq-কে লিখুন…", en:"Message Bonkiq..."},
     today:    {bn:"আজ", en:"Today"},
     welcome: {
       bn:"আসসালামু আলাইকুম! আমি <strong>Bonkiq</strong>। কেমন আছেন?",
-      en:"Hello! I'm <strong>Bonkiq</strong>. How are you?"
+      en:"Hello! I am Bonkim Chakrobarty."
     },
     greeting:{
       bn:"ওয়ালাইকুম আসসালাম! কেমন আছেন? 😊\nআমি Bonkiq। ওয়েবসাইট নিয়ে কোনো পরিকল্পনা থাকলে বলুন — সার্ভিস, দাম, কতদিন লাগবে, সব বুঝিয়ে দিচ্ছি।",
