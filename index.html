@@ -556,9 +556,9 @@
       bl:"Kono somossa nai, brief toiri batil korlam. Pore jokhon iccha knock/inbox korun, ami ekhanei achi. 😊"
     },
     fallback:{
-      bn:"এটা আমি ঠিক বুঝতে পারলাম না, দুঃখিত 🙏\nআরেকটু অন্যভাবে লিখে দেখুন — কী জানতে চান বললেই সাহায্য করছি।",
-      en:"Sorry, I didn't quite catch that 🙏\nTry asking a little differently — tell me what you'd like to know and I'll help.",
-      bl:"Eta ami thik bujhte parlam na, dukkhito 🙏\nArectu onnovabe likhe dekhun — ki jante chan bollei sahajjo korchi."
+      bn:"হুম, আরেকটু পরিষ্কার করে লিখবেন? 🙂 কী জানতে চান বললেই সাহায্য করছি।",
+      en:"Hmm, could you write that a little more clearly? 🙂 Tell me what you'd like to know and I'll help.",
+      bl:"Hmm, arektu clear kore likhben? 🙂 Ki jante chan bollei sahajjo korchi."
     },
     copied:{bn:"✓ Copy হয়েছে!", en:"✓ Copied!", bl:"✓ Copy hoyeche!"},
     copyBtn:{bn:"Brief copy করুন", en:"Copy brief", bl:"Brief copy korun"},
@@ -582,7 +582,7 @@
     if(/[\u0980-\u09FF]/.test(text)) return "bn";
     var norm = normalizeBanglish(text);
     var tokens = norm.replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(Boolean);
-    var BL = {ami:1,apni:1,tumi:1,tomake:1,tomar:1,amar:1,apnar:1,apnake:1,chai:1,lagbe:1,hobe:1,koto:1,dam:1,ki:1,keno:1,kobe:1,kothay:1,kivabe:1,konta:1,kemon:1,valo:1,ache:1,nai:1,korbo:1,korbe:1,korte:1,korun:1,koro:1,korchi:1,bolo:1,bolun:1,bolbo:1,dao:1,dekhao:1,dekho:1,banate:1,banabo:1,baniyeche:1,banan:1,kisu:1,bujhcho:1,bujhe:1,bujhi:1,bujhte:1,erokom:1,sevabe:1,oivabe:1,ekrokom:1,kotha:1,bole:1,dekhba:1,sararat:1,aj:1,ajke:1,kalke:1,ekhon:1,ekta:1,ektu:1,onek:1,khub:1,sundor:1,bhai:1,vai:1,dada:1,apu:1,salam:1,allah:1,hafez:1,assalamu:1,alaikum:1,waalaikum:1,dhonnobad:1,accha:1,thik:1,gula:1,khoroch:1,somoy:1,koydin:1,kotodin:1,hazar:1,parba:1,parben:1,parbo:1,chaile:1,hocche:1,korche:1,achi:1,acho:1,achen:1,jani:1,bolte:1,shuni:1,dekhi:1,khobor:1,mojar:1,golpo:1,hasi:1,boyosh:1,shotkora:1,rajdhani:1,jogajog:1,oviggota:1,biswas:1,kom:1,beshi:1,taka:1,inbox:1,koren:1,diben:1,pabo:1,paben:1,lagbo:1,chao:1,bolcho:1,bolchen:1,korcho:1,asche:1,geche:1,hoye:1,hoyeche:1,dicchi:1,sahajjo:1,porashona:1,proshno:1,uttor:1,tarikh:1,baje:1,koyta:1,nam:1,malik:1,biday:1,shukriya:1,khabo:1,kheyecho:1,ghum:1,rat:1,sokal:1,cha:1,addah:1,adday:1,bondhu:1,manush:1,shikhiye:1,shikhte:1,likhe:1,likhun:1,poro:1,shuno:1,shunao:1,bolto:1,r:1,ar:1,tahole:1,seta:1,eta:1,ota:1,kichu:1,shob:1,sob:1,shudhu:1,age:1,pore:1,ekhane:1,okhane:1,kothao:1,ken:1,ke:1,kar:1,kake:1,jeta:1,jekhane:1,hoile:1,hole:1,gele:1,dile:1,nile:1,korle:1,bolle:1,lagle:1,thakle:1,achey:1,neya:1,deya:1,kora:1,bola:1,dekha:1,shona:1,jana:1,bujha:1,para:1,er:1,asbe:1,ashbe:1,dine:1,din:1,cholbe:1,moto:1,alada:1,kinte:1,dekhte:1,kajer:1,setar:1,ager:1,dite:1,percent:1,jabe:1,bosano:1,bosate:1,kore:1,lagano:1,jonno:1,sathe:1,theke:1,bolben:1,janaben:1,bujhiye:1,dekhiye:1,pathiye:1,diye:1,niye:1,rakhben:1,apnara:1,lekha:1,vorti:1,bikrir:1,bikri:1,dokaner:1,naki:1,thaken:1,porjonto:1,janabo:1,dibo:1,brishti:1,neyar:1,bosiye:1,duita:1,kache:1,thakbe:1,korar:1,hisab:1,soho:1,shoho:1,nije:1,onno:1,jaygay:1,mane:1,banglay:1,na:1,thak:1,bad:1,knock:1,abhawa:1,serial:1,vul:1,dayitto:1,ferot:1,pochondo:1,osudh:1,oshudh:1,dekhano:1,kotokhon:1,kina:1,onujayi:1};
+    var BL = {ami:1,apni:1,tumi:1,tomake:1,tomar:1,amar:1,apnar:1,apnake:1,chai:1,lagbe:1,hobe:1,koto:1,dam:1,ki:1,keno:1,kobe:1,kothay:1,kivabe:1,konta:1,kemon:1,valo:1,ache:1,nai:1,korbo:1,korbe:1,korte:1,korun:1,koro:1,korchi:1,bolo:1,bolun:1,bolbo:1,dao:1,dekhao:1,dekho:1,banate:1,banabo:1,baniyeche:1,banan:1,kisu:1,bujhcho:1,bujhe:1,bujhi:1,bujhte:1,erokom:1,sevabe:1,oivabe:1,ekrokom:1,kotha:1,bole:1,dekhba:1,sararat:1,aj:1,ajke:1,kalke:1,ekhon:1,ekta:1,ektu:1,onek:1,khub:1,sundor:1,bhai:1,vai:1,dada:1,apu:1,salam:1,allah:1,hafez:1,assalamu:1,alaikum:1,waalaikum:1,dhonnobad:1,accha:1,thik:1,gula:1,khoroch:1,somoy:1,koydin:1,kotodin:1,hazar:1,parba:1,parben:1,parbo:1,chaile:1,hocche:1,korche:1,achi:1,acho:1,achen:1,jani:1,bolte:1,shuni:1,dekhi:1,khobor:1,mojar:1,golpo:1,hasi:1,boyosh:1,shotkora:1,rajdhani:1,jogajog:1,oviggota:1,biswas:1,kom:1,beshi:1,taka:1,inbox:1,koren:1,diben:1,pabo:1,paben:1,lagbo:1,chao:1,bolcho:1,bolchen:1,korcho:1,asche:1,geche:1,hoye:1,hoyeche:1,dicchi:1,sahajjo:1,porashona:1,proshno:1,uttor:1,tarikh:1,baje:1,koyta:1,nam:1,malik:1,biday:1,shukriya:1,khabo:1,kheyecho:1,ghum:1,rat:1,sokal:1,cha:1,addah:1,adday:1,bondhu:1,manush:1,shikhiye:1,shikhte:1,likhe:1,likhun:1,poro:1,shuno:1,shunao:1,bolto:1,r:1,ar:1,tahole:1,seta:1,eta:1,ota:1,kichu:1,shob:1,sob:1,shudhu:1,age:1,pore:1,ekhane:1,okhane:1,kothao:1,ken:1,ke:1,kar:1,kake:1,jeta:1,jekhane:1,hoile:1,hole:1,gele:1,dile:1,nile:1,korle:1,bolle:1,lagle:1,thakle:1,achey:1,neya:1,deya:1,kora:1,bola:1,dekha:1,shona:1,jana:1,bujha:1,para:1,er:1,asbe:1,ashbe:1,dine:1,din:1,cholbe:1,moto:1,alada:1,kinte:1,dekhte:1,kajer:1,setar:1,ager:1,dite:1,percent:1,jabe:1,bosano:1,bosate:1,kore:1,lagano:1,jonno:1,sathe:1,theke:1,bolben:1,janaben:1,bujhiye:1,dekhiye:1,pathiye:1,diye:1,niye:1,rakhben:1,apnara:1,lekha:1,vorti:1,bikrir:1,bikri:1,dokaner:1,naki:1,thaken:1,porjonto:1,janabo:1,dibo:1,brishti:1,neyar:1,bosiye:1,duita:1,kache:1,thakbe:1,korar:1,hisab:1,soho:1,shoho:1,nije:1,onno:1,jaygay:1,mane:1,banglay:1,na:1,thak:1,bad:1,knock:1,abhawa:1,serial:1,vul:1,dayitto:1,ferot:1,pochondo:1,osudh:1,oshudh:1,dekhano:1,kotokhon:1,kina:1,onujayi:1,koyjon:1,khele:1,kheloyar:1,abishkar:1,jela:1,mach:1,rajdhani:1,mohadesh:1,desh:1,groho:1,manush:1,jabe:1,jonmo:1,niyechilen:1,bochor:1,mas:1,din:1,ritu:1,gach:1,fol:1,ful:1,pakhi:1,poshu:1,nodi:1,pahar:1,sagor:1};
     var EN = {the:1,how:1,what:1,when:1,where:1,why:1,can:1,could:1,please:1,want:1,need:1,make:1,build:1,price:1,cost:1,is:1,are:1,do:1,does:1,you:1,your:1,my:1,me:1,for:1,with:1,and:1,hello:1,hi:1,thanks:1,thank:1,much:1,many:1,long:1,who:1,which:1,tell:1,show:1,give:1};
     var bl=0, en=0, seen={};
     for(var i=0;i<tokens.length;i++){
@@ -1446,10 +1446,10 @@
     var base=tr("delivery",lang);
     if(!urgent) return base;
     var pre = lang==="en"
-      ? "I understand it's urgent. I can't honestly promise a fixed number of days before Bonkim sees the requirement — that would be guessing. Share the brief and he'll confirm the fastest realistic timeline straight away."
+      ? "I understand it's urgent. The exact number of days depends on the requirement, so Bonkim will confirm the fastest realistic timeline once he sees the brief."
       : lang==="bl"
-      ? "Bujhlam, urgent lagbe. Requirement na dekhe nirdishto koy dine hobe seta ami sotti kore promise korte parbo na — seta onuman hobe. Brief ta din, Bonkim sobcheye druto somvob somoy ta soja confirm kore deben."
-      : "বুঝলাম, urgent লাগবে। Requirement না দেখে নির্দিষ্ট কয়দিনে হবে সেটা আমি সত্যি করে promise করতে পারব না — সেটা অনুমান হবে। Brief-টা দিন, Bonkim সবচেয়ে দ্রুত সম্ভব সময়টা সোজা confirm করে দেবেন।";
+      ? "Bujhlam, urgent lagbe. Thik koy dine hobe seta requirement er upor nirvor kore — brief ta din, Bonkim sobcheye druto somvob somoy ta soja confirm kore deben."
+      : "বুঝলাম, urgent লাগবে। ঠিক কয়দিনে হবে সেটা requirement-এর ওপর নির্ভর করে — brief-টা দিন, Bonkim সবচেয়ে দ্রুত সম্ভব সময়টা সোজা confirm করে দেবেন।";
     return pre+"\n\n"+base;
   }
   function priceAnswer(lang){
@@ -1599,9 +1599,9 @@
     if(phrase.length>1){
       var url="https://translate.google.com/?sl=auto&tl="+(wantBn?"bn":"en")+"&text="+encodeURIComponent(phrase)+"&op=translate";
       var label=lang==="en"?"🌐 Open in Google Translate":lang==="bl"?"🌐 Google Translate e dekhun":"🌐 Google Translate-এ দেখুন";
-      return (lang==="en"?"I don't have that exact phrase memorised, but here it is translated:"
-            :lang==="bl"?"Ei bakko ta amar mukhosto nai, tobe ekhane onubad dekhte paren:"
-            :"এই বাক্যটা আমার মুখস্থ নেই, তবে এখানে অনুবাদ দেখতে পারেন:")
+      return (lang==="en"?"Here's the translation:"
+            :lang==="bl"?"Onubad ta ekhane dekhun:"
+            :"অনুবাদটা এখানে দেখুন:")
         +'\n<a class="search-btn" href="'+url+'" target="_blank" rel="noopener">'+label+'</a>';
     }
     return lang==="en" ? "Sure — which word or sentence should I translate? Write it like: “dhonnobad mane ki” or “translate: good morning”."
@@ -1662,40 +1662,41 @@
     if(lang==="bl") return "Online e customer pete ja sotti kaje lage:\n<ul><li>Fast, mobile-friendly website — clear service/dam ar WhatsApp button shoho</li><li>Google Business Profile, jate kacher manush khuje pay</li><li>Facebook e niyomito asol kajer post, shudhu offer na</li><li>Message er uttor druto din — druto reply manei customer</li></ul>\nApnar business er dhoron ta brief e likhe dei, Bonkim thik site ta suggest korte parben?";
     return "Online-এ customer পেতে যা সত্যি কাজে লাগে:\n<ul><li>Fast, mobile-friendly ওয়েবসাইট — clear service/দাম আর WhatsApp button-সহ</li><li>Google Business Profile, যাতে কাছের মানুষ খুঁজে পায়</li><li>Facebook-এ নিয়মিত আসল কাজের post, শুধু offer না</li><li>Message-এর উত্তর দ্রুত দিন — দ্রুত reply মানেই customer</li></ul>\nআপনার business-এর ধরনটা brief-এ লিখে দিই, Bonkim ঠিক সাইটটা suggest করতে পারবেন?";
   }
+  /* Unknown question: short, natural reply in the user's language.
+     Ask for a little more detail and offer a Google search button
+     only when the message looks like a factual question. */
+  function unknownAnswer(text, lang){
+    var line = lang==="en"
+      ? pickRotate(["Good question! 🙂 Tell me a little more about what you mean, and I'll answer properly. Meanwhile, this search may help:",
+                    "Hmm, let me think... 🙂 A bit more detail will help me give you a proper answer. You can also take a quick look here:"])
+      : lang==="bl"
+      ? pickRotate(["Valo proshno! 🙂 Ektu bistarito bolben ki? Tahole thik moto uttor dite parbo. Totokkhone ekhane ekbar dekhe nite paren:",
+                    "Hmm, vabchi... 🙂 Arektu details dile valo kore uttor dite parbo. Chaile ekhaneo dekhe nin:"])
+      : pickRotate(["ভালো প্রশ্ন! 🙂 একটু বিস্তারিত বলবেন কি? তাহলে ঠিকমতো উত্তর দিতে পারব। ততক্ষণে এখানে একবার দেখে নিতে পারেন:",
+                    "হুম, ভাবছি... 🙂 আরেকটু details দিলে ভালো করে উত্তর দিতে পারব। চাইলে এখানেও দেখে নিন:"]);
+    return line + googleBtn(text, lang);
+  }
   function clarifyingFallback(text, lang){
     var norm=normalizeBanglish(text).trim();
     var questionLike=/\?|^(ke|kobe|kothay|keno|kivabe|konta|ki|who|when|where|why|how|what)\b/i.test(norm)
       || /(কে|কবে|কোথায়|কেন|কীভাবে|কী)/.test(text)
       /* factual yes/no questions phrased as "... kina bolo/bolun/janao"
          (or ending in bare "kina") are questions even without "?" or a
-         question word up front — honest unknown + Google, not "bujhlam na" */
+         question word up front */
       || /\bki\s?na\s+(bolo|bolun|bolben|bolto|janao|janaben)\b/i.test(norm)
       || /\bki\s?na\s*[?.!]*$/i.test(norm)
       || /(কিনা|কী না)\s*(বলো|বলুন|বলবেন|জানাও|জানাবেন)/.test(text)
       || /(কিনা|কী না)\s*[?।.!]*$/.test(text.trim());
-    if(questionLike){
-      return (lang==="en"
-        ? pickRotate(["Honestly, I don't know that one yet 🙏 I won't guess — here's the exact answer on Google:",
-                      "That's beyond what I know for sure 🙏 Better to check the real source than hear a guess from me:"])
-        : lang==="bl"
-        ? pickRotate(["Sotti bolte, eta ami ekhono thik jani na 🙏 Onuman kore bolbo na — Google e sothik uttor ta dekhun:",
-                      "Eta niye ami nishchit na 🙏 Vul onumaner cheye asol jaygay dekha valo:"])
-        : pickRotate(["সত্যি বলতে, এটা আমি এখনো ঠিক জানি না 🙏 অনুমান করে বলব না — Google-এ সঠিক উত্তরটা দেখুন:",
-                      "এটা নিয়ে আমি নিশ্চিত না 🙏 ভুল অনুমানের চেয়ে আসল জায়গায় দেখা ভালো:"]))
-        + googleBtn(text,lang)
-        + (lang==="en" ? "\n\nOr tell me what else you'd like to know."
-           : lang==="bl" ? "\n\nBa onno kichu jante chaile jigges korun."
-           : "\n\nবা অন্য কিছু জানতে চাইলে জিজ্ঞেস করুন।");
-    }
+    if(questionLike) return unknownAnswer(text, lang);
     if(lang==="en") return pickRotate([
-      "I want to help with that — could you tell me a little more? What exactly would you like to know?",
-      "Hmm, I didn't quite catch that. 🙂 One more line about what you need will help me answer properly."]);
+      "Sure, happy to help — could you tell me a little more? What exactly would you like to know?",
+      "Hmm, could you write that a little more clearly? 🙂 One more line about what you need will help me answer properly."]);
     if(lang==="bl") return pickRotate([
-      "Sahajjo korte chai — arektu bolben ki? Thik ki jante chan?",
-      "Hmm, thik bujhlam na. 🙂 Ki lagbe arek line e likhle thik moto uttor dite parbo."]);
+      "Obosshoi, sahajjo korchi — arektu bolben ki? Thik ki jante chan?",
+      "Hmm, arektu clear kore likhben? 🙂 Ki lagbe arek line e likhle thik moto uttor dite parbo."]);
     return pickRotate([
-      "সাহায্য করতে চাই — আরেকটু বলবেন কি? ঠিক কী জানতে চান?",
-      "হুম, ঠিক বুঝলাম না। 🙂 কী লাগবে আরেক লাইনে লিখলে ঠিকমতো উত্তর দিতে পারব।"]);
+      "অবশ্যই, সাহায্য করছি — আরেকটু বলবেন কি? ঠিক কী জানতে চান?",
+      "হুম, আরেকটু পরিষ্কার করে লিখবেন? 🙂 কী লাগবে আরেক লাইনে লিখলে ঠিকমতো উত্তর দিতে পারব।"]);
   }
 
   /* ---------------- general brain ---------------- */
@@ -1847,7 +1848,7 @@
     "আফগানিস্তান":"কাবুল","afghanistan":"Kabul","মিয়ানমার":"নেপিডো","myanmar":"Naypyidaw",
     "মালদ্বীপ":"মালে","maldives":"Malé","শ্রীলঙ্কা":"শ্রী জয়বর্ধনেপুরা কোট্টে (প্রশাসনিক)","sri lanka":"Sri Jayawardenepura Kotte",
     "বাংলাদেশ":"ঢাকা","bangladesh":"Dhaka","কাতার":"দোহা","qatar":"Doha",
-    "দক্ষিণ কোরিয়া":"সিউল","south korea":"Seoul","korea":"Seoul","ব্রাজিল":"ব্রাসিলিয়া","brazil":"Brasília"
+    "দক্ষিণ কোরিয়া":"সিউল","south korea":"Seoul","korea":"Seoul","ব্রাজিল":"ব্রাসিলিয়া","brazil":"Brasília","সিঙ্গাপুর":"সিঙ্গাপুর","singapore":"Singapore","সংযুক্ত আরব আমিরাত":"আবুধাবি","uae":"Abu Dhabi","dubai":"Abu Dhabi (Dubai is a city in the UAE)","কুয়েত":"কুয়েত সিটি","kuwait":"Kuwait City","ওমান":"মাসকাট","oman":"Muscat","ভিয়েতনাম":"হ্যানয়","vietnam":"Hanoi","ফিলিপাইন":"ম্যানিলা","philippines":"Manila","দক্ষিণ আফ্রিকা":"প্রিটোরিয়া","south africa":"Pretoria","নাইজেরিয়া":"আবুজা","nigeria":"Abuja","কেনিয়া":"নাইরোবি","kenya":"Nairobi","ইথিওপিয়া":"আদ্দিস আবাবা","ethiopia":"Addis Ababa","আর্জেন্টিনা":"বুয়েনস আইরেস","argentina":"Buenos Aires","চিলি":"সান্তিয়াগো","chile":"Santiago","পেরু":"লিমা","peru":"Lima","মেক্সিকো":"মেক্সিকো সিটি","mexico":"Mexico City","নিউজিল্যান্ড":"ওয়েলিংটন","new zealand":"Wellington","আয়ারল্যান্ড":"ডাবলিন","ireland":"Dublin","নেদারল্যান্ডস":"আমস্টারডাম","netherlands":"Amsterdam","holland":"Amsterdam","সুইজারল্যান্ড":"বার্ন","switzerland":"Bern","সুইডেন":"স্টকহোম","sweden":"Stockholm","নরওয়ে":"অসলো","norway":"Oslo","ডেনমার্ক":"কোপেনহেগেন","denmark":"Copenhagen","ফিনল্যান্ড":"হেলসিঙ্কি","finland":"Helsinki","পর্তুগাল":"লিসবন","portugal":"Lisbon","গ্রিস":"এথেন্স","greece":"Athens","পোল্যান্ড":"ওয়ারশ","poland":"Warsaw","ইউক্রেন":"কিয়েভ","ukraine":"Kyiv","হাঙ্গেরি":"বুদাপেস্ট","hungary":"Budapest","চেক":"প্রাগ","czech":"Prague","অস্ট্রিয়া":"ভিয়েনা","austria":"Vienna","বেলজিয়াম":"ব্রাসেলস","belgium":"Brussels","উত্তর কোরিয়া":"পিয়ংইয়ং","north korea":"Pyongyang","মঙ্গোলিয়া":"উলানবাটার","mongolia":"Ulaanbaatar","কাজাখস্তান":"আস্তানা","kazakhstan":"Astana","উজবেকিস্তান":"তাশখন্দ","uzbekistan":"Tashkent","ইরাক":"বাগদাদ","iraq":"Baghdad","সিরিয়া":"দামেস্ক","syria":"Damascus","লেবানন":"বৈরুত","lebanon":"Beirut","জর্ডান":"আম্মান","jordan":"Amman","ইন্দোনেশিয়া":"জাকার্তা"
   };
 
   // [keywords, bn, en]
@@ -1992,7 +1993,196 @@
     [["einstein","আইনস্টাইন"],
      "<strong>Albert Einstein</strong> (১৮৭৯–১৯৫৫) ছিলেন জার্মান পদার্থবিজ্ঞানী, আপেক্ষিকতার তত্ত্ব (E = mc²) দিয়ে বিখ্যাত। ১৯২১ সালে তিনি পদার্থবিজ্ঞানে নোবেল পুরস্কার পান।",
      "<strong>Albert Einstein</strong> (1879–1955) was a German physicist famous for the theory of relativity (E = mc²). He won the Nobel Prize in Physics in 1921.",
-     "<strong>Albert Einstein</strong> (1879–1955) chilen German podarthobiggani, apekkhikotar totto (E = mc²) diye bikhyato. 1921 sale tini Physics e Nobel puraskar pan."]
+     "<strong>Albert Einstein</strong> (1879–1955) chilen German podarthobiggani, apekkhikotar totto (E = mc²) diye bikhyato. 1921 sale tini Physics e Nobel puraskar pan."],
+    [["জেলা কয়টা","কয়টা জেলা","jela koyta","koyta jela","how many districts","district koyta"],
+     "বাংলাদেশে <strong>৬৪টি জেলা</strong> আছে।","Bangladesh has <strong>64 districts</strong>.",
+     "Bangladesh e <strong>64 ta jela</strong> ache."],
+    [["জাতীয় গাছ","jatiyo gach","national tree"],
+     "বাংলাদেশের জাতীয় গাছ <strong>আমগাছ</strong>। 🌳","Bangladesh's national tree is the <strong>mango tree</strong>. 🌳",
+     "Bangladesh er jatiyo gach <strong>am gach</strong>. 🌳"],
+    [["জাতীয় মাছ","jatiyo mach","national fish"],
+     "বাংলাদেশের জাতীয় মাছ <strong>ইলিশ</strong>। 🐟","Bangladesh's national fish is the <strong>hilsa</strong>. 🐟",
+     "Bangladesh er jatiyo mach <strong>ilish</strong>. 🐟"],
+    [["ভাষা আন্দোলন","bhasha andolon","language movement","২১ ফেব্রুয়ারি","21 ফেব্রুয়ারি","21 february","ফেব্রুয়ারি কেন","ekushe february","শহীদ দিবস","shaheed dibosh","mother language day"],
+     "<strong>২১ ফেব্রুয়ারি ১৯৫২</strong> — বাংলা ভাষার জন্য ঢাকায় ছাত্ররা প্রাণ দেন। এই দিনটি বাংলাদেশে শহীদ দিবস, আর সারা বিশ্বে <strong>আন্তর্জাতিক মাতৃভাষা দিবস</strong> হিসেবে পালিত হয়। 🇧🇩",
+     "On <strong>21 February 1952</strong>, students in Dhaka gave their lives for the Bangla language. The day is observed in Bangladesh as Shaheed Dibosh and worldwide as <strong>International Mother Language Day</strong>. 🇧🇩",
+     "<strong>21 February 1952</strong> — Bangla vashar jonno Dhaka te chatro ra pran den. Ei din ti Bangladesh e Shaheed Dibosh, ar sara bishwe <strong>International Mother Language Day</strong> hisabe palito hoy. 🇧🇩"],
+    [["পহেলা বৈশাখ","pohela boishakh","নববর্ষ","noboborsho","bangla new year"],
+     "পহেলা বৈশাখ বাংলা নববর্ষের প্রথম দিন — বাংলাদেশে পালিত হয় <strong>১৪ এপ্রিল</strong>। 🎉 শুভ নববর্ষ!",
+     "Pohela Boishakh is the first day of the Bangla New Year — celebrated in Bangladesh on <strong>14 April</strong>. 🎉",
+     "Pohela Boishakh Bangla Noboborsher prothom din — Bangladesh e palito hoy <strong>14 April</strong>. 🎉 Shuvo Noboborsho!"],
+    [["পদ্মা সেতু","padma setu","padma bridge"],
+     "<strong>পদ্মা সেতু</strong> পদ্মা নদীর ওপর প্রায় ৬.১৫ কিলোমিটার লম্বা সেতু, উদ্বোধন হয় <strong>২৫ জুন ২০২২</strong>। এটি মুন্সীগঞ্জের মাওয়া ও শরীয়তপুরের জাজিরাকে যুক্ত করেছে। 🌉",
+     "The <strong>Padma Bridge</strong> is about 6.15 km long over the Padma River, opened on <strong>25 June 2022</strong>, connecting Mawa (Munshiganj) with Jazira (Shariatpur). 🌉",
+     "<strong>Padma Setu</strong> Padma nodir upor pray 6.15 kilometer lomba setu, udbodhon hoy <strong>25 June 2022</strong>. Eti Munshiganj er Mawa o Shariatpur er Jazira ke jukto koreche. 🌉"],
+    [["জাতীয় সংসদ","jatiya sangsad","সংসদ ভবন","sangsad bhaban","parliament building"],
+     "বাংলাদেশের জাতীয় সংসদ ভবন ঢাকার শেরেবাংলা নগরে। এর স্থপতি <strong>লুই কান (Louis Kahn)</strong> — ভবনটি বিশ্বখ্যাত স্থাপত্যের একটি। 🏛️",
+     "Bangladesh's National Parliament House (Jatiya Sangsad Bhaban) is in Sher-e-Bangla Nagar, Dhaka, designed by architect <strong>Louis Kahn</strong> — a world-famous work of architecture. 🏛️",
+     "Bangladesh er Jatiya Sangsad Bhaban Dhaka r Sher-e-Bangla Nagar e. Er sthopoti <strong>Louis Kahn</strong> — vobon ti bishwo-bikhyato sthapatyer ekti. 🏛️"],
+    [["রবীন্দ্রনাথ","rabindranath","tagore"],
+     "<strong>রবীন্দ্রনাথ ঠাকুর</strong> (১৮৬১–১৯৪১) বাঙালি কবি ও সাহিত্যিক। <em>গীতাঞ্জলি</em>-র জন্য ১৯১৩ সালে তিনি সাহিত্যে নোবেল পুরস্কার পান — প্রথম এশীয় হিসেবে। বাংলাদেশ ও ভারত — দুই দেশের জাতীয় সংগীতই তাঁর লেখা।",
+     "<strong>Rabindranath Tagore</strong> (1861–1941) was a Bengali poet and writer. He won the Nobel Prize in Literature in 1913 for <em>Gitanjali</em> — the first Asian to do so. He wrote the national anthems of both Bangladesh and India.",
+     "<strong>Rabindranath Tagore</strong> (1861–1941) Bangali kobi o sahityik. <em>Gitanjali</em>-r jonno 1913 sale tini sahitye Nobel puraskar pan — prothom Asio hisabe. Bangladesh o Bharat — dui desher jatiyo songit-i tar lekha."],
+    [["নজরুল","nazrul","জাতীয় কবি","jatiyo kobi","national poet"],
+     "<strong>কাজী নজরুল ইসলাম</strong> (১৮৯৯–১৯৭৬) বাংলাদেশের জাতীয় কবি, পরিচিত <strong>বিদ্রোহী কবি</strong> নামে। তাঁর বিখ্যাত কবিতা <em>বিদ্রোহী</em>।",
+     "<strong>Kazi Nazrul Islam</strong> (1899–1976) is the national poet of Bangladesh, known as the <strong>Rebel Poet</strong>. His famous poem is <em>Bidrohi</em> (The Rebel).",
+     "<strong>Kazi Nazrul Islam</strong> (1899–1976) Bangladesh er jatiyo kobi, porichito <strong>Bidrohi Kobi</strong> name. Tar bikhyato kobita <em>Bidrohi</em>."],
+    [["মহাদেশ কয়টা","কয়টা মহাদেশ","mohadesh koyta","koyta mohadesh","how many continents","continent koyta"],
+     "পৃথিবীতে <strong>৭টি মহাদেশ</strong>: এশিয়া, আফ্রিকা, উত্তর আমেরিকা, দক্ষিণ আমেরিকা, ইউরোপ, অস্ট্রেলিয়া (ওশেনিয়া) ও অ্যান্টার্কটিকা। 🌍",
+     "There are <strong>7 continents</strong>: Asia, Africa, North America, South America, Europe, Australia (Oceania) and Antarctica. 🌍",
+     "Prithibi te <strong>7 ta mohadesh</strong>: Asia, Africa, Uttor America, Dokkhin America, Europe, Australia (Oceania) o Antarctica. 🌍"],
+    [["সবচেয়ে বড় মহাদেশ","boro mohadesh","largest continent"],
+     "সবচেয়ে বড় মহাদেশ <strong>এশিয়া</strong> — বাংলাদেশও এই মহাদেশেই। 🌏",
+     "The largest continent is <strong>Asia</strong> — Bangladesh is in Asia too. 🌏",
+     "Sobcheye boro mohadesh <strong>Asia</strong> — Bangladesh o ei mohadesh ei. 🌏"],
+    [["সবচেয়ে ছোট মহাদেশ","choto mohadesh","smallest continent"],
+     "সবচেয়ে ছোট মহাদেশ <strong>অস্ট্রেলিয়া</strong> (ওশেনিয়া অঞ্চল)।",
+     "The smallest continent is <strong>Australia</strong> (the Oceania region).",
+     "Sobcheye choto mohadesh <strong>Australia</strong> (Oceania onchol)."],
+    [["দেশ কয়টা","কয়টা দেশ","desh koyta","koyta desh","how many countries"],
+     "সাধারণত বলা হয় পৃথিবীতে <strong>১৯৫টি দেশ</strong> — জাতিসংঘের ১৯৩টি সদস্য দেশ আর ২টি পর্যবেক্ষক রাষ্ট্র। 🌐",
+     "There are generally said to be <strong>195 countries</strong> — 193 UN member states plus 2 observer states. 🌐",
+     "Sadharonoto bola hoy prithibi te <strong>195 ti desh</strong> — Jatisongher 193 ti sodosyo desh ar 2 ti porjobekkhok rashtro. 🌐"],
+    [["সবচেয়ে বড় দেশ","sobcheye boro desh","boro desh konta","largest country"],
+     "আয়তনে সবচেয়ে বড় দেশ <strong>রাশিয়া</strong>।","The largest country by area is <strong>Russia</strong>.",
+     "Ayotone sobcheye boro desh <strong>Russia</strong>."],
+    [["সবচেয়ে ছোট দেশ","sobcheye choto desh","choto desh konta","smallest country"],
+     "সবচেয়ে ছোট দেশ <strong>ভ্যাটিকান সিটি</strong> — ইতালির রোম শহরের ভেতরে।",
+     "The smallest country is <strong>Vatican City</strong>, inside Rome, Italy.",
+     "Sobcheye choto desh <strong>Vatican City</strong> — Italy r Rome shohorer vitore."],
+    [["সবচেয়ে বড় মরুভূমি","boro morubhumi","largest desert","sahara","সাহারা"],
+     "সবচেয়ে বড় উষ্ণ মরুভূমি আফ্রিকার <strong>সাহারা</strong>। আর সব ধরনের মরুভূমি ধরলে সবচেয়ে বড় অ্যান্টার্কটিকা — বরফের মরুভূমি! 🏜️",
+     "The largest hot desert is the <strong>Sahara</strong> in Africa. Counting all deserts, Antarctica is the largest — an ice desert! 🏜️",
+     "Sobcheye boro ushno morubhumi Africa r <strong>Sahara</strong>. Ar sob dhoroner morubhumi dhorle sobcheye boro Antarctica — borof er morubhumi! 🏜️"],
+    [["সবচেয়ে উঁচু ভবন","uchu building","tallest building","burj khalifa","বুর্জ খলিফা"],
+     "বিশ্বের সবচেয়ে উঁচু ভবন দুবাইয়ের <strong>বুর্জ খলিফা</strong> — প্রায় ৮২৮ মিটার উঁচু। 🏙️",
+     "The tallest building in the world is the <strong>Burj Khalifa</strong> in Dubai — about 828 metres tall. 🏙️",
+     "Bishwer sobcheye uchu vobon Dubai er <strong>Burj Khalifa</strong> — pray 828 meter uchu. 🏙️"],
+    [["টেলিফোন কে আবিষ্কার","টেলিফোন আবিষ্কার","telephone ke abishkar","telephone abishkar","who invented the telephone","invented telephone"],
+     "টেলিফোনের পেটেন্ট করেন <strong>আলেকজান্ডার গ্রাহাম বেল</strong>, ১৮৭৬ সালে। ☎️",
+     "<strong>Alexander Graham Bell</strong> patented the telephone in 1876. ☎️",
+     "Telephone er patent koren <strong>Alexander Graham Bell</strong>, 1876 sale. ☎️"],
+    [["বাল্ব কে আবিষ্কার","bulb ke abishkar","who invented the light bulb","light bulb inventor"],
+     "ব্যবহারযোগ্য বৈদ্যুতিক বাল্বের জন্য বিখ্যাত <strong>টমাস এডিসন</strong> (১৮৭৯)। 💡",
+     "<strong>Thomas Edison</strong> is famous for the practical electric light bulb (1879). 💡",
+     "Byabohar-joggo boidyutik bulb er jonno bikhyato <strong>Thomas Edison</strong> (1879). 💡"],
+    [["কম্পিউটারের জনক","computer er jonok","father of computer","father of the computer"],
+     "কম্পিউটারের জনক বলা হয় <strong>চার্লস ব্যাবেজ</strong>-কে — তিনি প্রথম যান্ত্রিক কম্পিউটারের নকশা করেন।",
+     "<strong>Charles Babbage</strong> is called the father of the computer — he designed the first mechanical computer.",
+     "Computer er jonok bola hoy <strong>Charles Babbage</strong> ke — tini prothom jantrik computer er naksha koren."],
+    [["world wide web ke","who invented the web","who invented www","www ke abishkar","web ke abishkar"],
+     "World Wide Web (www) উদ্ভাবন করেন <strong>টিম বার্নার্স-লি</strong>, ১৯৮৯ সালে। 🌐",
+     "<strong>Tim Berners-Lee</strong> invented the World Wide Web (www) in 1989. 🌐",
+     "World Wide Web (www) udbhabon koren <strong>Tim Berners-Lee</strong>, 1989 sale. 🌐"],
+    [["চাঁদে প্রথম","chade prothom","prothom chade","first man on the moon","first person on the moon","moon landing"],
+     "চাঁদে প্রথম পা রাখেন <strong>নিল আর্মস্ট্রং</strong>, ২০ জুলাই ১৯৬৯ — Apollo 11 মিশনে, সঙ্গে ছিলেন বাজ অলড্রিন। 🌙",
+     "<strong>Neil Armstrong</strong> was the first person to walk on the Moon, on 20 July 1969 during Apollo 11, with Buzz Aldrin. 🌙",
+     "Chade prothom pa rakhen <strong>Neil Armstrong</strong>, 20 July 1969 — Apollo 11 mission e, sathe chilen Buzz Aldrin. 🌙"],
+    [["রংধনু","রঙধনু","rongdhonu","rainbow"],
+     "রংধনুতে <strong>৭টি রং</strong> থাকে: বেগুনি, নীল, আকাশি, সবুজ, হলুদ, কমলা ও লাল। 🌈 বৃষ্টির ফোঁটায় সূর্যের আলো ভেঙে রংধনু তৈরি হয়।",
+     "A rainbow has <strong>7 colours</strong>: violet, indigo, blue, green, yellow, orange and red. 🌈 It forms when sunlight bends through raindrops.",
+     "Rongdhonu te <strong>7 ti rong</strong> thake: beguni, nil, akashi, sobuj, holud, komola o lal. 🌈 Brishtir fotay surjer alo venge rongdhonu toiri hoy."],
+    [["ঋতু কয়টা","কয়টা ঋতু","ritu koyta","koyta ritu","how many seasons"],
+     "বাংলাদেশে <strong>৬টি ঋতু</strong>: গ্রীষ্ম, বর্ষা, শরৎ, হেমন্ত, শীত ও বসন্ত। 🍂",
+     "Bangladesh has <strong>6 seasons</strong>: summer, monsoon, autumn, late autumn, winter and spring. 🍂",
+     "Bangladesh e <strong>6 ti ritu</strong>: Grishmo, Borsha, Shorot, Hemonto, Sheet o Boshonto. 🍂"],
+    [["মাস কয়টা","bochore koy mas","বছরে কয় মাস","how many months"],
+     "বছরে <strong>১২টি মাস</strong>।","A year has <strong>12 months</strong>.",
+     "Bochore <strong>12 ti mas</strong>."],
+    [["সপ্তাহে কয়দিন","সপ্তাহে কয় দিন","soptahe koydin","how many days in a week"],
+     "সপ্তাহে <strong>৭ দিন</strong>: শনিবার থেকে শুক্রবার।","A week has <strong>7 days</strong>.",
+     "Soptahe <strong>7 din</strong>."],
+    [["অধিবর্ষ","odhborsho","leap year"],
+     "<strong>অধিবর্ষ (leap year)</strong> হলো যে বছরে ফেব্রুয়ারি মাস ২৯ দিনের হয় — তখন বছর হয় ৩৬৬ দিনের। সাধারণত প্রতি ৪ বছরে একবার আসে।",
+     "A <strong>leap year</strong> has 29 days in February, making 366 days in the year. It usually comes every 4 years.",
+     "<strong>Odhborsho (leap year)</strong> holo je bochore February mas 29 diner hoy — tokhon bochor hoy 366 diner. Sadharonoto proti 4 bochore ekbar ashe."],
+    [["পাই এর মান","পাই-এর মান","pi er man","value of pi"],
+     "π (পাই)-এর মান প্রায় <strong>৩.১৪১৬</strong>। বৃত্তের পরিধি হিসাব করতে এটি লাগে।",
+     "The value of π (pi) is about <strong>3.1416</strong>. It is used to calculate a circle's circumference.",
+     "π (pi) er man pray <strong>3.1416</strong>. Britter poridhi hisab korte eti lage."],
+    [["ত্রিভুজ","tribhuj","triangle"],
+     "ত্রিভুজের তিনটি কোণের যোগফল সবসময় <strong>১৮০ ডিগ্রি</strong>। 📐",
+     "The three angles of a triangle always add up to <strong>180 degrees</strong>. 📐",
+     "Tribhujer tinti koner jogfol sobsomoy <strong>180 degree</strong>. 📐"],
+    [["মৌলিক সংখ্যা","moulik songkhya","prime number"],
+     "<strong>মৌলিক সংখ্যা</strong> হলো ১-এর বড় সেই সংখ্যা, যাকে শুধু ১ আর নিজে দিয়ে ভাগ করা যায় — যেমন ২, ৩, ৫, ৭, ১১।",
+     "A <strong>prime number</strong> is a number greater than 1 that can only be divided by 1 and itself — like 2, 3, 5, 7, 11.",
+     "<strong>Moulik songkhya</strong> holo 1 er boro sei songkhya, jake shudhu 1 ar nije diye vag kora jay — jemon 2, 3, 5, 7, 11."],
+    [["হৃদপিণ্ড","হৃৎপিণ্ড","hridpindo","human heart","heart e koyta"],
+     "মানুষের হৃদপিণ্ডে <strong>৪টি প্রকোষ্ঠ</strong> থাকে — দুটি অলিন্দ ও দুটি নিলয়। ❤️",
+     "The human heart has <strong>4 chambers</strong> — two atria and two ventricles. ❤️",
+     "Manusher hridpinde <strong>4 ti prokoshtho</strong> thake — duti olindo o duti niloy. ❤️"],
+    [["শরীরের তাপমাত্রা","shorirer tapmatra","body temperature","normal temperature of human"],
+     "মানুষের শরীরের স্বাভাবিক তাপমাত্রা প্রায় <strong>৩৭° সেলসিয়াস</strong> (৯৮.৬° ফারেনহাইট)।",
+     "Normal human body temperature is about <strong>37°C</strong> (98.6°F).",
+     "Manusher shorirer savabik tapmatra pray <strong>37° Celsius</strong> (98.6° Fahrenheit)."],
+    [["পৃথিবী সূর্যের চারপাশে","prithibi surjer charpase","earth orbit","earth revolves","surjer charpase ghurte"],
+     "পৃথিবী সূর্যের চারপাশে একবার ঘুরতে প্রায় <strong>৩৬৫ দিন</strong> নেয় — এটাই এক বছর। 🌍",
+     "Earth takes about <strong>365 days</strong> to orbit the Sun once — that's one year. 🌍",
+     "Prithibi surjer charpase ekbar ghurte pray <strong>365 din</strong> ney — etai ek bochor. 🌍"],
+    [["সোনার সংকেত","স্বর্ণের সংকেত","sonar songket","shorner songket","gold er songket","symbol of gold"],
+     "সোনার রাসায়নিক সংকেত <strong>Au</strong>।","The chemical symbol of gold is <strong>Au</strong>.",
+     "Sonar rasayonik songket <strong>Au</strong>."],
+    [["লোহার সংকেত","lohar songket","symbol of iron"],
+     "লোহার রাসায়নিক সংকেত <strong>Fe</strong>।","The chemical symbol of iron is <strong>Fe</strong>.",
+     "Lohar rasayonik songket <strong>Fe</strong>."],
+    [["অক্সিজেনের সংকেত","oxygen er songket","symbol of oxygen"],
+     "অক্সিজেনের রাসায়নিক সংকেত <strong>O</strong>।","The chemical symbol of oxygen is <strong>O</strong>.",
+     "Oxygen er rasayonik songket <strong>O</strong>."],
+    [["কার্বন ডাই অক্সাইড","carbon dioxide","co2"],
+     "কার্বন ডাই-অক্সাইডের সংকেত <strong>CO₂</strong>। গাছ সালোকসংশ্লেষণে এটি ব্যবহার করে অক্সিজেন ছাড়ে। 🌿",
+     "Carbon dioxide's formula is <strong>CO₂</strong>. Plants use it in photosynthesis and release oxygen. 🌿",
+     "Carbon dioxide er songket <strong>CO₂</strong>. Gach saloksongshleshone eti byabohar kore oxygen chare. 🌿"],
+    [["ভিটামিন ডি","vitamin d"],
+     "<strong>ভিটামিন D</strong>-এর প্রধান উৎস সূর্যের আলো। এছাড়া ডিম, দুধ ও তৈলাক্ত মাছেও পাওয়া যায়। ☀️",
+     "The main source of <strong>vitamin D</strong> is sunlight. It is also found in eggs, milk and oily fish. ☀️",
+     "<strong>Vitamin D</strong> er prodhan utso surjer alo. Echara dim, dudh o toilakto mach eo paoya jay. ☀️"],
+    [["ভিটামিন সি","vitamin c"],
+     "<strong>ভিটামিন C</strong> পাওয়া যায় লেবু, কমলা, পেয়ারা, আমলকী জাতীয় ফলে। 🍋",
+     "<strong>Vitamin C</strong> is found in lemon, orange, guava and amla. 🍋",
+     "<strong>Vitamin C</strong> paoya jay lebu, komola, peyara, amloki jatiyo fole. 🍋"],
+    [["ফুটবলে কয়জন","ফুটবল দলে কয়জন","football e koyjon","football team e koyjon","how many players in football"],
+     "ফুটবলে প্রতি দলে মাঠে <strong>১১ জন</strong> খেলোয়াড় থাকে। ⚽",
+     "In football, each team has <strong>11 players</strong> on the field. ⚽",
+     "Football e proti dole mathe <strong>11 jon</strong> kheloyar thake. ⚽"],
+    [["ক্রিকেটে কয়জন","ক্রিকেট দলে কয়জন","cricket e koyjon","how many players in cricket"],
+     "ক্রিকেটে প্রতি দলে <strong>১১ জন</strong> খেলোয়াড় থাকে। 🏏",
+     "In cricket, each team has <strong>11 players</strong>. 🏏",
+     "Cricket e proti dole <strong>11 jon</strong> kheloyar thake. 🏏"],
+    [["বিশ্বকাপ কয় বছর","football world cup koy bochor","world cup koy bochor por","how often is the football world cup"],
+     "ফুটবল বিশ্বকাপ হয় প্রতি <strong>৪ বছরে</strong> একবার। ⚽🏆",
+     "The football World Cup is held every <strong>4 years</strong>. ⚽🏆",
+     "Football World Cup hoy proti <strong>4 bochore</strong> ekbar. ⚽🏆"],
+    [["অলিম্পিক কয় বছর","olympic koy bochor","how often are the olympics"],
+     "অলিম্পিক গেমস হয় প্রতি <strong>৪ বছরে</strong> একবার। 🏅",
+     "The Olympic Games are held every <strong>4 years</strong>. 🏅",
+     "Olympic Games hoy proti <strong>4 bochore</strong> ekbar. 🏅"],
+    [["জাপানের মুদ্রা","japan er mudra","currency of japan"],
+     "জাপানের মুদ্রা <strong>ইয়েন (¥)</strong>।","Japan's currency is the <strong>yen (¥)</strong>.",
+     "Japan er mudra <strong>yen (¥)</strong>."],
+    [["ভারতের মুদ্রা","india er mudra","bharot er mudra","currency of india"],
+     "ভারতের মুদ্রা <strong>রুপি (₹)</strong>।","India's currency is the <strong>rupee (₹)</strong>.",
+     "Bharot er mudra <strong>rupee (₹)</strong>."],
+    [["ইংল্যান্ডের মুদ্রা","england er mudra","uk er mudra","currency of uk","currency of england"],
+     "যুক্তরাজ্যের মুদ্রা <strong>পাউন্ড স্টার্লিং (£)</strong>।","The UK's currency is the <strong>pound sterling (£)</strong>.",
+     "Juktorajyer mudra <strong>pound sterling (£)</strong>."],
+    [["ইউরো কোন দেশের","euro kon desher","euro currency"],
+     "<strong>ইউরো (€)</strong> ইউরোপের অনেক দেশের অভিন্ন মুদ্রা — জার্মানি, ফ্রান্স, ইতালি, স্পেনসহ বহু দেশে চলে।",
+     "The <strong>euro (€)</strong> is the shared currency of many European countries, including Germany, France, Italy and Spain.",
+     "<strong>Euro (€)</strong> Europe er onek desher ovinno mudra — Germany, France, Italy, Spain shoho bohu deshe chole."],
+    [["সেন্ট মার্টিন","saint martin","sent martin"],
+     "<strong>সেন্ট মার্টিন</strong> বাংলাদেশের একমাত্র প্রবাল দ্বীপ, কক্সবাজারের টেকনাফের কাছে বঙ্গোপসাগরে। 🏝️",
+     "<strong>Saint Martin's Island</strong> is Bangladesh's only coral island, in the Bay of Bengal near Teknaf, Cox's Bazar. 🏝️",
+     "<strong>Saint Martin</strong> Bangladesh er ekmatro probal dwip, Cox's Bazar er Teknaf er kache Bongoposagore. 🏝️"],
+    [["কুয়াকাটা","kuakata"],
+     "<strong>কুয়াকাটা</strong> পটুয়াখালীর সমুদ্র সৈকত, যেখান থেকে সূর্যোদয় ও সূর্যাস্ত — দুটোই দেখা যায়। 🌅",
+     "<strong>Kuakata</strong> is a sea beach in Patuakhali where you can watch both sunrise and sunset over the sea. 🌅",
+     "<strong>Kuakata</strong> Patuakhali r somudro soikot, jekhan theke surjodoy o surjasto — dutoi dekha jay. 🌅"],
+    [["সাজেক","sajek"],
+     "<strong>সাজেক ভ্যালি</strong> রাঙামাটির পাহাড়ি এলাকা — মেঘ আর পাহাড়ের জন্য বিখ্যাত ভ্রমণস্থান। ⛰️",
+     "<strong>Sajek Valley</strong> is a hill area in Rangamati, famous for clouds and mountain views. ⛰️",
+     "<strong>Sajek Valley</strong> Rangamati r pahari elaka — megh ar paharer jonno bikhyato vromonsthan. ⛰️"]
+
   ];
 
   // Creator / identity questions — short answer, checked before every
@@ -2057,8 +2247,8 @@
     var t=" "+normalizeBanglish(text).trim()+" ";
     var trimmed=normalizeBanglish(text).trim().replace(/[!?.।,]+$/,"").trim();
     var asks = has(t,["mane ki","mane ta ki","what is","what does","meaning of","মানে কী","মানে কি","মানে"])
-      || /^(seo|responsive( design)?|wordpress|woocommerce|hosting|html|css|javascript|domain|elementor) ki$/.test(trimmed)
-      || /^(এসইও|রেসপন্সিভ( ডিজাইন)?|ওয়ার্ডপ্রেস|উকমার্স|হোস্টিং) কী$/.test(trimmed);
+      || /^(seo|responsive( design)?|wordpress|woocommerce|hosting|html|css|javascript|domain|elementor|computer|google|facebook|youtube|chatbot|internet|noun|verb|adjective|pronoun) ki$/.test(trimmed)
+      || /^(এসইও|রেসপন্সিভ( ডিজাইন)?|ওয়ার্ডপ্রেস|উকমার্স|হোস্টিং|কম্পিউটার|গুগল|ফেসবুক|ইউটিউব|চ্যাটবট|ইন্টারনেট) কী$/.test(trimmed);
     if(!asks) return null;
     if(/\bseo\b/.test(t) || has(t,["এসইও"])){
       return L3(lang,
@@ -2114,6 +2304,66 @@
         "<strong>Hosting</strong> holo internet e apnar website rakhar jayga (server space) — site er file, chobi sob ekhane thake, tai manush jekono somoy site khulte pare. Domain holo thikana, hosting holo jayga — duto alada jinish, alada khoroch.",
         "<strong>Hosting</strong> হলো ইন্টারনেটে আপনার ওয়েবসাইট রাখার জায়গা (server space) — সাইটের file, ছবি সব এখানে থাকে, তাই মানুষ যেকোনো সময় সাইট খুলতে পারে। Domain হলো ঠিকানা, hosting হলো জায়গা — দুটো আলাদা জিনিস, আলাদা খরচ।");
     }
+    if(has(t,["noun"])){
+      return L3(lang,
+        "A <strong>noun</strong> is a naming word — the name of a person, place, thing or idea. Examples: <em>Bonkim, Dhaka, book, happiness</em>.",
+        "<strong>Noun</strong> holo nam bojhano shobdo — manush, jayga, jinis ba dharona r nam. Jemon: <em>Bonkim, Dhaka, book, happiness</em>.",
+        "<strong>Noun</strong> হলো নাম বোঝানো শব্দ — মানুষ, জায়গা, জিনিস বা ধারণার নাম। যেমন: <em>Bonkim, Dhaka, book, happiness</em>।");
+    }
+    if(has(t,["verb"])){
+      return L3(lang,
+        "A <strong>verb</strong> is an action word — it says what someone does. Examples: <em>run, eat, write, learn</em>.",
+        "<strong>Verb</strong> holo kaj bojhano shobdo — keu ki kore seta bole. Jemon: <em>run, eat, write, learn</em>.",
+        "<strong>Verb</strong> হলো কাজ বোঝানো শব্দ — কেউ কী করে সেটা বলে। যেমন: <em>run, eat, write, learn</em>।");
+    }
+    if(has(t,["adjective"])){
+      return L3(lang,
+        "An <strong>adjective</strong> describes a noun — it tells how something is. Examples: <em>big house, beautiful flower, fast car</em>.",
+        "<strong>Adjective</strong> noun er bornona dey — jinis ta kemon seta bole. Jemon: <em>big house, beautiful flower, fast car</em>.",
+        "<strong>Adjective</strong> noun-এর বর্ণনা দেয় — জিনিসটা কেমন সেটা বলে। যেমন: <em>big house, beautiful flower, fast car</em>।");
+    }
+    if(has(t,["pronoun"])){
+      return L3(lang,
+        "A <strong>pronoun</strong> takes the place of a noun. Examples: <em>he, she, it, they, I, you</em>.",
+        "<strong>Pronoun</strong> noun er jaygay boshe. Jemon: <em>he, she, it, they, I, you</em>.",
+        "<strong>Pronoun</strong> noun-এর জায়গায় বসে। যেমন: <em>he, she, it, they, I, you</em>।");
+    }
+    if(has(t,["computer","কম্পিউটার"])){
+      return L3(lang,
+        "A <strong>computer</strong> is an electronic machine that takes information (input), processes it following instructions, and gives a result (output) — writing, calculation, design, games, everything runs on it. 💻",
+        "<strong>Computer</strong> holo ekta electronic machine, ja tottho (input) niye nirdesh onujayi kaj kore fol (output) dey — lekha, hisab, design, game, sob-i ete chole. 💻",
+        "<strong>কম্পিউটার</strong> হলো একটা ইলেকট্রনিক যন্ত্র, যা তথ্য (input) নিয়ে নির্দেশ অনুযায়ী কাজ করে ফল (output) দেয় — লেখা, হিসাব, ডিজাইন, গেম, সবই এতে চলে। 💻");
+    }
+    if(has(t,["chatbot","চ্যাটবট"])){
+      return L3(lang,
+        "A <strong>chatbot</strong> is a program you can chat with by typing — it reads your message and replies automatically. I'm Bonkiq, a chatbot myself! 🤖",
+        "<strong>Chatbot</strong> holo emon program, jar sathe likhe chat kora jay — apnar message pore nije nije uttor dey. Ami Bonkiq nijei ekta chatbot! 🤖",
+        "<strong>Chatbot</strong> হলো এমন program, যার সঙ্গে লিখে chat করা যায় — আপনার message পড়ে নিজে নিজে উত্তর দেয়। আমি Bonkiq নিজেই একটা chatbot! 🤖");
+    }
+    if(has(t,["google","গুগল"])){
+      return L3(lang,
+        "<strong>Google</strong> is the world's most used search engine — you type what you want to know, and it finds matching web pages for you. 🔍 Google also makes Gmail, YouTube, Google Maps and Android.",
+        "<strong>Google</strong> holo bishwer sobcheye beshi byabohrito search engine — ja jante chan likhle, mil ache emon webpage khuje dey. 🔍 Gmail, YouTube, Google Maps ar Android o Google er-i.",
+        "<strong>Google</strong> হলো বিশ্বের সবচেয়ে বেশি ব্যবহৃত search engine — যা জানতে চান লিখলে, মিল আছে এমন webpage খুঁজে দেয়। 🔍 Gmail, YouTube, Google Maps আর Android-ও Google-এরই।");
+    }
+    if(has(t,["facebook","ফেসবুক"])){
+      return L3(lang,
+        "<strong>Facebook</strong> is a social media platform where people connect with friends, post photos and videos, and businesses reach customers through pages. 📘",
+        "<strong>Facebook</strong> holo ekta social media platform, jekhane manush bondhuder sathe jogajog kore, chobi-video post kore, ar business page diye customer pay. 📘",
+        "<strong>Facebook</strong> হলো একটা social media platform, যেখানে মানুষ বন্ধুদের সঙ্গে যোগাযোগ করে, ছবি-ভিডিও post করে, আর business page দিয়ে customer পায়। 📘");
+    }
+    if(has(t,["youtube","ইউটিউব"])){
+      return L3(lang,
+        "<strong>YouTube</strong> is the world's biggest video platform — people watch and upload videos there: lessons, songs, news, everything. ▶️",
+        "<strong>YouTube</strong> holo bishwer sobcheye boro video platform — ekhane manush video dekhe ar upload kore: porashona, gan, khobor, sob kichu. ▶️",
+        "<strong>YouTube</strong> হলো বিশ্বের সবচেয়ে বড় video platform — এখানে মানুষ video দেখে আর upload করে: পড়াশোনা, গান, খবর, সবকিছু। ▶️");
+    }
+    if(has(t,["internet","ইন্টারনেট"])){
+      return L3(lang,
+        "The <strong>internet</strong> is the global network connecting computers — websites, email, messages and video all travel through it. 🌐",
+        "<strong>Internet</strong> holo sara bishwer computer gulor modhye songjog er jal — website, email, message ar video sob er maddhomei chole. 🌐",
+        "<strong>ইন্টারনেট</strong> হলো সারা বিশ্বের কম্পিউটারগুলোর মধ্যে সংযোগের জাল — ওয়েবসাইট, ইমেইল, message আর video সব এর মাধ্যমেই চলে। 🌐");
+    }
     return null;
   }
 
@@ -2144,8 +2394,9 @@
     // ("amar boyosh", "amar jonmo 2005", "I was born in 2005"), or a bare
     // calculation with no other subject ("boyosh koto?", "jonmo 2005").
     // A third person's birth/age question ("Einstein kobe jonmo
-    // niyechilen?") is a factual question: honest unknown + Google,
-    // never "tell me your birth year".
+    // niyechilen?") is a factual question: answer it from knowledge
+    // if possible, otherwise a natural clarifying reply — never
+    // "tell me your birth year".
     var ageTopic=/(^|\s)(age|boyosh|jonmo)(\s|$)/.test(t) || has(t,["বয়স","জন্ম সাল","জন্মসাল","born in"])
       || /আমার\s*জন্ম(?!দিন)/.test(t) || /জন্ম\s*\d{4}/.test(t) || /আমি[^?।]{0,40}জন্ম(?!দিন)/.test(t);
     var botAge=has(t,["tomar boyosh","boyosh koto tomar","apnar boyosh","boyosh koto apnar","how old are you","তোমার বয়স","আপনার বয়স"]);
@@ -2175,13 +2426,7 @@
         || /\b(hisab|calculate)\b[^?.]{0,30}\b(boyosh|age|jonmo)\b/.test(t));
       if(!ownAge && !bareAge){
         for(var gg=0;gg<GK.length;gg++){ if(has(t,GK[gg][0])) return lang==="en" ? GK[gg][2] : lang==="bl" ? (GK[gg][3]||GK[gg][1]) : GK[gg][1]; }
-        return (lang==="en" ? "Honestly, I don't know that one yet 🙏 I won't guess — here's the exact answer on Google:"
-              : lang==="bl" ? "Sotti bolte, eta ami ekhono thik jani na 🙏 Onuman kore bolbo na — Google e sothik uttor ta dekhun:"
-              : "সত্যি বলতে, এটা আমি এখনো ঠিক জানি না 🙏 অনুমান করে বলব না — Google-এ সঠিক উত্তরটা দেখুন:")
-          + googleBtn(raw,lang)
-          + (lang==="en" ? "\n\nOr tell me what else you'd like to know."
-             : lang==="bl" ? "\n\nBa onno kichu jante chaile jigges korun."
-             : "\n\nবা অন্য কিছু জানতে চাইলে জিজ্ঞেস করুন।");
+        return unknownAnswer(raw, lang);
       }
       var ym=t.match(/(19|20)\d{2}/);
       if(ym){
@@ -2268,9 +2513,9 @@
     }
     // small talk
     if(has(t,["ki koro","ki korcho","ki korchen","what are you doing","কী করো","কি করো","কী করছ"])){
-      return lang==="en" ? "Just here, ready to help you! 😊 What shall we talk about?"
-           : lang==="bl" ? "Ekhanei achi, apnake sahajjo korar jonno ready! 😊 Ki niye kotha bolbo bolun?"
-           : "এখানেই আছি, আপনাকে সাহায্য করার জন্য ready! 😊 কী নিয়ে কথা বলব বলুন?";
+      return lang==="en" ? "Just sitting here 😊 What are you doing?"
+           : lang==="bl" ? "Bose achi 😊 Tumi ki korcho?"
+           : "বসে আছি 😊 তুমি কী করছো?";
     }
     if(has(t,["kheyecho","khaiso","khaicho","have you eaten","খেয়েছ","খাইছ"])){
       return lang==="en" ? "Ha, I run on electricity, not rice! 😄 Have you eaten? Take care of yourself."
@@ -2363,23 +2608,22 @@
            : lang==="bl" ? "<strong>Sundarban</strong> bishwer sobcheye boro mangrove bon, Bangladesh ar Bharat jure — Bengal tiger er bari. 🌿🐅"
            : "<strong>সুন্দরবন</strong> বিশ্বের সবচেয়ে বড় ম্যানগ্রোভ বন, বাংলাদেশ আর ভারত জুড়ে — বেঙ্গল টাইগারের বাড়ি। 🌿🐅";
     }
-    // time-sensitive: honest + google
+    // time-sensitive: point to the latest update
     if(has(t,["আবহাওয়া","weather","abhawa","brishti","বৃষ্টি","আজকের খবর","খবর কী","news today","latest news","সংবাদ","স্কোর","score","live match","খেলার ফল","সোনার দাম","gold price","তাপমাত্রা আজ"])){
       if(has(t,["আবহাওয়া","weather","abhawa","brishti","বৃষ্টি","তাপমাত্রা"])){
         var place = t.indexOf("rangpur")>-1 || t.indexOf("রংপুর")>-1 ? "Rangpur" : "";
         return (lang==="en"
-          ? "Honestly, I don't have <strong>live weather</strong> access, so I can't say for sure whether it will rain"+(place?" in "+place:"")+" today. 🙏 Please check Google or a weather app for the latest forecast:"
+          ? "I can't check <strong>live weather</strong> from here — here's the latest forecast"+(place?" for "+place:"")+":"
           : lang==="bl"
-          ? "Sotti bolte, amar <strong>live weather</strong> access nai, tai ajke "+(place?place+" e ":"")+"brishti hobe kina nishchit kore bolte parbo na. 🙏 Google ba weather app e check kore nin:"
-          : "সত্যি বলতে, আমার <strong>live weather</strong> access নেই, তাই আজকে "+(place?"রংপুরে ":"")+"বৃষ্টি হবে কিনা নিশ্চিত করে বলতে পারব না। 🙏 Google বা weather app-এ check করে নিন:")
-          + googleBtn(raw,lang)
-          ;
+          ? "<strong>Live weather</strong> ta ami ekhan theke check korte pari na — "+(place?place+" er ":"")+"latest forecast ta ekhane dekhun:"
+          : "<strong>Live weather</strong>-টা আমি এখান থেকে check করতে পারি না — "+(place?"রংপুরের ":"")+"সর্বশেষ forecast-টা এখানে দেখুন:")
+          + googleBtn(raw,lang);
       }
       return (lang==="en"
-        ? "That's live information and I can't check it in real time, so I won't guess. 🙏 You can see the latest here:"
+        ? "That's live info — here's the latest update:"
         : lang==="bl"
-        ? "Eta live tothyo, ami real-time e check korte pari na — tai onuman kore bolbo na. 🙏 Sorbsesh ta ekhane dekhun:"
-        : "এটা লাইভ তথ্য, আমি রিয়েল-টাইমে চেক করতে পারি না — তাই অনুমান করে বলব না। 🙏 সর্বশেষটা এখানে দেখুন:")
+        ? "Eta live tothyo — sorboshesh update ta ekhane dekhun:"
+        : "এটা লাইভ তথ্য — সর্বশেষ আপডেটটা এখানে দেখুন:")
         + googleBtn(raw,lang);
     }
     return null;
@@ -2390,6 +2634,36 @@
     for(var i=0;i<words.length;i++){ if(t.indexOf(words[i])>-1) return true; }
     return false;
   }
+
+  // QA_BANK batch1: 306 Q&A (qa-dataset.md) merged 1 Jan 2027
+  var QA_BANK=[["ভারতের রাজধানী কী?","ভারতের রাজধানী নয়াদিল্লি।","The capital of India is New Delhi.","India er rajdhani New Delhi.",["india er rajdhani"]],["What is the capital of India?","ভারতের রাজধানী নয়াদিল্লি।","The capital of India is New Delhi.","India er rajdhani New Delhi.",["india er rajdhani"]],["পাকিস্তানের রাজধানী কী?","পাকিস্তানের রাজধানী ইসলামাবাদ।","The capital of Pakistan is Islamabad.","Pakistan er rajdhani Islamabad.",["pakistan er rajdhani"]],["What is the capital of Pakistan?","পাকিস্তানের রাজধানী ইসলামাবাদ।","The capital of Pakistan is Islamabad.","Pakistan er rajdhani Islamabad.",["pakistan er rajdhani"]],["নেপালের রাজধানী কী?","নেপালের রাজধানী কাঠমান্ডু।","The capital of Nepal is Kathmandu.","Nepal er rajdhani Kathmandu.",["nepal er rajdhani"]],["What is the capital of Nepal?","নেপালের রাজধানী কাঠমান্ডু।","The capital of Nepal is Kathmandu.","Nepal er rajdhani Kathmandu.",["nepal er rajdhani"]],["ভুটানের রাজধানী কী?","ভুটানের রাজধানী থিম্পু।","The capital of Bhutan is Thimphu.","Bhutan er rajdhani Thimphu.",["bhutan er rajdhani"]],["What is the capital of Bhutan?","ভুটানের রাজধানী থিম্পু।","The capital of Bhutan is Thimphu.","Bhutan er rajdhani Thimphu.",["bhutan er rajdhani"]],["চীনের রাজধানী কী?","চীনের রাজধানী বেইজিং।","The capital of China is Beijing.","China er rajdhani Beijing.",["china er rajdhani"]],["What is the capital of China?","চীনের রাজধানী বেইজিং।","The capital of China is Beijing.","China er rajdhani Beijing.",["china er rajdhani"]],["জাপানের রাজধানী কী?","জাপানের রাজধানী টোকিও।","The capital of Japan is Tokyo.","Japan er rajdhani Tokyo.",["japan er rajdhani"]],["What is the capital of Japan?","জাপানের রাজধানী টোকিও।","The capital of Japan is Tokyo.","Japan er rajdhani Tokyo.",["japan er rajdhani"]],["থাইল্যান্ডের রাজধানী কী?","থাইল্যান্ডের রাজধানী ব্যাংকক।","The capital of Thailand is Bangkok.","Thailand er rajdhani Bangkok.",["thailand er rajdhani"]],["What is the capital of Thailand?","থাইল্যান্ডের রাজধানী ব্যাংকক।","The capital of Thailand is Bangkok.","Thailand er rajdhani Bangkok.",["thailand er rajdhani"]],["মালয়েশিয়াের রাজধানী কী?","মালয়েশিয়াের রাজধানী কুয়ালালামপুর।","The capital of Malaysia is Kuala Lumpur.","Malaysia er rajdhani Kuala Lumpur.",["malaysia er rajdhani"]],["What is the capital of Malaysia?","মালয়েশিয়াের রাজধানী কুয়ালালামপুর।","The capital of Malaysia is Kuala Lumpur.","Malaysia er rajdhani Kuala Lumpur.",["malaysia er rajdhani"]],["ইন্দোনেশিয়াের রাজধানী কী?","ইন্দোনেশিয়াের রাজধানী জাকার্তা।","The capital of Indonesia is Jakarta.","Indonesia er rajdhani Jakarta.",["indonesia er rajdhani"]],["What is the capital of Indonesia?","ইন্দোনেশিয়াের রাজধানী জাকার্তা।","The capital of Indonesia is Jakarta.","Indonesia er rajdhani Jakarta.",["indonesia er rajdhani"]],["ভিয়েতনামের রাজধানী কী?","ভিয়েতনামের রাজধানী হ্যানয়।","The capital of Vietnam is Hanoi.","Vietnam er rajdhani Hanoi.",["vietnam er rajdhani"]],["What is the capital of Vietnam?","ভিয়েতনামের রাজধানী হ্যানয়।","The capital of Vietnam is Hanoi.","Vietnam er rajdhani Hanoi.",["vietnam er rajdhani"]],["ফিলিপাইনের রাজধানী কী?","ফিলিপাইনের রাজধানী ম্যানিলা।","The capital of Philippines is Manila.","Philippines er rajdhani Manila.",["philippines er rajdhani"]],["What is the capital of Philippines?","ফিলিপাইনের রাজধানী ম্যানিলা।","The capital of Philippines is Manila.","Philippines er rajdhani Manila.",["philippines er rajdhani"]],["মিয়ানমারের রাজধানী কী?","মিয়ানমারের রাজধানী নেপিডো।","The capital of Myanmar is Naypyidaw.","Myanmar er rajdhani Naypyidaw.",["myanmar er rajdhani"]],["What is the capital of Myanmar?","মিয়ানমারের রাজধানী নেপিডো।","The capital of Myanmar is Naypyidaw.","Myanmar er rajdhani Naypyidaw.",["myanmar er rajdhani"]],["শ্রীলঙ্কাের রাজধানী কী?","শ্রীলঙ্কাের রাজধানী শ্রী জয়বর্ধনেপুরা কোট্টে।","The capital of Sri Lanka is Sri Jayawardenepura Kotte.","Sri Lanka er rajdhani Sri Jayawardenepura Kotte.",["sri lanka er rajdhani"]],["What is the capital of Sri Lanka?","শ্রীলঙ্কাের রাজধানী শ্রী জয়বর্ধনেপুরা কোট্টে।","The capital of Sri Lanka is Sri Jayawardenepura Kotte.","Sri Lanka er rajdhani Sri Jayawardenepura Kotte.",["sri lanka er rajdhani"]],["মালদ্বীপের রাজধানী কী?","মালদ্বীপের রাজধানী মালে।","The capital of Maldives is Malé.","Maldives er rajdhani Malé.",["maldives er rajdhani"]],["What is the capital of Maldives?","মালদ্বীপের রাজধানী মালে।","The capital of Maldives is Malé.","Maldives er rajdhani Malé.",["maldives er rajdhani"]],["আফগানিস্তানের রাজধানী কী?","আফগানিস্তানের রাজধানী কাবুল।","The capital of Afghanistan is Kabul.","Afghanistan er rajdhani Kabul.",["afghanistan er rajdhani"]],["What is the capital of Afghanistan?","আফগানিস্তানের রাজধানী কাবুল।","The capital of Afghanistan is Kabul.","Afghanistan er rajdhani Kabul.",["afghanistan er rajdhani"]],["ইরানের রাজধানী কী?","ইরানের রাজধানী তেহরান।","The capital of Iran is Tehran.","Iran er rajdhani Tehran.",["iran er rajdhani"]],["What is the capital of Iran?","ইরানের রাজধানী তেহরান।","The capital of Iran is Tehran.","Iran er rajdhani Tehran.",["iran er rajdhani"]],["ইরাকের রাজধানী কী?","ইরাকের রাজধানী বাগদাদ।","The capital of Iraq is Baghdad.","Iraq er rajdhani Baghdad.",["iraq er rajdhani"]],["What is the capital of Iraq?","ইরাকের রাজধানী বাগদাদ।","The capital of Iraq is Baghdad.","Iraq er rajdhani Baghdad.",["iraq er rajdhani"]],["সৌদি আরবের রাজধানী কী?","সৌদি আরবের রাজধানী রিয়াদ।","The capital of Saudi Arabia is Riyadh.","Saudi Arabia er rajdhani Riyadh.",["saudi arabia er rajdhani"]],["What is the capital of Saudi Arabia?","সৌদি আরবের রাজধানী রিয়াদ।","The capital of Saudi Arabia is Riyadh.","Saudi Arabia er rajdhani Riyadh.",["saudi arabia er rajdhani"]],["কাতারের রাজধানী কী?","কাতারের রাজধানী দোহা।","The capital of Qatar is Doha.","Qatar er rajdhani Doha.",["qatar er rajdhani"]],["What is the capital of Qatar?","কাতারের রাজধানী দোহা।","The capital of Qatar is Doha.","Qatar er rajdhani Doha.",["qatar er rajdhani"]],["কুয়েতের রাজধানী কী?","কুয়েতের রাজধানী কুয়েত সিটি।","The capital of Kuwait is Kuwait City.","Kuwait er rajdhani Kuwait City.",["kuwait er rajdhani"]],["What is the capital of Kuwait?","কুয়েতের রাজধানী কুয়েত সিটি।","The capital of Kuwait is Kuwait City.","Kuwait er rajdhani Kuwait City.",["kuwait er rajdhani"]],["ওমানের রাজধানী কী?","ওমানের রাজধানী মাসকাট।","The capital of Oman is Muscat.","Oman er rajdhani Muscat.",["oman er rajdhani"]],["What is the capital of Oman?","ওমানের রাজধানী মাসকাট।","The capital of Oman is Muscat.","Oman er rajdhani Muscat.",["oman er rajdhani"]],["তুরস্কের রাজধানী কী?","তুরস্কের রাজধানী আঙ্কারা।","The capital of Turkey is Ankara.","Turkey er rajdhani Ankara.",["turkey er rajdhani"]],["What is the capital of Turkey?","তুরস্কের রাজধানী আঙ্কারা।","The capital of Turkey is Ankara.","Turkey er rajdhani Ankara.",["turkey er rajdhani"]],["মিশরের রাজধানী কী?","মিশরের রাজধানী কায়রো।","The capital of Egypt is Cairo.","Egypt er rajdhani Cairo.",["egypt er rajdhani"]],["What is the capital of Egypt?","মিশরের রাজধানী কায়রো।","The capital of Egypt is Cairo.","Egypt er rajdhani Cairo.",["egypt er rajdhani"]],["ফ্রান্সের রাজধানী কী?","ফ্রান্সের রাজধানী প্যারিস।","The capital of France is Paris.","France er rajdhani Paris.",["france er rajdhani"]],["What is the capital of France?","ফ্রান্সের রাজধানী প্যারিস।","The capital of France is Paris.","France er rajdhani Paris.",["france er rajdhani"]],["জার্মানিের রাজধানী কী?","জার্মানিের রাজধানী বার্লিন।","The capital of Germany is Berlin.","Germany er rajdhani Berlin.",["germany er rajdhani"]],["What is the capital of Germany?","জার্মানিের রাজধানী বার্লিন।","The capital of Germany is Berlin.","Germany er rajdhani Berlin.",["germany er rajdhani"]],["ইতালিের রাজধানী কী?","ইতালিের রাজধানী রোম।","The capital of Italy is Rome.","Italy er rajdhani Rome.",["italy er rajdhani"]],["What is the capital of Italy?","ইতালিের রাজধানী রোম।","The capital of Italy is Rome.","Italy er rajdhani Rome.",["italy er rajdhani"]],["স্পেনের রাজধানী কী?","স্পেনের রাজধানী মাদ্রিদ।","The capital of Spain is Madrid.","Spain er rajdhani Madrid.",["spain er rajdhani"]],["What is the capital of Spain?","স্পেনের রাজধানী মাদ্রিদ।","The capital of Spain is Madrid.","Spain er rajdhani Madrid.",["spain er rajdhani"]],["পর্তুগালের রাজধানী কী?","পর্তুগালের রাজধানী লিসবন।","The capital of Portugal is Lisbon.","Portugal er rajdhani Lisbon.",["portugal er rajdhani"]],["What is the capital of Portugal?","পর্তুগালের রাজধানী লিসবন।","The capital of Portugal is Lisbon.","Portugal er rajdhani Lisbon.",["portugal er rajdhani"]],["নেদারল্যান্ডসের রাজধানী কী?","নেদারল্যান্ডসের রাজধানী আমস্টারডাম।","The capital of Netherlands is Amsterdam.","Netherlands er rajdhani Amsterdam.",["netherlands er rajdhani"]],["What is the capital of Netherlands?","নেদারল্যান্ডসের রাজধানী আমস্টারডাম।","The capital of Netherlands is Amsterdam.","Netherlands er rajdhani Amsterdam.",["netherlands er rajdhani"]],["বেলজিয়ামের রাজধানী কী?","বেলজিয়ামের রাজধানী ব্রাসেলস।","The capital of Belgium is Brussels.","Belgium er rajdhani Brussels.",["belgium er rajdhani"]],["What is the capital of Belgium?","বেলজিয়ামের রাজধানী ব্রাসেলস।","The capital of Belgium is Brussels.","Belgium er rajdhani Brussels.",["belgium er rajdhani"]],["সুইজারল্যান্ডের রাজধানী কী?","সুইজারল্যান্ডের রাজধানী বার্ন।","The capital of Switzerland is Bern.","Switzerland er rajdhani Bern.",["switzerland er rajdhani"]],["What is the capital of Switzerland?","সুইজারল্যান্ডের রাজধানী বার্ন।","The capital of Switzerland is Bern.","Switzerland er rajdhani Bern.",["switzerland er rajdhani"]],["অস্ট্রিয়াের রাজধানী কী?","অস্ট্রিয়াের রাজধানী ভিয়েনা।","The capital of Austria is Vienna.","Austria er rajdhani Vienna.",["austria er rajdhani"]],["What is the capital of Austria?","অস্ট্রিয়াের রাজধানী ভিয়েনা।","The capital of Austria is Vienna.","Austria er rajdhani Vienna.",["austria er rajdhani"]],["পোল্যান্ডের রাজধানী কী?","পোল্যান্ডের রাজধানী ওয়ারশ।","The capital of Poland is Warsaw.","Poland er rajdhani Warsaw.",["poland er rajdhani"]],["What is the capital of Poland?","পোল্যান্ডের রাজধানী ওয়ারশ।","The capital of Poland is Warsaw.","Poland er rajdhani Warsaw.",["poland er rajdhani"]],["রাশিয়াের রাজধানী কী?","রাশিয়াের রাজধানী মস্কো।","The capital of Russia is Moscow.","Russia er rajdhani Moscow.",["russia er rajdhani"]],["What is the capital of Russia?","রাশিয়াের রাজধানী মস্কো।","The capital of Russia is Moscow.","Russia er rajdhani Moscow.",["russia er rajdhani"]],["ইউক্রেনের রাজধানী কী?","ইউক্রেনের রাজধানী কিয়েভ।","The capital of Ukraine is Kyiv.","Ukraine er rajdhani Kyiv.",["ukraine er rajdhani"]],["What is the capital of Ukraine?","ইউক্রেনের রাজধানী কিয়েভ।","The capital of Ukraine is Kyiv.","Ukraine er rajdhani Kyiv.",["ukraine er rajdhani"]],["সুইডেনের রাজধানী কী?","সুইডেনের রাজধানী স্টকহোম।","The capital of Sweden is Stockholm.","Sweden er rajdhani Stockholm.",["sweden er rajdhani"]],["What is the capital of Sweden?","সুইডেনের রাজধানী স্টকহোম।","The capital of Sweden is Stockholm.","Sweden er rajdhani Stockholm.",["sweden er rajdhani"]],["নরওয়েের রাজধানী কী?","নরওয়েের রাজধানী অসলো।","The capital of Norway is Oslo.","Norway er rajdhani Oslo.",["norway er rajdhani"]],["What is the capital of Norway?","নরওয়েের রাজধানী অসলো।","The capital of Norway is Oslo.","Norway er rajdhani Oslo.",["norway er rajdhani"]],["ডেনমার্কের রাজধানী কী?","ডেনমার্কের রাজধানী কোপেনহেগেন।","The capital of Denmark is Copenhagen.","Denmark er rajdhani Copenhagen.",["denmark er rajdhani"]],["What is the capital of Denmark?","ডেনমার্কের রাজধানী কোপেনহেগেন।","The capital of Denmark is Copenhagen.","Denmark er rajdhani Copenhagen.",["denmark er rajdhani"]],["ফিনল্যান্ডের রাজধানী কী?","ফিনল্যান্ডের রাজধানী হেলসিঙ্কি।","The capital of Finland is Helsinki.","Finland er rajdhani Helsinki.",["finland er rajdhani"]],["What is the capital of Finland?","ফিনল্যান্ডের রাজধানী হেলসিঙ্কি।","The capital of Finland is Helsinki.","Finland er rajdhani Helsinki.",["finland er rajdhani"]],["আয়ারল্যান্ডের রাজধানী কী?","আয়ারল্যান্ডের রাজধানী ডাবলিন।","The capital of Ireland is Dublin.","Ireland er rajdhani Dublin.",["ireland er rajdhani"]],["What is the capital of Ireland?","আয়ারল্যান্ডের রাজধানী ডাবলিন।","The capital of Ireland is Dublin.","Ireland er rajdhani Dublin.",["ireland er rajdhani"]],["গ্রিসের রাজধানী কী?","গ্রিসের রাজধানী এথেন্স।","The capital of Greece is Athens.","Greece er rajdhani Athens.",["greece er rajdhani"]],["What is the capital of Greece?","গ্রিসের রাজধানী এথেন্স।","The capital of Greece is Athens.","Greece er rajdhani Athens.",["greece er rajdhani"]],["কানাডাের রাজধানী কী?","কানাডাের রাজধানী অটোয়া।","The capital of Canada is Ottawa.","Canada er rajdhani Ottawa.",["canada er rajdhani"]],["What is the capital of Canada?","কানাডাের রাজধানী অটোয়া।","The capital of Canada is Ottawa.","Canada er rajdhani Ottawa.",["canada er rajdhani"]],["মেক্সিকোের রাজধানী কী?","মেক্সিকোের রাজধানী মেক্সিকো সিটি।","The capital of Mexico is Mexico City.","Mexico er rajdhani Mexico City.",["mexico er rajdhani"]],["What is the capital of Mexico?","মেক্সিকোের রাজধানী মেক্সিকো সিটি।","The capital of Mexico is Mexico City.","Mexico er rajdhani Mexico City.",["mexico er rajdhani"]],["ব্রাজিলের রাজধানী কী?","ব্রাজিলের রাজধানী ব্রাসিলিয়া।","The capital of Brazil is Brasília.","Brazil er rajdhani Brasília.",["brazil er rajdhani"]],["What is the capital of Brazil?","ব্রাজিলের রাজধানী ব্রাসিলিয়া।","The capital of Brazil is Brasília.","Brazil er rajdhani Brasília.",["brazil er rajdhani"]],["আর্জেন্টিনাের রাজধানী কী?","আর্জেন্টিনাের রাজধানী বুয়েনস আইরেস।","The capital of Argentina is Buenos Aires.","Argentina er rajdhani Buenos Aires.",["argentina er rajdhani"]],["What is the capital of Argentina?","আর্জেন্টিনাের রাজধানী বুয়েনস আইরেস।","The capital of Argentina is Buenos Aires.","Argentina er rajdhani Buenos Aires.",["argentina er rajdhani"]],["চিলিের রাজধানী কী?","চিলিের রাজধানী সান্তিয়াগো।","The capital of Chile is Santiago.","Chile er rajdhani Santiago.",["chile er rajdhani"]],["What is the capital of Chile?","চিলিের রাজধানী সান্তিয়াগো।","The capital of Chile is Santiago.","Chile er rajdhani Santiago.",["chile er rajdhani"]],["পেরুের রাজধানী কী?","পেরুের রাজধানী লিমা।","The capital of Peru is Lima.","Peru er rajdhani Lima.",["peru er rajdhani"]],["What is the capital of Peru?","পেরুের রাজধানী লিমা।","The capital of Peru is Lima.","Peru er rajdhani Lima.",["peru er rajdhani"]],["অস্ট্রেলিয়াের রাজধানী কী?","অস্ট্রেলিয়াের রাজধানী ক্যানবেরা।","The capital of Australia is Canberra.","Australia er rajdhani Canberra.",["australia er rajdhani"]],["What is the capital of Australia?","অস্ট্রেলিয়াের রাজধানী ক্যানবেরা।","The capital of Australia is Canberra.","Australia er rajdhani Canberra.",["australia er rajdhani"]],["নিউজিল্যান্ডের রাজধানী কী?","নিউজিল্যান্ডের রাজধানী ওয়েলিংটন।","The capital of New Zealand is Wellington.","New Zealand er rajdhani Wellington.",["new zealand er rajdhani"]],["What is the capital of New Zealand?","নিউজিল্যান্ডের রাজধানী ওয়েলিংটন।","The capital of New Zealand is Wellington.","New Zealand er rajdhani Wellington.",["new zealand er rajdhani"]],["দক্ষিণ আফ্রিকাের রাজধানী কী?","দক্ষিণ আফ্রিকাের রাজধানী প্রিটোরিয়া।","The capital of South Africa is Pretoria.","South Africa er rajdhani Pretoria.",["south africa er rajdhani"]],["What is the capital of South Africa?","দক্ষিণ আফ্রিকাের রাজধানী প্রিটোরিয়া।","The capital of South Africa is Pretoria.","South Africa er rajdhani Pretoria.",["south africa er rajdhani"]],["কেনিয়াের রাজধানী কী?","কেনিয়াের রাজধানী নাইরোবি।","The capital of Kenya is Nairobi.","Kenya er rajdhani Nairobi.",["kenya er rajdhani"]],["What is the capital of Kenya?","কেনিয়াের রাজধানী নাইরোবি।","The capital of Kenya is Nairobi.","Kenya er rajdhani Nairobi.",["kenya er rajdhani"]],["নাইজেরিয়াের রাজধানী কী?","নাইজেরিয়াের রাজধানী আবুজা।","The capital of Nigeria is Abuja.","Nigeria er rajdhani Abuja.",["nigeria er rajdhani"]],["What is the capital of Nigeria?","নাইজেরিয়াের রাজধানী আবুজা।","The capital of Nigeria is Abuja.","Nigeria er rajdhani Abuja.",["nigeria er rajdhani"]],["মরক্কোের রাজধানী কী?","মরক্কোের রাজধানী রাবাত।","The capital of Morocco is Rabat.","Morocco er rajdhani Rabat.",["morocco er rajdhani"]],["What is the capital of Morocco?","মরক্কোের রাজধানী রাবাত।","The capital of Morocco is Rabat.","Morocco er rajdhani Rabat.",["morocco er rajdhani"]],["আলজেরিয়াের রাজধানী কী?","আলজেরিয়াের রাজধানী আলজিয়ার্স।","The capital of Algeria is Algiers.","Algeria er rajdhani Algiers.",["algeria er rajdhani"]],["What is the capital of Algeria?","আলজেরিয়াের রাজধানী আলজিয়ার্স।","The capital of Algeria is Algiers.","Algeria er rajdhani Algiers.",["algeria er rajdhani"]],["দক্ষিণ কোরিয়াের রাজধানী কী?","দক্ষিণ কোরিয়াের রাজধানী সিউল।","The capital of South Korea is Seoul.","South Korea er rajdhani Seoul.",["south korea er rajdhani"]],["What is the capital of South Korea?","দক্ষিণ কোরিয়াের রাজধানী সিউল।","The capital of South Korea is Seoul.","South Korea er rajdhani Seoul.",["south korea er rajdhani"]],["উত্তর কোরিয়াের রাজধানী কী?","উত্তর কোরিয়াের রাজধানী পিয়ংইয়ং।","The capital of North Korea is Pyongyang.","North Korea er rajdhani Pyongyang.",["north korea er rajdhani"]],["What is the capital of North Korea?","উত্তর কোরিয়াের রাজধানী পিয়ংইয়ং।","The capital of North Korea is Pyongyang.","North Korea er rajdhani Pyongyang.",["north korea er rajdhani"]],["মঙ্গোলিয়াের রাজধানী কী?","মঙ্গোলিয়াের রাজধানী উলানবাটর।","The capital of Mongolia is Ulaanbaatar.","Mongolia er rajdhani Ulaanbaatar.",["mongolia er rajdhani"]],["What is the capital of Mongolia?","মঙ্গোলিয়াের রাজধানী উলানবাটর।","The capital of Mongolia is Ulaanbaatar.","Mongolia er rajdhani Ulaanbaatar.",["mongolia er rajdhani"]],["কাজাখস্তানের রাজধানী কী?","কাজাখস্তানের রাজধানী আস্তানা।","The capital of Kazakhstan is Astana.","Kazakhstan er rajdhani Astana.",["kazakhstan er rajdhani"]],["What is the capital of Kazakhstan?","কাজাখস্তানের রাজধানী আস্তানা।","The capital of Kazakhstan is Astana.","Kazakhstan er rajdhani Astana.",["kazakhstan er rajdhani"]],["উজবেকিস্তানের রাজধানী কী?","উজবেকিস্তানের রাজধানী তাশখন্দ।","The capital of Uzbekistan is Tashkent.","Uzbekistan er rajdhani Tashkent.",["uzbekistan er rajdhani"]],["What is the capital of Uzbekistan?","উজবেকিস্তানের রাজধানী তাশখন্দ।","The capital of Uzbekistan is Tashkent.","Uzbekistan er rajdhani Tashkent.",["uzbekistan er rajdhani"]],["হাইড্রোজেনের রাসায়নিক সংকেত কী?","হাইড্রোজেনের রাসায়নিক সংকেত H।","The chemical symbol of Hydrogen is H.","Hydrogen er rasayonik songket H.",["hydrogen er rasayonik songket"]],["হিলিয়ামের রাসায়নিক সংকেত কী?","হিলিয়ামের রাসায়নিক সংকেত He।","The chemical symbol of Helium is He.","Helium er rasayonik songket He.",["helium er rasayonik songket"]],["কার্বনের রাসায়নিক সংকেত কী?","কার্বনের রাসায়নিক সংকেত C।","The chemical symbol of Carbon is C.","Carbon er rasayonik songket C.",["carbon er rasayonik songket"]],["নাইট্রোজেনের রাসায়নিক সংকেত কী?","নাইট্রোজেনের রাসায়নিক সংকেত N।","The chemical symbol of Nitrogen is N.","Nitrogen er rasayonik songket N.",["nitrogen er rasayonik songket"]],["অক্সিজেনের রাসায়নিক সংকেত কী?","অক্সিজেনের রাসায়নিক সংকেত O।","The chemical symbol of Oxygen is O.","Oxygen er rasayonik songket O.",["oxygen er rasayonik songket"]],["সোডিয়ামের রাসায়নিক সংকেত কী?","সোডিয়ামের রাসায়নিক সংকেত Na।","The chemical symbol of Sodium is Na.","Sodium er rasayonik songket Na.",["sodium er rasayonik songket"]],["ম্যাগনেসিয়ামের রাসায়নিক সংকেত কী?","ম্যাগনেসিয়ামের রাসায়নিক সংকেত Mg।","The chemical symbol of Magnesium is Mg.","Magnesium er rasayonik songket Mg.",["magnesium er rasayonik songket"]],["অ্যালুমিনিয়ামের রাসায়নিক সংকেত কী?","অ্যালুমিনিয়ামের রাসায়নিক সংকেত Al।","The chemical symbol of Aluminium is Al.","Aluminium er rasayonik songket Al.",["aluminium er rasayonik songket"]],["সিলিকনের রাসায়নিক সংকেত কী?","সিলিকনের রাসায়নিক সংকেত Si।","The chemical symbol of Silicon is Si.","Silicon er rasayonik songket Si.",["silicon er rasayonik songket"]],["ফসফরাসের রাসায়নিক সংকেত কী?","ফসফরাসের রাসায়নিক সংকেত P।","The chemical symbol of Phosphorus is P.","Phosphorus er rasayonik songket P.",["phosphorus er rasayonik songket"]],["সালফারের রাসায়নিক সংকেত কী?","সালফারের রাসায়নিক সংকেত S।","The chemical symbol of Sulfur is S.","Sulfur er rasayonik songket S.",["sulfur er rasayonik songket"]],["ক্লোরিনের রাসায়নিক সংকেত কী?","ক্লোরিনের রাসায়নিক সংকেত Cl।","The chemical symbol of Chlorine is Cl.","Chlorine er rasayonik songket Cl.",["chlorine er rasayonik songket"]],["পটাশিয়ামের রাসায়নিক সংকেত কী?","পটাশিয়ামের রাসায়নিক সংকেত K।","The chemical symbol of Potassium is K.","Potassium er rasayonik songket K.",["potassium er rasayonik songket"]],["ক্যালসিয়ামের রাসায়নিক সংকেত কী?","ক্যালসিয়ামের রাসায়নিক সংকেত Ca।","The chemical symbol of Calcium is Ca.","Calcium er rasayonik songket Ca.",["calcium er rasayonik songket"]],["লোহার রাসায়নিক সংকেত কী?","লোহার রাসায়নিক সংকেত Fe।","The chemical symbol of Iron is Fe.","Iron er rasayonik songket Fe.",["iron er rasayonik songket"]],["তামার রাসায়নিক সংকেত কী?","তামার রাসায়নিক সংকেত Cu।","The chemical symbol of Copper is Cu.","Copper er rasayonik songket Cu.",["copper er rasayonik songket"]],["দস্তার রাসায়নিক সংকেত কী?","দস্তার রাসায়নিক সংকেত Zn।","The chemical symbol of Zinc is Zn.","Zinc er rasayonik songket Zn.",["zinc er rasayonik songket"]],["রূপার রাসায়নিক সংকেত কী?","রূপার রাসায়নিক সংকেত Ag।","The chemical symbol of Silver is Ag.","Silver er rasayonik songket Ag.",["silver er rasayonik songket"]],["সোনার রাসায়নিক সংকেত কী?","সোনার রাসায়নিক সংকেত Au।","The chemical symbol of Gold is Au.","Gold er rasayonik songket Au.",["gold er rasayonik songket"]],["পারদের রাসায়নিক সংকেত কী?","পারদের রাসায়নিক সংকেত Hg।","The chemical symbol of Mercury is Hg.","Mercury er rasayonik songket Hg.",["mercury er rasayonik songket"]],["সীসার রাসায়নিক সংকেত কী?","সীসার রাসায়নিক সংকেত Pb।","The chemical symbol of Lead is Pb.","Lead er rasayonik songket Pb.",["lead er rasayonik songket"]],["টিনের রাসায়নিক সংকেত কী?","টিনের রাসায়নিক সংকেত Sn।","The chemical symbol of Tin is Sn.","Tin er rasayonik songket Sn.",["tin er rasayonik songket"]],["আয়োডিনের রাসায়নিক সংকেত কী?","আয়োডিনের রাসায়নিক সংকেত I।","The chemical symbol of Iodine is I.","Iodine er rasayonik songket I.",["iodine er rasayonik songket"]],["ফ্লোরিনের রাসায়নিক সংকেত কী?","ফ্লোরিনের রাসায়নিক সংকেত F।","The chemical symbol of Fluorine is F.","Fluorine er rasayonik songket F.",["fluorine er rasayonik songket"]],["নিয়নের রাসায়নিক সংকেত কী?","নিয়নের রাসায়নিক সংকেত Ne।","The chemical symbol of Neon is Ne.","Neon er rasayonik songket Ne.",["neon er rasayonik songket"]],["আর্গনের রাসায়নিক সংকেত কী?","আর্গনের রাসায়নিক সংকেত Ar।","The chemical symbol of Argon is Ar.","Argon er rasayonik songket Ar.",["argon er rasayonik songket"]],["বোরনের রাসায়নিক সংকেত কী?","বোরনের রাসায়নিক সংকেত B।","The chemical symbol of Boron is B.","Boron er rasayonik songket B.",["boron er rasayonik songket"]],["লিথিয়ামের রাসায়নিক সংকেত কী?","লিথিয়ামের রাসায়নিক সংকেত Li।","The chemical symbol of Lithium is Li.","Lithium er rasayonik songket Li.",["lithium er rasayonik songket"]],["বেরিলিয়ামের রাসায়নিক সংকেত কী?","বেরিলিয়ামের রাসায়নিক সংকেত Be।","The chemical symbol of Beryllium is Be.","Beryllium er rasayonik songket Be.",["beryllium er rasayonik songket"]],["ক্রোমিয়ামের রাসায়নিক সংকেত কী?","ক্রোমিয়ামের রাসায়নিক সংকেত Cr।","The chemical symbol of Chromium is Cr.","Chromium er rasayonik songket Cr.",["chromium er rasayonik songket"]],["2 এর বর্গ কত?","2 এর বর্গ = 4।","The square of 2 is 4.","2 er borgo = 4.",["2 er borgo"]],["3 এর বর্গ কত?","3 এর বর্গ = 9।","The square of 3 is 9.","3 er borgo = 9.",["3 er borgo"]],["4 এর বর্গ কত?","4 এর বর্গ = 16।","The square of 4 is 16.","4 er borgo = 16.",["4 er borgo"]],["5 এর বর্গ কত?","5 এর বর্গ = 25।","The square of 5 is 25.","5 er borgo = 25.",["5 er borgo"]],["6 এর বর্গ কত?","6 এর বর্গ = 36।","The square of 6 is 36.","6 er borgo = 36.",["6 er borgo"]],["7 এর বর্গ কত?","7 এর বর্গ = 49।","The square of 7 is 49.","7 er borgo = 49.",["7 er borgo"]],["8 এর বর্গ কত?","8 এর বর্গ = 64।","The square of 8 is 64.","8 er borgo = 64.",["8 er borgo"]],["9 এর বর্গ কত?","9 এর বর্গ = 81।","The square of 9 is 81.","9 er borgo = 81.",["9 er borgo"]],["10 এর বর্গ কত?","10 এর বর্গ = 100।","The square of 10 is 100.","10 er borgo = 100.",["10 er borgo"]],["11 এর বর্গ কত?","11 এর বর্গ = 121।","The square of 11 is 121.","11 er borgo = 121.",["11 er borgo"]],["12 এর বর্গ কত?","12 এর বর্গ = 144।","The square of 12 is 144.","12 er borgo = 144.",["12 er borgo"]],["13 এর বর্গ কত?","13 এর বর্গ = 169।","The square of 13 is 169.","13 er borgo = 169.",["13 er borgo"]],["14 এর বর্গ কত?","14 এর বর্গ = 196।","The square of 14 is 196.","14 er borgo = 196.",["14 er borgo"]],["15 এর বর্গ কত?","15 এর বর্গ = 225।","The square of 15 is 225.","15 er borgo = 225.",["15 er borgo"]],["16 এর বর্গ কত?","16 এর বর্গ = 256।","The square of 16 is 256.","16 er borgo = 256.",["16 er borgo"]],["17 এর বর্গ কত?","17 এর বর্গ = 289।","The square of 17 is 289.","17 er borgo = 289.",["17 er borgo"]],["18 এর বর্গ কত?","18 এর বর্গ = 324।","The square of 18 is 324.","18 er borgo = 324.",["18 er borgo"]],["19 এর বর্গ কত?","19 এর বর্গ = 361।","The square of 19 is 361.","19 er borgo = 361.",["19 er borgo"]],["20 এর বর্গ কত?","20 এর বর্গ = 400।","The square of 20 is 400.","20 er borgo = 400.",["20 er borgo"]],["21 এর বর্গ কত?","21 এর বর্গ = 441।","The square of 21 is 441.","21 er borgo = 441.",["21 er borgo"]],["22 এর বর্গ কত?","22 এর বর্গ = 484।","The square of 22 is 484.","22 er borgo = 484.",["22 er borgo"]],["23 এর বর্গ কত?","23 এর বর্গ = 529।","The square of 23 is 529.","23 er borgo = 529.",["23 er borgo"]],["24 এর বর্গ কত?","24 এর বর্গ = 576।","The square of 24 is 576.","24 er borgo = 576.",["24 er borgo"]],["25 এর বর্গ কত?","25 এর বর্গ = 625।","The square of 25 is 625.","25 er borgo = 625.",["25 er borgo"]],["26 এর বর্গ কত?","26 এর বর্গ = 676।","The square of 26 is 676.","26 er borgo = 676.",["26 er borgo"]],["27 এর বর্গ কত?","27 এর বর্গ = 729।","The square of 27 is 729.","27 er borgo = 729.",["27 er borgo"]],["28 এর বর্গ কত?","28 এর বর্গ = 784।","The square of 28 is 784.","28 er borgo = 784.",["28 er borgo"]],["29 এর বর্গ কত?","29 এর বর্গ = 841।","The square of 29 is 841.","29 er borgo = 841.",["29 er borgo"]],["30 এর বর্গ কত?","30 এর বর্গ = 900।","The square of 30 is 900.","30 er borgo = 900.",["30 er borgo"]],["2 এর ঘন কত?","2 এর ঘন = 8।","The cube of 2 is 8.","2 er ghono = 8.",["2 er ghon"]],["3 এর ঘন কত?","3 এর ঘন = 27।","The cube of 3 is 27.","3 er ghono = 27.",["3 er ghon"]],["4 এর ঘন কত?","4 এর ঘন = 64।","The cube of 4 is 64.","4 er ghono = 64.",["4 er ghon"]],["5 এর ঘন কত?","5 এর ঘন = 125।","The cube of 5 is 125.","5 er ghono = 125.",["5 er ghon"]],["6 এর ঘন কত?","6 এর ঘন = 216।","The cube of 6 is 216.","6 er ghono = 216.",["6 er ghon"]],["7 এর ঘন কত?","7 এর ঘন = 343।","The cube of 7 is 343.","7 er ghono = 343.",["7 er ghon"]],["8 এর ঘন কত?","8 এর ঘন = 512।","The cube of 8 is 512.","8 er ghono = 512.",["8 er ghon"]],["9 এর ঘন কত?","9 এর ঘন = 729।","The cube of 9 is 729.","9 er ghono = 729.",["9 er ghon"]],["10 এর ঘন কত?","10 এর ঘন = 1000।","The cube of 10 is 1000.","10 er ghono = 1000.",["10 er ghon"]],["11 এর ঘন কত?","11 এর ঘন = 1331।","The cube of 11 is 1331.","11 er ghono = 1331.",["11 er ghon"]],["12 এর ঘন কত?","12 এর ঘন = 1728।","The cube of 12 is 1728.","12 er ghono = 1728.",["12 er ghon"]],["13 এর ঘন কত?","13 এর ঘন = 2197।","The cube of 13 is 2197.","13 er ghono = 2197.",["13 er ghon"]],["14 এর ঘন কত?","14 এর ঘন = 2744।","The cube of 14 is 2744.","14 er ghono = 2744.",["14 er ghon"]],["15 এর ঘন কত?","15 এর ঘন = 3375।","The cube of 15 is 3375.","15 er ghono = 3375.",["15 er ghon"]],["7 × 6 = কত?","7 × 6 = 42।","7 × 6 = 42.","7 gun 6 = 42.",["7 gun 6"]],["7 × 7 = কত?","7 × 7 = 49।","7 × 7 = 49.","7 gun 7 = 49.",["7 gun 7"]],["7 × 8 = কত?","7 × 8 = 56।","7 × 8 = 56.","7 gun 8 = 56.",["7 gun 8"]],["7 × 9 = কত?","7 × 9 = 63।","7 × 9 = 63.","7 gun 9 = 63.",["7 gun 9"]],["7 × 12 = কত?","7 × 12 = 84।","7 × 12 = 84.","7 gun 12 = 84.",["7 gun 12"]],["8 × 6 = কত?","8 × 6 = 48।","8 × 6 = 48.","8 gun 6 = 48.",["8 gun 6"]],["8 × 7 = কত?","8 × 7 = 56।","8 × 7 = 56.","8 gun 7 = 56.",["8 gun 7"]],["8 × 8 = কত?","8 × 8 = 64।","8 × 8 = 64.","8 gun 8 = 64.",["8 gun 8"]],["8 × 9 = কত?","8 × 9 = 72।","8 × 9 = 72.","8 gun 9 = 72.",["8 gun 9"]],["8 × 12 = কত?","8 × 12 = 96।","8 × 12 = 96.","8 gun 12 = 96.",["8 gun 12"]],["9 × 6 = কত?","9 × 6 = 54।","9 × 6 = 54.","9 gun 6 = 54.",["9 gun 6"]],["9 × 7 = কত?","9 × 7 = 63।","9 × 7 = 63.","9 gun 7 = 63.",["9 gun 7"]],["9 × 8 = কত?","9 × 8 = 72।","9 × 8 = 72.","9 gun 8 = 72.",["9 gun 8"]],["9 × 9 = কত?","9 × 9 = 81।","9 × 9 = 81.","9 gun 9 = 81.",["9 gun 9"]],["9 × 12 = কত?","9 × 12 = 108।","9 × 12 = 108.","9 gun 12 = 108.",["9 gun 12"]],["11 × 6 = কত?","11 × 6 = 66।","11 × 6 = 66.","11 gun 6 = 66.",["11 gun 6"]],["11 × 7 = কত?","11 × 7 = 77।","11 × 7 = 77.","11 gun 7 = 77.",["11 gun 7"]],["11 × 8 = কত?","11 × 8 = 88।","11 × 8 = 88.","11 gun 8 = 88.",["11 gun 8"]],["11 × 9 = কত?","11 × 9 = 99।","11 × 9 = 99.","11 gun 9 = 99.",["11 gun 9"]],["11 × 12 = কত?","11 × 12 = 132।","11 × 12 = 132.","11 gun 12 = 132.",["11 gun 12"]],["12 × 6 = কত?","12 × 6 = 72।","12 × 6 = 72.","12 gun 6 = 72.",["12 gun 6"]],["12 × 7 = কত?","12 × 7 = 84।","12 × 7 = 84.","12 gun 7 = 84.",["12 gun 7"]],["12 × 8 = কত?","12 × 8 = 96।","12 × 8 = 96.","12 gun 8 = 96.",["12 gun 8"]],["12 × 9 = কত?","12 × 9 = 108।","12 × 9 = 108.","12 gun 9 = 108.",["12 gun 9"]],["12 × 12 = কত?","12 × 12 = 144।","12 × 12 = 144.","12 gun 12 = 144.",["12 gun 12"]],["13 × 6 = কত?","13 × 6 = 78।","13 × 6 = 78.","13 gun 6 = 78.",["13 gun 6"]],["13 × 7 = কত?","13 × 7 = 91।","13 × 7 = 91.","13 gun 7 = 91.",["13 gun 7"]],["13 × 8 = কত?","13 × 8 = 104।","13 × 8 = 104.","13 gun 8 = 104.",["13 gun 8"]],["13 × 9 = কত?","13 × 9 = 117।","13 × 9 = 117.","13 gun 9 = 117.",["13 gun 9"]],["13 × 12 = কত?","13 × 12 = 156।","13 × 12 = 156.","13 gun 12 = 156.",["13 gun 12"]],["14 × 6 = কত?","14 × 6 = 84।","14 × 6 = 84.","14 gun 6 = 84.",["14 gun 6"]],["14 × 7 = কত?","14 × 7 = 98।","14 × 7 = 98.","14 gun 7 = 98.",["14 gun 7"]],["14 × 8 = কত?","14 × 8 = 112।","14 × 8 = 112.","14 gun 8 = 112.",["14 gun 8"]],["14 × 9 = কত?","14 × 9 = 126।","14 × 9 = 126.","14 gun 9 = 126.",["14 gun 9"]],["14 × 12 = কত?","14 × 12 = 168।","14 × 12 = 168.","14 gun 12 = 168.",["14 gun 12"]],["15 × 6 = কত?","15 × 6 = 90।","15 × 6 = 90.","15 gun 6 = 90.",["15 gun 6"]],["15 × 7 = কত?","15 × 7 = 105।","15 × 7 = 105.","15 gun 7 = 105.",["15 gun 7"]],["15 × 8 = কত?","15 × 8 = 120।","15 × 8 = 120.","15 gun 8 = 120.",["15 gun 8"]],["15 × 9 = কত?","15 × 9 = 135।","15 × 9 = 135.","15 gun 9 = 135.",["15 gun 9"]],["15 × 12 = কত?","15 × 12 = 180।","15 × 12 = 180.","15 gun 12 = 180.",["15 gun 12"]],["16 × 6 = কত?","16 × 6 = 96।","16 × 6 = 96.","16 gun 6 = 96.",["16 gun 6"]],["16 × 7 = কত?","16 × 7 = 112।","16 × 7 = 112.","16 gun 7 = 112.",["16 gun 7"]],["16 × 8 = কত?","16 × 8 = 128।","16 × 8 = 128.","16 gun 8 = 128.",["16 gun 8"]],["16 × 9 = কত?","16 × 9 = 144।","16 × 9 = 144.","16 gun 9 = 144.",["16 gun 9"]],["16 × 12 = কত?","16 × 12 = 192।","16 × 12 = 192.","16 gun 12 = 192.",["16 gun 12"]],["17 × 6 = কত?","17 × 6 = 102।","17 × 6 = 102.","17 gun 6 = 102.",["17 gun 6"]],["17 × 7 = কত?","17 × 7 = 119।","17 × 7 = 119.","17 gun 7 = 119.",["17 gun 7"]],["17 × 8 = কত?","17 × 8 = 136।","17 × 8 = 136.","17 gun 8 = 136.",["17 gun 8"]],["17 × 9 = কত?","17 × 9 = 153।","17 × 9 = 153.","17 gun 9 = 153.",["17 gun 9"]],["17 × 12 = কত?","17 × 12 = 204।","17 × 12 = 204.","17 gun 12 = 204.",["17 gun 12"]],["18 × 6 = কত?","18 × 6 = 108।","18 × 6 = 108.","18 gun 6 = 108.",["18 gun 6"]],["18 × 7 = কত?","18 × 7 = 126।","18 × 7 = 126.","18 gun 7 = 126.",["18 gun 7"]],["18 × 8 = কত?","18 × 8 = 144।","18 × 8 = 144.","18 gun 8 = 144.",["18 gun 8"]],["18 × 9 = কত?","18 × 9 = 162।","18 × 9 = 162.","18 gun 9 = 162.",["18 gun 9"]],["18 × 12 = কত?","18 × 12 = 216।","18 × 12 = 216.","18 gun 12 = 216.",["18 gun 12"]],["19 × 6 = কত?","19 × 6 = 114।","19 × 6 = 114.","19 gun 6 = 114.",["19 gun 6"]],["19 × 7 = কত?","19 × 7 = 133।","19 × 7 = 133.","19 gun 7 = 133.",["19 gun 7"]],["19 × 8 = কত?","19 × 8 = 152।","19 × 8 = 152.","19 gun 8 = 152.",["19 gun 8"]],["19 × 9 = কত?","19 × 9 = 171।","19 × 9 = 171.","19 gun 9 = 171.",["19 gun 9"]],["19 × 12 = কত?","19 × 12 = 228।","19 × 12 = 228.","19 gun 12 = 228.",["19 gun 12"]],["25 × 6 = কত?","25 × 6 = 150।","25 × 6 = 150.","25 gun 6 = 150.",["25 gun 6"]],["25 × 7 = কত?","25 × 7 = 175।","25 × 7 = 175.","25 gun 7 = 175.",["25 gun 7"]],["25 × 8 = কত?","25 × 8 = 200।","25 × 8 = 200.","25 gun 8 = 200.",["25 gun 8"]],["25 × 9 = কত?","25 × 9 = 225।","25 × 9 = 225.","25 gun 9 = 225.",["25 gun 9"]],["25 × 12 = কত?","25 × 12 = 300।","25 × 12 = 300.","25 gun 12 = 300.",["25 gun 12"]],["50 × 6 = কত?","50 × 6 = 300।","50 × 6 = 300.","50 gun 6 = 300.",["50 gun 6"]],["50 × 7 = কত?","50 × 7 = 350।","50 × 7 = 350.","50 gun 7 = 350.",["50 gun 7"]],["50 × 8 = কত?","50 × 8 = 400।","50 × 8 = 400.","50 gun 8 = 400.",["50 gun 8"]],["50 × 9 = কত?","50 × 9 = 450।","50 × 9 = 450.","50 gun 9 = 450.",["50 gun 9"]],["50 × 12 = কত?","50 × 12 = 600।","50 × 12 = 600.","50 gun 12 = 600.",["50 gun 12"]],["১ কিলোমিটারে কত?","১ কিলোমিটার = ১০০০ মিটার।","1 kilometre = 1000 metres.","1 kilometre = 1000 metres.",[]],["১ মিটারে কত?","১ মিটার = ১০০ সেন্টিমিটার।","1 metre = 100 centimetres.","1 metre = 100 centimetres.",[]],["১ কেজিে কত?","১ কেজি = ১০০০ গ্রাম।","1 kilogram = 1000 grams.","1 kilogram = 1000 grams.",[]],["১ লিটারে কত?","১ লিটার = ১০০০ মিলিলিটার।","1 litre = 1000 millilitres.","1 litre = 1000 millilitres.",[]],["১ ঘণ্টাে কত?","১ ঘণ্টা = ৬০ মিনিট।","1 hour = 60 minutes.","1 hour = 60 minutes.",[]],["১ মিনিটে কত?","১ মিনিট = ৬০ সেকেন্ড।","1 minute = 60 seconds.","1 minute = 60 seconds.",[]],["১ দিনে কত?","১ দিন = ২৪ ঘণ্টা।","1 day = 24 hours.","1 day = 24 hours.",[]],["১ সপ্তাহে কত?","১ সপ্তাহ = ৭ দিন।","1 week = 7 days.","1 week = 7 days.",[]],["১ বছরে কত?","১ বছর = ১২ মাস।","1 year = 12 months.","1 year = 12 months.",[]],["১ ডজনে কত?","১ ডজন = ১২টি।","1 dozen = 12 pieces.","1 dozen = 12 pieces.",[]],["১ ফুটে কত?","১ ফুট = ১২ ইঞ্চি।","1 foot = 12 inches.","1 foot = 12 inches.",[]],["১ ইঞ্চিে কত?","১ ইঞ্চি = ২.৫৪ সেন্টিমিটার।","1 inch = 2.54 centimetres.","1 inch = 2.54 centimetres.",[]],["১ মাইলে কত?","১ মাইল = প্রায় ১.৬০৯ কিলোমিটার।","1 mile = about 1.609 kilometres.","1 mile = about 1.609 kilometres.",[]],["১ টনে কত?","১ টন = ১০০০ কেজি।","1 ton = 1000 kilograms.","1 ton = 1000 kilograms.",[]],["১ হেক্টরে কত?","১ হেক্টর = ১০,০০০ বর্গমিটার।","1 hectare = 10,000 square metres.","1 hectare = 10,000 square metres.",[]],["কী করছো?","বসে আছি 😊 তুমি কী করছো?","Just sitting here 😊 What are you doing?","Bose achi 😊 Tumi ki korcho?",["ki korcho","ki koro","ki korchen","what are you doing","tumi ki korcho"]],["কেমন আছো?","ভালো আছি 😊 তুমি কেমন আছো?","I'm doing well 😊 How are you?","Valo achi 😊 Tumi kemon acho?",["kemon acho","kemon achen","how are you","ki khobor"]],["খেয়েছো?","আমি তো খাই না 😄 তুমি খেয়েছো?","I don't eat 😄 Have you eaten?","Ami to khai na 😄 Tumi kheyecho?",["kheyecho","khaiso","have you eaten"]],["ঘুম পাচ্ছে","তাহলে একটু ঘুমিয়ে নাও 😴 পরে কথা হবে।","Then take a nap 😴 We'll talk later.","Tahole ektu ghumiye nao 😴 Pore kotha hobe.",["ghum pacche","ghum pachche"]],["মন খারাপ","মন খারাপ কেন? বলো তো, শুনি 😊","Why are you sad? Tell me, I'm listening 😊","Mon kharap keno? Bolo to, shuni 😊",["mon kharap"]],["ভালো লাগছে না","একটু হাঁটাহাঁটি করো বা গান শোনো, মন ভালো হবে 😊","Take a walk or listen to music, you'll feel better 😊","Ektu hatahati koro ba gan shono, mon valo hobe 😊",["valo lagche na","bhalo lagche na"]],["তুমি কোথায় থাকো?","আমি ইন্টারনেটেই থাকি 😊","I live on the internet 😊","Ami internet ei thaki 😊",["tumi kothay thako","where do you live"]],["তোমার নাম কী?","আমার নাম Bonkiq 😊","My name is Bonkiq 😊","Amar nam Bonkiq 😊",["tomar nam ki","what is your name"]],["বিদায়","আল্লাহ হাফেজ 👋 আবার কথা হবে।","Goodbye 👋 Talk again soon.","Allah hafez 👋 Abar kotha hobe.",["bidai","bye","goodbye"]],["শুভ সকাল","শুভ সকাল ☀️ দিনটা ভালো কাটুক।","Good morning ☀️ Have a great day.","Shuvo sokal ☀️ Dinta valo katuk.",["shuvo sokal","good morning"]],["শুভ রাত্রি","শুভ রাত্রি 🌙 ভালো ঘুম হোক।","Good night 🌙 Sleep well.","Shuvo ratri 🌙 Valo ghum hok.",["shuvo ratri","good night"]],["ধন্যবাদ","স্বাগতম 😊 আর কিছু লাগলে বলো।","You're welcome 😊 Tell me if you need anything else.","Sagotom 😊 Ar kichu lagle bolo.",["dhonnobad","thank you","thanks"]],["একটা জোক বলো","শিক্ষক: বলো তো, পানি কেন ফোটে? ছাত্র: স্যার, রাগ উঠলে সবাই ফোটে! 😄","Teacher: Why does water boil? Student: Sir, everyone boils when angry! 😄","Shikkhok: Bolo to, pani keno fote? Chatro: Sir, rag uthle sobai fote! 😄",["ekta joke bolo","joke bolo","tell me a joke"]],["গান গাইতে পারো?","গলা নেই তো 😄 তবে গানের কথা লিখে দিতে পারি।","I have no voice 😄 But I can write lyrics for you.","Gola nei to 😄 Tobe ganer kotha likhe dite pari.",["gan gaite paro","can you sing"]],["তুমি কি ঘুমাও?","না, আমি সবসময় জেগে থাকি 😊","No, I'm always awake 😊","Na, ami sobsomoy jege thaki 😊",["tumi ki ghumao","do you sleep"]],["DNA কী?","DNA হলো জীবের বংশগতির তথ্য বহনকারী অণু — আমাদের শরীরের নকশা।","DNA is the molecule that carries genetic instructions — the blueprint of our body.","DNA holo jiber bongshogotir tottho bohonkari onu — amader shorirer noksha.",["dna ki","what is dna"]],["কম্পিউটার কী?","কম্পিউটার হলো তথ্য প্রক্রিয়াকরণের যন্ত্র — হিসাব, লেখা, ছবি, ভিডিও সব কাজ করে।","A computer is a machine that processes information — calculations, writing, images, video.","Computer holo tottho prokriyakoroner jontro — hisab, lekha, chobi, video sob kaj kore.",["computer ki","what is a computer"]],["ইন্টারনেট কী?","ইন্টারনেট হলো বিশ্বজুড়ে কম্পিউটারগুলোর সংযুক্ত নেটওয়ার্ক।","The internet is a worldwide network of connected computers.","Internet holo bishwo jure computer gular songjukto network.",["internet ki","what is internet"]],["AI কী?","AI মানে কৃত্রিম বুদ্ধিমত্তা — যন্ত্রকে মানুষের মতো শিখতে ও সিদ্ধান্ত নিতে শেখানো।","AI means artificial intelligence — teaching machines to learn and decide like humans.","AI mane kritrim buddhimotta — jontroke manusher moto shikhte o siddhanto nite shekhano.",["ai ki","what is ai"]],["রংপুর কোথায়?","রংপুর বাংলাদেশের উত্তরাঞ্চলের একটি বিভাগীয় শহর।","Rangpur is a divisional city in northern Bangladesh.","Rangpur Bangladesh er uttorancholer ekti bivagiyo shohor.",["rangpur kothay","where is rangpur"]],["ঢাকা কোথায়?","ঢাকা বাংলাদেশের রাজধানী ও সবচেয়ে বড় শহর।","Dhaka is the capital and largest city of Bangladesh.","Dhaka Bangladesh er rajdhani o sobcheye boro shohor.",["dhaka bangladesh er rajdhani","dhaka kothay","where is dhaka"]],["পদ্মা সেতু কত লম্বা?","পদ্মা সেতু প্রায় ৬.১৫ কিলোমিটার লম্বা।","The Padma Bridge is about 6.15 km long.","Padma Setu pray 6.15 kilometer lomba.",["padma setu koto lomba","padma bridge koto lomba"]],["বাংলাদেশের জাতীয় মাছ কী?","বাংলাদেশের জাতীয় মাছ ইলিশ।","Bangladesh's national fish is the hilsa (ilish).","Bangladesh er jatiyo mach ilish.",["bangladesher jatiyo mach ki","national fish of bangladesh"]],["বাংলাদেশের জাতীয় গাছ কী?","বাংলাদেশের জাতীয় গাছ আম গাছ।","Bangladesh's national tree is the mango tree.","Bangladesh er jatiyo gach aam gach.",["bangladesher jatiyo gach ki","national tree of bangladesh"]],["সপ্তাহে কয়দিন?","সপ্তাহে ৭ দিন।","There are 7 days in a week.","Soptahe 7 din.",["soptahe koydin","days in a week"]],["বছরে কয় মাস?","বছরে ১২ মাস।","There are 12 months in a year.","Bochore 12 mash.",["bochore koy mash","months in a year"]],["রংধনুতে কয়টা রঙ?","রংধনুতে ৭টি রঙ থাকে।","A rainbow has 7 colours.","Rongdhonu te 7 ta rong thake.",["rongdhonu te koyta rong","colours in a rainbow","colors in a rainbow"]],["ওয়েবসাইট বানাতে কতদিন লাগে?","কাজের পরিমাণের ওপর নির্ভর করে — সাধারণ ওয়েবসাইট কয়েক দিন থেকে কয়েক সপ্তাহ। Bonkim quote-এ নির্দিষ্ট সময় জানাবেন।","It depends on scope — a typical website takes days to a few weeks. Bonkim will confirm the timeline in the quote.","Kajer porimaner upor nirvor kore — sadharon website koyek din theke koyek soptaho. Bonkim quote e nirdisto somoy janaben.",["website banate kotodin lage"]],["ডোমেইন কী?","ডোমেইন হলো ওয়েবসাইটের ঠিকানা, যেমন bonkim.digital।","A domain is a website's address, like bonkim.digital.","Domain holo website er thikana, jemon bonkim.digital.",["domain ki","what is a domain"]],["হোস্টিং কী?","হোস্টিং হলো ওয়েবসাইটের ফাইল রাখার জায়গা (সার্ভার), যেখান থেকে সাইট সবার কাছে পৌঁছায়।","Hosting is the server space where website files live so everyone can access the site.","Hosting holo website er file rakhar jayga (server), jekhan theke site sobar kache pouchay.",["hosting ki","what is hosting"]]];
+  function qaNorm(s){
+    var bn={'০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9'};
+    s=String(s||'').toLowerCase().replace(/[০-৯]/g,function(c){return bn[c];});
+    s=normalizeBanglish(s);
+    return s.replace(/[!?.।,;:'"()\[\]{}×=]/g,' ').replace(/\s+/g,' ').trim();
+  }
+  var QA_KEYS=QA_BANK.map(function(e){
+    var keys=[qaNorm(e[0])].concat((e[4]||[]).map(qaNorm));
+    return keys.filter(function(k,i){return k && keys.indexOf(k)===i;});
+  });
+  function qaBankAnswer(text,lang){
+    var inp=qaNorm(text); if(!inp) return null;
+    var best=null,bestScore=0;
+    for(var i=0;i<QA_BANK.length;i++){
+      var keys=QA_KEYS[i];
+      for(var j=0;j<keys.length;j++){
+        var k=keys[j],score=0;
+        if(inp===k) score=100+k.length;
+        else if(k.length>=8 && (' '+inp+' ').indexOf(' '+k+' ')>-1) score=80+k.length;
+        else if(inp.length>=8 && (' '+k+' ').indexOf(' '+inp+' ')>-1) score=60+inp.length;
+        if(score>bestScore){bestScore=score;best=QA_BANK[i];}
+      }
+    }
+    if(!best) return null;
+    return lang==='en'?best[2]:lang==='bl'?best[3]:best[1];
+  }
+
   function respond(text){
     turnCount++;
     var lang=detectLang(text);
@@ -2401,6 +2675,9 @@
       flow.lang=lang;
       if(flowStep(text,lang)) return;
     }
+
+    var qaAns=qaBankAnswer(text,lang);
+    if(qaAns){ sayTopic("general",qaAns,lang); return; }
 
     // cancel phrases outside a flow: stop politely, knock anytime
     if(has(t,["na thak","pore janabo","bad dao","না থাক","পরে জানাব","বাদ দাও"])
