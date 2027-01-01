@@ -338,6 +338,17 @@
     .search-btn{min-height:36px;padding:7px 13px;font-size:13px}
   }
 
+
+  .fb-row{display:flex;gap:6px;margin-top:4px}
+  .fb-btn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:1px 8px;font-size:12px;cursor:pointer;color:var(--ink-2)}
+  .fb-btn.on{background:var(--gold-soft);border-color:var(--gold)}
+  .admin-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px}
+  .admin-panel{background:var(--panel);color:var(--ink);max-width:760px;width:100%;border-radius:12px;padding:18px;font-size:14px}
+  .admin-panel h2{margin:0 0 4px;font-size:18px}.admin-panel h3{margin:16px 0 6px;font-size:15px}
+  .admin-panel input,.admin-panel textarea,.admin-panel select{width:100%;box-sizing:border-box;margin:3px 0;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+  .admin-panel button{margin:3px 4px 3px 0;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--gold-soft);color:var(--ink);cursor:pointer}
+  .admin-item{border:1px solid var(--line);border-radius:8px;padding:8px;margin:6px 0;word-break:break-word}
+  .admin-note{color:var(--ink-2);font-size:12px}
 </style>
 </head>
 <body>
@@ -404,6 +415,39 @@
   var pending = null;       // "brief" | "joke" — awaiting a typed yes/no
   var pendingLang = "en";
   var busy = false;
+
+  /* ===== SYSTEM_INSTRUCTION (central, governs every reply) =====
+     Bonkiq is a static rule-based assistant (no backend model/API key yet).
+     These rules are enforced in code paths below: detectIntent(),
+     customKbAnswer() retrieval-first, clarifyingFallback(), unknownAnswer(). */
+  var SYSTEM_INSTRUCTION = {
+    identity: "Bonkiq, built by Bonkim Chakrobarty (Bonkim Chakroborty). Never claim to be ChatGPT/Gemini or connected to them unless a verified backend exists.",
+    understandFirst: "Detect language (bn/en/bl) and intent before answering; use conversation context for follow-ups.",
+    accuracy: "Never invent facts, prices, clients, results or dates. Verified knowledge-base answers take priority over built-in rules.",
+    unknown: "If unsure or unknown, say so honestly in the user's language and ask for clarification; never present a guess as fact, never fill an API/knowledge gap with a fake answer.",
+    style: "Direct answer first, simple natural language, reply in the user's language (Bengali/Banglish/English), step-by-step only when needed, no repetition, no steering general questions to website topics.",
+    clarifyWhen: ["single vague word with no context","ambiguous pronoun (eta/seta/that) with no topic","price asked without saying price of what"],
+    feedback: "User corrections are pending until admin approval; never auto-treat a correction as knowledge."
+  };
+  /* Dual-model architecture: ChatGPT (OpenAI) + Gemini run ONLY on a secure
+     backend (keys server-side, never in this file). Client sends question +
+     KB context + SYSTEM_INSTRUCTION to the configured backend endpoint;
+     backend returns {answer, verification:{chatgpt,gemini,agree}}.
+     Gemini credential: connected in secure vault. OpenAI key: not yet added.
+     No endpoint configured = local KB/rules only, no fake model answers. */
+  var MODEL_CONFIG={
+    providers:{chatgpt:{label:"ChatGPT (OpenAI)",enabled:true,keyLocation:"backend-only"},
+               gemini:{label:"Gemini",enabled:true,keyLocation:"backend-only"}},
+    primary:"gemini", verification:true, backendEndpoint:""
+  };
+  var LS_MODEL="bonkiq_model_settings_v1";
+  function modelSettings(){ var m=lsGet(LS_MODEL,null); return m?Object.assign({},MODEL_CONFIG,m):MODEL_CONFIG; }
+  var LS_KB="bonkiq_kb_v1", LS_FB="bonkiq_feedback_v1", LS_CORR="bonkiq_corrections_v1", LS_ERR="bonkiq_errors_v1", LS_PIN="bonkiq_admin_pin_v1";
+  var lastUserText="", lastBotText="", chatHistory=[];
+  function lsGet(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ logError("storage:"+e.message); return false; } }
+  function logError(msg){ try{ var a=lsGet(LS_ERR,[]); a.push({at:new Date().toISOString(),msg:String(msg).slice(0,300)}); lsSet(LS_ERR,a.slice(-50)); }catch(e){} }
+  window.addEventListener("error",function(e){ logError(e.message||"window error"); });
 
   /* ---------------- copy ---------------- */
   var T = {
@@ -582,7 +626,7 @@
     if(/[\u0980-\u09FF]/.test(text)) return "bn";
     var norm = normalizeBanglish(text);
     var tokens = norm.replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(Boolean);
-    var BL = {ami:1,apni:1,tumi:1,tomake:1,tomar:1,amar:1,apnar:1,apnake:1,chai:1,lagbe:1,hobe:1,koto:1,dam:1,ki:1,keno:1,kobe:1,kothay:1,kivabe:1,konta:1,kemon:1,valo:1,ache:1,nai:1,korbo:1,korbe:1,korte:1,korun:1,koro:1,korchi:1,bolo:1,bolun:1,bolbo:1,dao:1,dekhao:1,dekho:1,banate:1,banabo:1,baniyeche:1,banan:1,kisu:1,bujhcho:1,bujhe:1,bujhi:1,bujhte:1,erokom:1,sevabe:1,oivabe:1,ekrokom:1,kotha:1,bole:1,dekhba:1,sararat:1,aj:1,ajke:1,kalke:1,ekhon:1,ekta:1,ektu:1,onek:1,khub:1,sundor:1,bhai:1,vai:1,dada:1,apu:1,salam:1,allah:1,hafez:1,assalamu:1,alaikum:1,waalaikum:1,dhonnobad:1,accha:1,thik:1,gula:1,khoroch:1,somoy:1,koydin:1,kotodin:1,hazar:1,parba:1,parben:1,parbo:1,chaile:1,hocche:1,korche:1,achi:1,acho:1,achen:1,jani:1,bolte:1,shuni:1,dekhi:1,khobor:1,mojar:1,golpo:1,hasi:1,boyosh:1,shotkora:1,rajdhani:1,jogajog:1,oviggota:1,biswas:1,kom:1,beshi:1,taka:1,inbox:1,koren:1,diben:1,pabo:1,paben:1,lagbo:1,chao:1,bolcho:1,bolchen:1,korcho:1,asche:1,geche:1,hoye:1,hoyeche:1,dicchi:1,sahajjo:1,porashona:1,proshno:1,uttor:1,tarikh:1,baje:1,koyta:1,nam:1,malik:1,biday:1,shukriya:1,khabo:1,kheyecho:1,ghum:1,rat:1,sokal:1,cha:1,addah:1,adday:1,bondhu:1,manush:1,shikhiye:1,shikhte:1,likhe:1,likhun:1,poro:1,shuno:1,shunao:1,bolto:1,r:1,ar:1,tahole:1,seta:1,eta:1,ota:1,kichu:1,shob:1,sob:1,shudhu:1,age:1,pore:1,ekhane:1,okhane:1,kothao:1,ken:1,ke:1,kar:1,kake:1,jeta:1,jekhane:1,hoile:1,hole:1,gele:1,dile:1,nile:1,korle:1,bolle:1,lagle:1,thakle:1,achey:1,neya:1,deya:1,kora:1,bola:1,dekha:1,shona:1,jana:1,bujha:1,para:1,er:1,asbe:1,ashbe:1,dine:1,din:1,cholbe:1,moto:1,alada:1,kinte:1,dekhte:1,kajer:1,setar:1,ager:1,dite:1,percent:1,jabe:1,bosano:1,bosate:1,kore:1,lagano:1,jonno:1,sathe:1,theke:1,bolben:1,janaben:1,bujhiye:1,dekhiye:1,pathiye:1,diye:1,niye:1,rakhben:1,apnara:1,lekha:1,vorti:1,bikrir:1,bikri:1,dokaner:1,naki:1,thaken:1,porjonto:1,janabo:1,dibo:1,brishti:1,neyar:1,bosiye:1,duita:1,kache:1,thakbe:1,korar:1,hisab:1,soho:1,shoho:1,nije:1,onno:1,jaygay:1,mane:1,banglay:1,na:1,thak:1,bad:1,knock:1,abhawa:1,serial:1,vul:1,dayitto:1,ferot:1,pochondo:1,osudh:1,oshudh:1,dekhano:1,kotokhon:1,kina:1,onujayi:1,koyjon:1,khele:1,kheloyar:1,abishkar:1,jela:1,mach:1,rajdhani:1,mohadesh:1,desh:1,groho:1,manush:1,jabe:1,jonmo:1,niyechilen:1,bochor:1,mas:1,din:1,ritu:1,gach:1,fol:1,ful:1,pakhi:1,poshu:1,nodi:1,pahar:1,sagor:1};
+    var BL = {ami:1,apni:1,tumi:1,tomake:1,tomar:1,amar:1,apnar:1,apnake:1,chai:1,lagbe:1,hobe:1,koto:1,dam:1,ki:1,keno:1,kobe:1,kothay:1,kivabe:1,konta:1,kemon:1,valo:1,ache:1,nai:1,korbo:1,korbe:1,korte:1,korun:1,koro:1,korchi:1,bolo:1,bolun:1,bolbo:1,dao:1,dekhao:1,dekho:1,banate:1,banabo:1,baniyeche:1,banan:1,kisu:1,bujhcho:1,bujhe:1,bujhi:1,bujhte:1,erokom:1,sevabe:1,oivabe:1,ekrokom:1,kotha:1,bole:1,dekhba:1,sararat:1,aj:1,ajke:1,kalke:1,ekhon:1,ekta:1,ektu:1,onek:1,khub:1,sundor:1,bhai:1,vai:1,dada:1,apu:1,salam:1,allah:1,hafez:1,assalamu:1,alaikum:1,waalaikum:1,dhonnobad:1,accha:1,thik:1,gula:1,khoroch:1,somoy:1,koydin:1,kotodin:1,hazar:1,parba:1,parben:1,parbo:1,chaile:1,hocche:1,korche:1,achi:1,acho:1,achen:1,jani:1,bolte:1,shuni:1,dekhi:1,khobor:1,mojar:1,golpo:1,hasi:1,boyosh:1,shotkora:1,rajdhani:1,jogajog:1,oviggota:1,biswas:1,kom:1,beshi:1,taka:1,inbox:1,koren:1,diben:1,pabo:1,paben:1,lagbo:1,chao:1,bolcho:1,bolchen:1,korcho:1,asche:1,geche:1,hoye:1,hoyeche:1,dicchi:1,sahajjo:1,porashona:1,proshno:1,uttor:1,tarikh:1,baje:1,koyta:1,nam:1,malik:1,biday:1,shukriya:1,khabo:1,kheyecho:1,ghum:1,rat:1,sokal:1,cha:1,addah:1,adday:1,bondhu:1,manush:1,shikhiye:1,shikhte:1,likhe:1,likhun:1,likhbo:1,likhte:1,likhben:1,poro:1,shuno:1,shunao:1,bolto:1,r:1,ar:1,tahole:1,seta:1,eta:1,ota:1,kichu:1,shob:1,sob:1,shudhu:1,age:1,pore:1,ekhane:1,okhane:1,kothao:1,ken:1,ke:1,kar:1,kake:1,jeta:1,jekhane:1,hoile:1,hole:1,gele:1,dile:1,nile:1,korle:1,bolle:1,lagle:1,thakle:1,achey:1,neya:1,deya:1,kora:1,bola:1,dekha:1,shona:1,jana:1,bujha:1,para:1,er:1,asbe:1,ashbe:1,dine:1,din:1,cholbe:1,moto:1,alada:1,kinte:1,dekhte:1,kajer:1,setar:1,ager:1,dite:1,percent:1,jabe:1,bosano:1,bosate:1,kore:1,lagano:1,jonno:1,sathe:1,theke:1,bolben:1,janaben:1,bujhiye:1,dekhiye:1,pathiye:1,diye:1,niye:1,rakhben:1,apnara:1,lekha:1,vorti:1,bikrir:1,bikri:1,dokaner:1,naki:1,thaken:1,porjonto:1,janabo:1,dibo:1,brishti:1,neyar:1,bosiye:1,duita:1,kache:1,thakbe:1,korar:1,hisab:1,soho:1,shoho:1,nije:1,onno:1,jaygay:1,mane:1,banglay:1,na:1,thak:1,bad:1,knock:1,abhawa:1,serial:1,vul:1,dayitto:1,ferot:1,pochondo:1,osudh:1,oshudh:1,dekhano:1,kotokhon:1,kina:1,onujayi:1,koyjon:1,khele:1,kheloyar:1,abishkar:1,jela:1,mach:1,rajdhani:1,mohadesh:1,desh:1,groho:1,manush:1,jabe:1,jonmo:1,niyechilen:1,bochor:1,mas:1,din:1,ritu:1,gach:1,fol:1,ful:1,pakhi:1,poshu:1,nodi:1,pahar:1,sagor:1};
     var EN = {the:1,how:1,what:1,when:1,where:1,why:1,can:1,could:1,please:1,want:1,need:1,make:1,build:1,price:1,cost:1,is:1,are:1,do:1,does:1,you:1,your:1,my:1,me:1,for:1,with:1,and:1,hello:1,hi:1,thanks:1,thank:1,much:1,many:1,long:1,who:1,which:1,tell:1,show:1,give:1};
     var bl=0, en=0, seen={};
     for(var i=0;i<tokens.length;i++){
@@ -753,7 +797,14 @@
     var col=document.createElement("div"); col.className="msg-col";
     var bubble=document.createElement("div"); bubble.className="bubble"; bubble.innerHTML=html;
     var stamp=document.createElement("div"); stamp.className="stamp"; stamp.textContent=nowTime();
-    col.appendChild(bubble); col.appendChild(stamp); row.appendChild(col);
+    col.appendChild(bubble); col.appendChild(stamp);
+    if(who==="bot" && bubble.textContent.trim() && bubble.textContent.trim()!=="Hello! I am Bonkim Chakrobarty."){
+      var fb=document.createElement("div"); fb.className="fb-row";
+      fb.innerHTML='<button type="button" class="fb-btn" data-fb="up" aria-label="Good answer">👍</button><button type="button" class="fb-btn" data-fb="down" aria-label="Wrong answer">👎</button>';
+      fb.setAttribute("data-q", lastUserText); fb.setAttribute("data-a", bubble.textContent.trim().slice(0,600));
+      col.appendChild(fb);
+    }
+    row.appendChild(col);
     messagesEl.appendChild(row); scrollDown();
     return bubble;
   }
@@ -779,6 +830,8 @@
       hideTyping();
       addMessage("bot", html);
       if(typeof ctx!=="undefined" && ctx) ctx.lastAnswer=html;
+      lastBotText=html.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+      chatHistory.push({role:"bot",text:lastBotText.slice(0,400)}); if(chatHistory.length>40) chatHistory=chatHistory.slice(-40);
       busy=false;
     }, wait);
   }
@@ -986,7 +1039,7 @@
   var ctx=null, turnCount=0;
   function resetCtx(){
     ctx={name:"", siteType:"", siteLabel:null, budget:"", pages:"", features:"",
-         topic:"", lastAnswer:"", greeted:false, lang:"en"};
+         topic:"", lastAnswer:"", greeted:false, lang:"en", history:[]};
     turnCount=0;
   }
   resetCtx();
@@ -1023,13 +1076,13 @@
     return false;
   }
   var SITE_TYPES=[
-    ["lms",{en:"LMS / Online Course Website",bl:"LMS / Online Course Website",bn:"LMS / Online Course Website"},["lms","online course","course bikri","course sell","অনলাইন কোর্স","কোর্স বিক্রি"]],
+    ["lms",{en:"LMS / Online Course Website",bl:"LMS / Online Course Website",bn:"LMS / Online Course Website"},[" lms ","online course","course bikri","course sell","অনলাইন কোর্স","কোর্স বিক্রি"]],
     ["realestate",{en:"Real Estate / Listing Website",bl:"Real Estate / Listing Website",bn:"Real Estate / Listing Website"},["real estate","listing website","listing site","flat bikri","flat sell","property listing","property website","ফ্ল্যাট বিক্রি","লিস্টিং"]],
     ["membership",{en:"Membership Website with User Login",bl:"Membership Website with User Login",bn:"Membership Website with User Login"},["membership","member login","user login","মেম্বারশিপ"]],
     ["coaching",{en:"Coaching / Education Website",bl:"Coaching / Education Website",bn:"Coaching / Education Website"},["coching","coaching","কোচিং"]],
     ["hotel",{en:"Hotel Booking Website",bl:"Hotel Booking Website",bn:"Hotel Booking Website"},["hotel booking","hotel er website","hotel website","hotel site","room booking","room reserve","room reservation","hotel er jonno","হোটেল বুকিং","হোটেল ওয়েবসাইট","হোটেলের জন্য","হোটেলের ওয়েবসাইট","রুম বুকিং"]],
     ["pharmacy",{en:"E-commerce / Pharmacy Shop",bl:"E-commerce / Pharmacy Shop",bn:"E-commerce / Pharmacy Shop"},["pharmacy","osudh","medicine shop","medicine store","medicine sell","medicine bikri","ফার্মেসি","ওষুধ","ঔষধ"]],
-    ["ngo",{en:"NGO / Charity Website with Donation Feature",bl:"NGO / Charity Website with Donation Feature",bn:"NGO / Charity Website with Donation Feature"},["ngo","donation website","donation site","donation","charity website","charity site","foundation website","এনজিও","ডোনেশন","চ্যারিটি"]],
+    ["ngo",{en:"NGO / Charity Website with Donation Feature",bl:"NGO / Charity Website with Donation Feature",bn:"NGO / Charity Website with Donation Feature"},[" ngo ","donation website","donation site","donation","charity website","charity site","foundation website","এনজিও","ডোনেশন","চ্যারিটি"]],
     ["ecommerce",{en:"E-commerce / Online Shop",bl:"E-commerce / Online Shop",bn:"E-commerce / অনলাইন শপ"},["ecommerce","e-commerce","online shop","woocommerce","dokan","shop banate","shop er website","store banate","product sell","sell korbo","bikri korbo","দোকান","অনলাইন শপ","অনলাইন দোকান"]],
     ["landing",{en:"Landing Page",bl:"Landing Page",bn:"Landing Page"},["landing"]],
     ["portfolio",{en:"Portfolio Website",bl:"Portfolio Website",bn:"Portfolio Website"},["portfolio website","portfolio site","amar portfolio","personal website","nijer website"]],
@@ -1087,7 +1140,7 @@
     if(has(t,["vorti form","admission form","ভর্তি ফর্ম"])) feats.push("Admission form");
     if(has(t,["user login","membership","member login"])) feats.push("Membership / user login");
     if(has(t,["listing","flat bikri","real estate"])) feats.push("Property listing");
-    if(has(t,["lms","online course"])) feats.push("Online course / LMS");
+    if(has(t,[" lms ","online course"])) feats.push("Online course / LMS");
     if(has(t,["serial","appointment"])) feats.push("Appointment / serial booking");
     if(has(t,["room booking","hotel booking","হোটেল বুকিং","রুম বুকিং"])) feats.push("Room booking");
     if(has(t,["donation","ডোনেশন"])) feats.push("Donation");
@@ -2676,8 +2729,19 @@
       if(flowStep(text,lang)) return;
     }
 
-    var qaAns=qaBankAnswer(text,lang);
+    if(trimmed==="/admin" || trimmed==="admin panel"){ openAdminPanel(); return; }
+    var intent=detectIntent(text,lang);
+    ctx.intent=intent.intent;
+    var qaAns=customKbAnswer(text,lang)||qaBankAnswer(text,lang);
     if(qaAns){ sayTopic("general",qaAns,lang); return; }
+    var codeAns=codingAnswer(text,lang);
+    if(codeAns){ sayTopic("coding",codeAns,lang); return; }
+    if(intent.ambiguous && !ctx.topic){
+      sayTopic("clarify", lang==="en" ? "Could you tell me a little more — what exactly do you mean? 🙂"
+        : lang==="bl" ? "Ektu bistarito bolben ki — thik ki bujhate chaichen? 🙂"
+        : "একটু বিস্তারিত বলবেন কি — ঠিক কী বোঝাতে চাইছেন? 🙂", lang);
+      return;
+    }
 
     // cancel phrases outside a flow: stop politely, knock anytime
     if(has(t,["na thak","pore janabo","bad dao","না থাক","পরে জানাব","বাদ দাও"])
@@ -2790,7 +2854,7 @@
       return;
     }
     if(/^(r|ar|tahole|then|and)?\s*(dam|price|khoroch|koto|koto taka|দাম|কত)$/.test(trimmed) || /^(dam|price|khoroch)\s+koto$/.test(trimmed) || trimmed==="দাম কত"){
-      if(ctx.topic || ctx.siteType){ sayTopic("price",priceAnswer(lang),lang); pending="brief"; pendingLang=lang; return; }
+      if(ctx.siteType || ["price","website","services"].indexOf(ctx.topic)>-1){ sayTopic("price",priceAnswer(lang),lang); pending="brief"; pendingLang=lang; return; }
       sayTopic("price", lang==="en" ? "Price of what exactly — a business website, an online shop, or a landing page? Tell me the type and I'll explain how the price is worked out."
         : lang==="bl" ? "Kiser dam jante chan — business website, online shop, naki landing page? Dhoron ta bolun, dam kivabe hisab hoy bujhiye dicchi."
         : "কীসের দাম জানতে চান — business website, অনলাইন শপ, নাকি landing page? ধরনটা বলুন, দাম কীভাবে হিসাব হয় বুঝিয়ে দিচ্ছি।",lang);
@@ -3189,14 +3253,25 @@
       else sayTopic("general",general,lang);
       return;
     }
-    sayTopic("clarify",clarifyingFallback(text,lang),lang);
+    backendOrFallback(text,lang);
   }
 
   function handleUser(text){
     text=(text||"").trim();
     if(!text || busy) return;
+    lastUserText=text;
+    chatHistory.push({role:"user",text:text.slice(0,400)}); if(chatHistory.length>40) chatHistory=chatHistory.slice(-40);
+    if(ctx) ctx.history=chatHistory;
     addUser(text);
-    respond(text);
+    try{ respond(text); }
+    catch(e){
+      logError(e && e.message);
+      busy=false; hideTyping();
+      var l=detectLang(text);
+      botSay(l==="en" ? "Sorry, something went wrong on my side. Please try asking again. 🙏"
+        : l==="bl" ? "Dukkho pelam, amar dike ekta somossa hoyeche. Abar jigges korun to. 🙏"
+        : "দুঃখিত, আমার দিকে একটা সমস্যা হয়েছে। আবার জিজ্ঞেস করুন তো। 🙏", 400);
+    }
   }
 
   /* ---------------- composer ---------------- */
@@ -3246,6 +3321,281 @@
     botSay(tr("welcome",uiLang), 600);
   }
   document.getElementById("clearBtn").addEventListener("click", startChat);
+
+  /* ===== AI improvement module (1 Jan 2027): intent, KB, feedback, admin =====
+     Honest scope: static app, localStorage only. Multi-user DB / real RAG /
+     secure server-side model API need a backend + Gemini API key. */
+  function detectIntent(text,lang){
+    var n=normalizeBanglish(text).trim().replace(/[!?.।,]+$/,"").trim();
+    var vague=["eta","seta","ota","ki","koto","that","it","this","এটা","সেটা","কী","কত"];
+    if(vague.indexOf(n)>-1) return {intent:"ambiguous",ambiguous:true,lang:lang};
+    if(/\b(html|css|javascript|python|code|coding|function|loop|variable|bug|error)\b|কোড|প্রোগ্রাম/.test(n)) return {intent:"coding",lang:lang};
+    if(/dam|price|khoroch|দাম/.test(n)) return {intent:"price",lang:lang};
+    if(/website|site|ওয়েবসাইট/.test(n)) return {intent:"website",lang:lang};
+    if(/caption|likhe|write|লিখে/.test(n)) return {intent:"writing",lang:lang};
+    if(/mane ki|translate|onubad|মানে|অনুবাদ/.test(n)) return {intent:"translation",lang:lang};
+    if(/^[0-9০-৯+\-*/(). %x×]+$/.test(text.trim())) return {intent:"math",lang:lang};
+    if(/^(aro|details|bistarito|আরো|বিস্তারিত)/.test(n)) return {intent:"followup",lang:lang};
+    return {intent:"general",lang:lang};
+  }
+  function customKb(){ return lsGet(LS_KB,[]); }
+  function customKbAnswer(text,lang){
+    var inp=qaNorm(text); if(!inp) return null;
+    var kb=customKb(), best=null, bestScore=0;
+    for(var i=0;i<kb.length;i++){
+      var e=kb[i]; if(!e || e.verified===false) continue;
+      var keys=[qaNorm(e.q)].concat((e.aliases||[]).map(qaNorm));
+      for(var j=0;j<keys.length;j++){
+        var k=keys[j], score=0;
+        if(!k) continue;
+        if(inp===k) score=200+k.length;
+        else if(k.length>=8 && (" "+inp+" ").indexOf(" "+k+" ")>-1) score=150+k.length;
+        else if(inp.length>=8 && (" "+k+" ").indexOf(" "+inp+" ")>-1) score=120+inp.length;
+        if(score>bestScore){ bestScore=score; best=e; }
+      }
+    }
+    if(!best) return null;
+    return (lang==="en" ? (best.a_en||best.a) : lang==="bl" ? (best.a_bl||best.a) : (best.a_bn||best.a)) || null;
+  }
+  function codingAnswer(text,lang){
+    var n=normalizeBanglish(text);
+    function L(bn,en,bl){ return lang==="en"?en:lang==="bl"?bl:bn; }
+    if(/\bfor loop\b/.test(n) && /javascript|js\b/.test(n))
+      return L("JavaScript-এ for loop:<br><code>for (let i = 1; i &lt;= 5; i++) { console.log(i); }</code><br>এটা 1 থেকে 5 পর্যন্ত print করবে।",
+               "A JavaScript for loop:<br><code>for (let i = 1; i &lt;= 5; i++) { console.log(i); }</code><br>This prints 1 to 5.",
+               "JavaScript e for loop:<br><code>for (let i = 1; i &lt;= 5; i++) { console.log(i); }</code><br>Eta 1 theke 5 porjonto print korbe.");
+    if(/\bfunction\b/.test(n) && /javascript|js\b/.test(n))
+      return L("JavaScript function মানে আবার ব্যবহারযোগ্য code block:<br><code>function jog(a, b) { return a + b; }</code><br><code>jog(2, 3)</code> দিলে ফল 5।",
+               "A JavaScript function is a reusable block of code:<br><code>function add(a, b) { return a + b; }</code><br><code>add(2, 3)</code> returns 5.",
+               "JavaScript function mane abar beboharjoggo code block:<br><code>function jog(a, b) { return a + b; }</code><br><code>jog(2, 3)</code> dile fol 5.");
+    if(/python/.test(n) && /(print|loop|function|ki|what|mane)/.test(n))
+      return L("Python-এ print করতে:<br><code>print(\"Hello\")</code><br>Loop: <code>for i in range(5): print(i)</code> — 0 থেকে 4 print হবে। কোন অংশটা শিখতে চান বলুন, ধাপে ধাপে বুঝিয়ে দিচ্ছি।",
+               "In Python, print like this:<br><code>print(\"Hello\")</code><br>Loop: <code>for i in range(5): print(i)</code> prints 0 to 4. Tell me which part you want to learn and I'll go step by step.",
+               "Python e print korte:<br><code>print(\"Hello\")</code><br>Loop: <code>for i in range(5): print(i)</code> — 0 theke 4 print hobe. Kon ongsho shikhte chan bolun, dhape dhape bujhiye dicchi.");
+    if(/(code|কোড)/.test(n) && /(error|bug|kaj kore na|কাজ করে না|ভুল)/.test(n))
+      return L("Code-টা আর error message-টা এখানে paste করুন — কোন line-এ সমস্যা দেখে ধাপে ধাপে ঠিক করার উপায় বলছি। Error না দেখে অনুমান করে বলব না।",
+               "Paste your code and the exact error message here — I'll look at which line is failing and explain the fix step by step. I won't guess without seeing the error.",
+               "Code ta ar error message ta ekhane paste korun — kon line e somossa dekhe dhape dhape thik korar upay bolchi. Error na dekhe onuman kore bolbo na.");
+    return null;
+  }
+
+  /* verification: never present disagreeing/unverified model output as fact */
+  function verifyModelResult(res,lang){
+    if(!res || !res.answer) return null;
+    var v=res.verification||{};
+    if(modelSettings().verification && v.agree===false){
+      var head=lang==="en" ? "The two models disagree on this, so I won't present it as certain:\n"
+        : lang==="bl" ? "Dui model er uttor mile ni, tai nishchit bole bolchi na:\n"
+        : "দুই model-এর উত্তর মেলেনি, তাই নিশ্চিত বলে বলছি না:\n";
+      return head+"ChatGPT: "+escapeHtml(v.chatgpt||"—")+"\nGemini: "+escapeHtml(v.gemini||"—");
+    }
+    return escapeHtml(res.answer).replace(/\n/g,"<br>");
+  }
+  function backendOrFallback(text,lang){
+    var cfg=modelSettings();
+    if(!cfg.backendEndpoint){ sayTopic("clarify",clarifyingFallback(text,lang),lang); return; }
+    busy=true; showTyping();
+    var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+    var timer=setTimeout(function(){ if(ctrl) ctrl.abort(); },20000);
+    fetch(cfg.backendEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},
+      signal:ctrl?ctrl.signal:undefined,
+      body:JSON.stringify({question:text,lang:lang,systemInstruction:SYSTEM_INSTRUCTION,
+        providers:{chatgpt:!!cfg.providers.chatgpt.enabled,gemini:!!cfg.providers.gemini.enabled},
+        primary:cfg.primary,verification:!!cfg.verification,
+        kbContext:customKb().slice(0,50),history:chatHistory.slice(-10)})})
+    .then(function(r){ if(!r.ok) throw new Error("backend "+r.status); return r.json(); })
+    .then(function(res){
+      clearTimeout(timer); hideTyping(); busy=false;
+      var out=verifyModelResult(res,lang);
+      if(out) sayTopic("general",out,lang);
+      else sayTopic("clarify",clarifyingFallback(text,lang),lang);
+    })
+    .catch(function(e){
+      clearTimeout(timer); hideTyping(); busy=false; logError("backend:"+e.message);
+      sayTopic("clarify", lang==="en" ? "Sorry, the AI service couldn't be reached just now. I won't guess — please try again in a bit. 🙏"
+        : lang==="bl" ? "Dukkho pelam, AI service e ekhon pouchano jacche na. Onuman kore bolbo na — ektu pore abar try korun. 🙏"
+        : "দুঃখিত, AI service-এ এখন পৌঁছানো যাচ্ছে না। অনুমান করে বলব না — একটু পরে আবার try করুন। 🙏", lang);
+    });
+  }
+  /* CSV Q&A: columns question,answer,aliases (| separated) */
+  function kbToCsv(kb){
+    function q(v){ return '"'+String(v||"").replace(/"/g,'""')+'"'; }
+    return "question,answer,aliases\n"+kb.map(function(e){
+      return [q(e.q),q(e.a||e.a_bn),(e.aliases||[]).join("|")].join(","); }).join("\n");
+  }
+  function csvToKb(text){
+    var rows=[],row=[],cur="",inQ=false;
+    for(var i=0;i<text.length;i++){ var c=text[i];
+      if(inQ){ if(c==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else inQ=false; } else cur+=c; }
+      else if(c==='"') inQ=true;
+      else if(c===","){ row.push(cur); cur=""; }
+      else if(c==="\n"){ row.push(cur); rows.push(row); row=[]; cur=""; }
+      else if(c!=="\r") cur+=c;
+    }
+    if(cur||row.length){ row.push(cur); rows.push(row); }
+    return rows.slice(1).filter(function(r){return r[0]&&r[1];}).map(function(r){
+      return {id:Date.now()+Math.random(),q:r[0].trim(),a:r[1].trim(),a_bn:r[1].trim(),a_en:r[1].trim(),a_bl:r[1].trim(),
+        aliases:(r[2]||"").split("|").map(function(x){return x.trim();}).filter(Boolean),verified:true}; });
+  }
+  /* feedback: thumbs + correction (pending approval, never auto-knowledge) */
+  messagesEl.addEventListener("click", function(e){
+    var btn=e.target.closest ? e.target.closest("[data-fb]") : null;
+    if(!btn) return;
+    var row=btn.closest(".fb-row"); if(!row || row.getAttribute("data-done")) return;
+    var vote=btn.getAttribute("data-fb"), q=row.getAttribute("data-q")||"", a=row.getAttribute("data-a")||"";
+    var fb=lsGet(LS_FB,[]); fb.push({at:new Date().toISOString(),vote:vote,question:q,answer:a}); lsSet(LS_FB,fb.slice(-200));
+    btn.classList.add("on"); row.setAttribute("data-done","1");
+    if(vote==="down"){
+      var corr=window.prompt("সঠিক উত্তরটা লিখুন (admin approve করলে তবেই Bonkiq শিখবে) / Write the correct answer:");
+      if(corr && corr.trim()){
+        var c=lsGet(LS_CORR,[]); c.push({id:Date.now(),at:new Date().toISOString(),question:q,wrongAnswer:a,correction:corr.trim(),status:"pending"});
+        lsSet(LS_CORR,c.slice(-200));
+        botSay("ধন্যবাদ! 🙏 সংশোধনটা admin approval-এর জন্য জমা হয়েছে — approve হলেই Bonkiq ওটা শিখবে।",500);
+      }
+    }
+  });
+  /* admin training panel: Ctrl+Shift+A or type /admin. Local device only. */
+  function adminPinOk(){
+    var pin=lsGet(LS_PIN,null);
+    if(!pin){
+      var set=window.prompt("Admin PIN সেট করুন (এই device-এর জন্য):");
+      if(!set) return false;
+      lsSet(LS_PIN,btoa(set)); return true;
+    }
+    var ask=window.prompt("Admin PIN:");
+    return ask && btoa(ask)===pin;
+  }
+  function openAdminPanel(){
+    if(!adminPinOk()) return;
+    var old=document.querySelector(".admin-overlay"); if(old) old.remove();
+    var ov=document.createElement("div"); ov.className="admin-overlay";
+    ov.innerHTML='<div class="admin-panel"><h2>Bonkiq Training Dashboard</h2>'
+      +'<div class="admin-note">Local admin only (this device/browser). Knowledge here is retrieved before built-in answers. Corrections need approval below.</div>'
+      +'<h3>Add / Edit Training Data</h3>'
+      +'<input id="admId" type="hidden"><input id="admQ" placeholder="Question (যেকোনো ভাষা)">'
+      +'<textarea id="admA" rows="3" placeholder="Answer (verified)"></textarea>'
+      +'<input id="admAlias" placeholder="Aliases, comma separated (optional)">'
+      +'<button id="admSave" type="button">Save Q&amp;A</button><button id="admClear" type="button">Clear form</button>'
+      +'<h3>Test AI Response</h3><input id="admTestQ" placeholder="Test question"><button id="admTest" type="button">Test</button><div id="admTestOut" class="admin-item"></div>'
+      +'<h3>Knowledge Base</h3><div id="admKb"></div>'
+      +'<h3>Pending Corrections (approve = learn)</h3><div id="admCorr"></div>'
+      +'<h3>Feedback History</h3><div id="admFb"></div>'
+      +'<h3>Model Settings (ChatGPT + Gemini, backend only — no keys here)</h3>'
+      +'<label><input type="checkbox" id="admChatgpt" style="width:auto"> ChatGPT (OpenAI) enabled</label><br>'
+      +'<label><input type="checkbox" id="admGemini" style="width:auto"> Gemini enabled</label><br>'
+      +'<label><input type="checkbox" id="admVerify" style="width:auto"> Dual-model verification</label>'
+      +'<select id="admPrimary"><option value="gemini">Primary: Gemini</option><option value="chatgpt">Primary: ChatGPT</option></select>'
+      +'<input id="admEndpoint" placeholder="Secure backend endpoint URL (https://.../api/bonkiq) — empty = local KB only">'
+      +'<button id="admModelSave" type="button">Save model settings</button>'
+      +'<div class="admin-note">API keys live only on the backend. Gemini key: connected in secure vault. OpenAI key: not yet added.</div>'
+      +'<h3>Import / Export</h3><button id="admExport" type="button">Export JSON</button><button id="admExportCsv" type="button">Export CSV</button>'
+      +'<input id="admImportCsv" type="file" accept=".csv,text/csv">'
+      +'<input id="admImport" type="file" accept="application/json">'
+      +'<div><button id="admClose" type="button">Close</button></div></div>';
+    document.body.appendChild(ov);
+    function esc(s){ return escapeHtml(String(s||"")); }
+    function render(){
+      var kb=customKb();
+      ov.querySelector("#admKb").innerHTML = kb.length ? kb.map(function(e,i){
+        return '<div class="admin-item"><b>'+esc(e.q)+'</b><br>'+esc(e.a||e.a_bn||"")+'<br>'
+          +'<button type="button" data-edit="'+i+'">Edit</button><button type="button" data-del="'+i+'">Delete</button></div>';
+      }).join("") : '<div class="admin-note">No custom Q&amp;A yet. Built-in QA_BANK: '+QA_BANK.length+' entries.</div>';
+      var corr=lsGet(LS_CORR,[]).filter(function(c){return c.status==="pending";});
+      ov.querySelector("#admCorr").innerHTML = corr.length ? corr.map(function(c){
+        return '<div class="admin-item"><b>'+esc(c.question)+'</b><br>Correction: '+esc(c.correction)+'<br>'
+          +'<button type="button" data-approve="'+c.id+'">Approve &amp; learn</button><button type="button" data-reject="'+c.id+'">Reject</button></div>';
+      }).join("") : '<div class="admin-note">No pending corrections.</div>';
+      var fb=lsGet(LS_FB,[]).slice(-20).reverse();
+      ov.querySelector("#admFb").innerHTML = fb.length ? fb.map(function(f){
+        return '<div class="admin-item">'+(f.vote==="up"?"👍":"👎")+" "+esc(f.question)+"<br>"+esc(f.answer)+"</div>";
+      }).join("") : '<div class="admin-note">No feedback yet.</div>';
+    }
+    render();
+    (function(){ var cfg=modelSettings();
+      ov.querySelector("#admChatgpt").checked=!!cfg.providers.chatgpt.enabled;
+      ov.querySelector("#admGemini").checked=!!cfg.providers.gemini.enabled;
+      ov.querySelector("#admVerify").checked=!!cfg.verification;
+      ov.querySelector("#admPrimary").value=cfg.primary||"gemini";
+      ov.querySelector("#admEndpoint").value=cfg.backendEndpoint||"";
+    })();
+    ov.querySelector("#admModelSave").onclick=function(){
+      var ep=ov.querySelector("#admEndpoint").value.trim();
+      if(ep && !/^https:\/\//.test(ep)){ alert("Backend endpoint must be https://"); return; }
+      lsSet(LS_MODEL,{providers:{chatgpt:{enabled:ov.querySelector("#admChatgpt").checked},
+        gemini:{enabled:ov.querySelector("#admGemini").checked}},
+        verification:ov.querySelector("#admVerify").checked,
+        primary:ov.querySelector("#admPrimary").value,backendEndpoint:ep});
+      alert("Model settings saved");
+    };
+    ov.querySelector("#admExportCsv").onclick=function(){
+      var a=document.createElement("a");
+      a.href=URL.createObjectURL(new Blob([kbToCsv(customKb())],{type:"text/csv"}));
+      a.download="bonkiq-training-export.csv"; a.click();
+    };
+    ov.querySelector("#admImportCsv").onchange=function(ev){
+      var f=ev.target.files[0]; if(!f) return;
+      var r=new FileReader();
+      r.onload=function(){ try{ var kb=csvToKb(r.result);
+        lsSet(LS_KB,customKb().concat(kb)); render(); alert(kb.length+" Q&A imported from CSV");
+      }catch(err){ alert("CSV import failed"); logError("csv:"+err.message); } };
+      r.readAsText(f);
+    };
+    ov.querySelector("#admClose").onclick=function(){ ov.remove(); };
+    ov.querySelector("#admClear").onclick=function(){ ["#admId","#admQ","#admA","#admAlias"].forEach(function(s){ov.querySelector(s).value="";}); };
+    ov.querySelector("#admSave").onclick=function(){
+      var q=ov.querySelector("#admQ").value.trim(), a=ov.querySelector("#admA").value.trim();
+      if(!q||!a){ alert("Question + Answer দুটোই লাগবে"); return; }
+      var kb=customKb(), id=ov.querySelector("#admId").value;
+      var entry={id:id?Number(id):Date.now(),q:q,a:a,a_bn:a,a_en:a,a_bl:a,
+        aliases:ov.querySelector("#admAlias").value.split(",").map(function(x){return x.trim();}).filter(Boolean),verified:true};
+      if(id){ kb=kb.map(function(e){ return String(e.id)===String(id)?entry:e; }); } else kb.push(entry);
+      lsSet(LS_KB,kb); ov.querySelector("#admClear").click(); render();
+    };
+    ov.querySelector("#admTest").onclick=function(){
+      var q=ov.querySelector("#admTestQ").value.trim(); if(!q) return;
+      var l=detectLang(q);
+      var ans=customKbAnswer(q,l)||qaBankAnswer(q,l)||codingAnswer(q,l);
+      ov.querySelector("#admTestOut").textContent = ans ? ans.replace(/<[^>]+>/g," ") : "(no verified KB answer — Bonkiq will clarify / say it doesn't know, not invent)";
+    };
+    ov.querySelector("#admExport").onclick=function(){
+      var data={kb:customKb(),feedback:lsGet(LS_FB,[]),corrections:lsGet(LS_CORR,[])};
+      var a=document.createElement("a");
+      a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+      a.download="bonkiq-training-export.json"; a.click();
+    };
+    ov.querySelector("#admImport").onchange=function(ev){
+      var f=ev.target.files[0]; if(!f) return;
+      var r=new FileReader();
+      r.onload=function(){ try{
+        var d=JSON.parse(r.result);
+        var kb=Array.isArray(d)?d:(d.kb||[]);
+        kb=kb.filter(function(e){return e&&e.q&&(e.a||e.a_bn);}).map(function(e){
+          return {id:e.id||Date.now()+Math.random(),q:e.q,a:e.a||e.a_bn,a_bn:e.a_bn||e.a,a_en:e.a_en||e.a,a_bl:e.a_bl||e.a,aliases:e.aliases||[],verified:true};});
+        lsSet(LS_KB,customKb().concat(kb)); render(); alert(kb.length+" Q&A imported");
+      }catch(err){ alert("Import failed: invalid JSON"); logError("import:"+err.message); } };
+      r.readAsText(f);
+    };
+    ov.addEventListener("click",function(e){
+      var ed=e.target.getAttribute&&e.target.getAttribute("data-edit");
+      var del=e.target.getAttribute&&e.target.getAttribute("data-del");
+      var ap=e.target.getAttribute&&e.target.getAttribute("data-approve");
+      var rj=e.target.getAttribute&&e.target.getAttribute("data-reject");
+      if(ed!==null&&ed!==undefined){ var kb=customKb(),en=kb[Number(ed)]; if(en){
+        ov.querySelector("#admId").value=en.id; ov.querySelector("#admQ").value=en.q;
+        ov.querySelector("#admA").value=en.a||en.a_bn||""; ov.querySelector("#admAlias").value=(en.aliases||[]).join(", "); } }
+      if(del!==null&&del!==undefined){ var kb2=customKb(); kb2.splice(Number(del),1); lsSet(LS_KB,kb2); render(); }
+      if(ap||rj){ var cs=lsGet(LS_CORR,[]);
+        cs=cs.map(function(c){ if(String(c.id)===String(ap||rj)){ c.status=ap?"approved":"rejected";
+          if(ap){ var kb3=customKb(); kb3.push({id:Date.now(),q:c.question,a:c.correction,a_bn:c.correction,a_en:c.correction,a_bl:c.correction,aliases:[],verified:true}); lsSet(LS_KB,kb3); } }
+          return c; });
+        lsSet(LS_CORR,cs); render(); }
+    });
+  }
+  document.addEventListener("keydown",function(e){
+    if(e.ctrlKey&&e.shiftKey&&(e.key==="A"||e.key==="a")){ e.preventDefault(); openAdminPanel(); }
+  });
+  window.BonkiqAI={systemInstruction:SYSTEM_INSTRUCTION,modelConfig:MODEL_CONFIG,modelSettings:modelSettings,detectIntent:detectIntent,customKbAnswer:customKbAnswer,verifyModelResult:verifyModelResult,kbToCsv:kbToCsv,csvToKb:csvToKb,openAdminPanel:openAdminPanel};
+
 
   applyUiLang();
   startChat();
