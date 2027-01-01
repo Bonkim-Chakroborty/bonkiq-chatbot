@@ -347,7 +347,6 @@
     <div>
       <div class="mark" role="img" aria-label="Bonkiq chatbot by Bonkim Chakroborty">B</div>
       <h1>Bonkiq<span>.</span><span class="sr-only"> Chatbot by Bonkim Chakroborty — Bonkim Chakrobarty, Front-End Web Developer &amp; WordPress Expert, Bangladesh</span></h1>
-      <p>Ask anything — general questions, calculations, translations, writing help, or website services. Instant answers.</p>
       <div class="who">
         <strong>Bonkim Chakroborty</strong>
         Front-End Web Developer | WordPress Expert · Bangladesh
@@ -423,7 +422,7 @@
     },
     thanks:{
       bn:"আপনাকেও ধন্যবাদ! 🙏 আর কিছু জানতে চাইলে নির্দ্বিধায় জিজ্ঞেস করুন।",
-      en:"You're most welcome! 🙏 Feel free to ask anything else.",
+      en:"You're most welcome! 🙏 Happy to help again anytime.",
       bl:"Apnakeo dhonnobad! 🙏 Aro kichu jante chaile jigges korun."
     },
     bye:{
@@ -859,7 +858,8 @@
   function flowStep(text, lang){
     var t=text.toLowerCase();
     var ntCancel=" "+normalizeBanglish(text).trim()+" ";
-    if(has(ntCancel,["na thak","pore janabo","ekhon na","cancel","bad dao","batil","না থাক","পরে জানাব","এখন না","বাদ দাও","বাতিল"])
+    if(/^(na|no|না|নাহ)$/.test(normalizeBanglish(text).trim().replace(/[!?.।,]+$/,"").trim())
+       || has(ntCancel,["na thak","pore janabo","ekhon na","cancel","bad dao","batil","না থাক","পরে জানাব","এখন না","বাদ দাও","বাতিল"])
        || /^(বাতিল|cancel|batil|বাদ|stop)/.test(t)){
       flow=null; pending=null; botSay(tr("cancelled",lang)); return true;
     }
@@ -1104,31 +1104,35 @@
     if(!ctx.name) return "";
     return lang==="en" ? ctx.name+", " : ctx.name+", ";
   }
-  function greetingReply(lang){
+  function greetingReply(lang, isSalam){
+    if(isSalam){ ctx.greeted=true; var whoS=ctx.name ? " "+ctx.name : "";
+      return lang==="en" ? "Wa alaikum assalam"+whoS+"! 😊 How can I help you today?"
+           : lang==="bl" ? "Walaikum assalam"+whoS+"! 😊 Kemon achen? Bolun, kivabe sahajjo korte pari?"
+           : "ওয়ালাইকুম আসসালাম"+whoS+"! 😊 কেমন আছেন? বলুন, কীভাবে সাহায্য করতে পারি?"; }
     var again=ctx.greeted; ctx.greeted=true;
     var who=ctx.name ? " "+ctx.name : "";
     if(lang==="en") return pickRotate(again
       ? ["Hello again"+who+"! 😊 What would you like to know next?",
          "Hi again"+who+"! Tell me what you need, I'll sort it out."]
-      : ["Hello"+who+"! Great to see you. 😊\nI'm Bonkiq. Ask me anything — general questions, calculations, translations, whatever you need.",
+      : ["Hello"+who+"! Great to see you. 😊\nI'm Bonkiq. How can I help you today?",
          "Hi"+who+"! 😊 Bonkiq here. General question, calculation, translation — whatever you need, just type it.",
          "Hello"+who+"! How can I help today? Tell me what you'd like to know."]);
     if(lang==="bl") return pickRotate(again
       ? ["Abar hello"+who+"! 😊 Ebar ki jante chan bolun?",
          "Hi abar"+who+"! Bolun ki lagbe, guchiye dicchi."]
-      : ["Hello! Kemon achen"+who+"? 😊\nAmi Bonkiq. Ja iccha jigges korun — sadharon proshno, hisab, onubad, ja lagbe.",
+      : ["Hello! Kemon achen"+who+"? 😊\nAmi Bonkiq. Bolun, kivabe sahajjo korte pari?",
          "Hi"+who+"! 😊 Bonkiq bolchi. Sadharon proshno, hisab, onubad — ja lagbe likhun.",
          "Hello"+who+"! Aj kivabe sahajjo korte pari? Ki jante chan bolun."]);
     return pickRotate(again
       ? ["আবার হ্যালো"+who+"! 😊 এবার কী জানতে চান বলুন?",
          "হাই আবার"+who+"! বলুন কী লাগবে, গুছিয়ে দিচ্ছি।"]
-      : ["ওয়ালাইকুম আসসালাম! কেমন আছেন"+who+"? 😊\nআমি Bonkiq। যা ইচ্ছা জিজ্ঞেস করুন — সাধারণ প্রশ্ন, হিসাব, অনুবাদ, যা লাগবে।",
+      : ["হ্যালো"+who+"! কেমন আছেন? 😊\nআমি Bonkiq। বলুন, কীভাবে সাহায্য করতে পারি?",
          "হাই"+who+"! 😊 Bonkiq বলছি। সাধারণ প্রশ্ন, হিসাব, অনুবাদ — যা লাগবে লিখুন।"]);
   }
   function thanksReply(lang){
     if(lang==="en") return pickRotate(["You're most welcome! 🙏 Anything else on your mind?",
       "Thank you, anytime! 😊 Bonkiq is right here whenever you need anything.",
-      "Thank you — glad I could help! Ask me anything else whenever you like."]);
+      "Thank you — glad I could help! I'm here whenever you need me."]);
     if(lang==="bl") return pickRotate(["Apnakeo dhonnobad! 🙏 Aro kichu jante chaile jigges korun.",
       "Dhonnobad, jekono somoy! 😊 Dorkar hole Bonkiq ekhanei ache.",
       "Dhonnobad — sahajjo korte pere valo laglo! Aro proshno thakle bolun."]);
@@ -1480,6 +1484,9 @@
     seo:{en:"Good SEO starts with: fast site, clear page titles, useful content people search for, and Google Business Profile for local customers. Results build over weeks, not days.",
            bl:"Valo SEO shuru hoy: fast site, clear page title, manush ja khuje emon upokari content, ar local customer er jonno Google Business Profile diye. Fol aste koyek soptaho lage, koyek din na.",
            bn:"ভালো SEO শুরু হয়: fast সাইট, clear page title, মানুষ যা খোঁজে এমন উপকারী content, আর local customer-এর জন্য Google Business Profile দিয়ে। ফল আসতে কয়েক সপ্তাহ লাগে, কয়েক দিন না।"},
+    definition:{en:"A simple example: HTML is the frame of a house, CSS is the paint and furniture, JavaScript is the switches and doors that actually work. A good website needs all three working together.",
+           bl:"Sohoj udahoron: HTML holo barir kathamo, CSS rong ar asbab, JavaScript switch ar dorja — ja sotti kaj kore. Valo website e tintai eksathe lage.",
+           bn:"সহজ উদাহরণ: HTML হলো বাড়ির কাঠামো, CSS রঙ আর আসবাব, JavaScript switch আর দরজা — যা সত্যি কাজ করে। ভালো ওয়েবসাইটে তিনটাই একসঙ্গে লাগে।"},
     hosting:{en:"For a small business site, shared hosting is usually enough to start. As visitors grow, you can upgrade. Always keep domain and hosting login details with yourself.",
            bl:"Choto business site er jonno shared hosting diyei shuru kora jay. Visitor barle upgrade korben. Domain ar hosting er login sobsomoy nijer kache rakhun.",
            bn:"ছোট business সাইটের জন্য shared hosting দিয়েই শুরু করা যায়। Visitor বাড়লে upgrade করবেন। Domain আর hosting-এর login সবসময় নিজের কাছে রাখুন।"}
@@ -1520,7 +1527,13 @@
     ["please wait","Opekkha korun","অপেক্ষা করুন"],["see you later","Pore dekha hobe","পরে দেখা হবে"],
     ["what is your name","Tomar nam ki?","তোমার নাম কী?"],["my name is","Amar nam holo","আমার নাম হলো"],
     ["where are you from","Tumi kotha theke eshecho?","তুমি কোথা থেকে এসেছো?"],
-    ["i want a website","Ami website chai","আমি ওয়েবসাইট চাই"]
+    ["i want a website","Ami website chai","আমি ওয়েবসাইট চাই"],
+    ["thank you very much","Onek dhonnobad","অনেক ধন্যবাদ"],
+    ["আমি ভালো আছি","I am fine","আমি ভালো আছি"],["ভালো আছি","I am fine","ভালো আছি"],
+    ["কেমন আছেন","How are you?","কেমন আছেন?"],["কেমন আছো","How are you?","কেমন আছো?"],
+    ["ধন্যবাদ","Thank you","ধন্যবাদ"],["শুভ সকাল","Good morning","শুভ সকাল"],
+    ["শুভ রাত্রি","Good night","শুভ রাত্রি"],["আমি ওয়েবসাইট চাই","I want a website","আমি ওয়েবসাইট চাই"],
+    ["দাম কত","How much is the price?","দাম কত?"],["আসসালামু আলাইকুম","Peace be upon you","আসসালামু আলাইকুম"]
   ];
 
   var WORD_DICT={
@@ -1670,7 +1683,7 @@
         : pickRotate(["সত্যি বলতে, এটা আমি এখনো ঠিক জানি না 🙏 অনুমান করে বলব না — Google-এ সঠিক উত্তরটা দেখুন:",
                       "এটা নিয়ে আমি নিশ্চিত না 🙏 ভুল অনুমানের চেয়ে আসল জায়গায় দেখা ভালো:"]))
         + googleBtn(text,lang)
-        + (lang==="en" ? "\n\nOr ask me anything else you'd like to know."
+        + (lang==="en" ? "\n\nOr tell me what else you'd like to know."
            : lang==="bl" ? "\n\nBa onno kichu jante chaile jigges korun."
            : "\n\nবা অন্য কিছু জানতে চাইলে জিজ্ঞেস করুন।");
     }
@@ -1764,6 +1777,17 @@
             : lang==="bl" ? base+" er "+pct+"% = <strong>"+fmtNum(ans)+"</strong>"
             : base+"-এর "+pct+"% = <strong>"+fmtNum(ans)+"</strong>");
     }
+    var sqrtM=t.match(/(\d+(?:\.\d+)?)\s*(?:er\s*)?(?:borgomul|বর্গমূল|square root)/) || t.match(/(?:borgomul|বর্গমূল|square root of|sqrt)\s*(\d+(?:\.\d+)?)/);
+    if(sqrtM){ var sv=parseFloat(sqrtM[1]);
+      return lang==="en" ? "Square root of "+sv+" = <strong>"+fmtNum(Math.sqrt(sv))+"</strong>"
+           : lang==="bl" ? sv+" er borgomul = <strong>"+fmtNum(Math.sqrt(sv))+"</strong>"
+           : sv+"-এর বর্গমূল = <strong>"+fmtNum(Math.sqrt(sv))+"</strong>"; }
+    var wordM=t.match(/(\d+(?:\.\d+)?)\s*(?:ke|কে)?\s*(\d+(?:\.\d+)?)\s*(?:diye|দিয়ে)\s*(vag|ভাগ|gun|গুণ)/)
+           || t.match(/(\d+(?:\.\d+)?)\s*(?:er sathe|এর সাথে|er shathe)\s*(\d+(?:\.\d+)?)\s*(jog|যোগ|biyog|বিয়োগ|gun|গুণ)/);
+    if(wordM){ var wa=parseFloat(wordM[1]), wb=parseFloat(wordM[2]), wop=wordM[3];
+      var wv=(wop==="vag"||wop==="ভাগ")?wa/wb:(wop==="jog"||wop==="যোগ")?wa+wb:(wop==="biyog"||wop==="বিয়োগ")?wa-wb:wa*wb;
+      var wSym=(wop==="vag"||wop==="ভাগ")?"÷":(wop==="jog"||wop==="যোগ")?"+":(wop==="biyog"||wop==="বিয়োগ")?"−":"×";
+      return wa+" "+wSym+" "+wb+" = <strong>"+fmtNum(wv)+"</strong>"; }
     var exprMatch=t.match(/[\d][\d\s\.\+\-\*\/\%\(\)]*[\d\)]/);
     if(exprMatch && /[\+\-\*\/\%]/.test(exprMatch[0])){
       var expr=exprMatch[0].trim();
@@ -1777,7 +1801,7 @@
   }
   function tryConversion(text, lang){
     var t=bnDigits(text.toLowerCase());
-    var m=t.match(/(\d+(?:\.\d+)?)\s*(km|কিলোমিটার|mile|মাইল|kg|কেজি|pound|lb|পাউন্ড|celsius|সেলসিয়াস|fahrenheit|ফারেনহাইট|°c|°f|meter|মিটার|feet|foot|ফুট|inch|ইঞ্চি|liter|লিটার|gram|গ্রাম)/);
+    var m=t.match(/(\d+(?:\.\d+)?)\s*(?:degree|ডিগ্রি)?\s*(km|কিলোমিটার|mile|মাইল|kg|কেজি|pound|lb|পাউন্ড|celsius|সেলসিয়াস|fahrenheit|ফারেনহাইট|°c|°f|meter|মিটার|feet|foot|ফুট|inch|ইঞ্চি|liter|লিটার|gram|গ্রাম)/);
     if(!m) return null;
     var n=parseFloat(m[1]), u=m[2], out=null;
     if(u==="km"||u==="কিলোমিটার") out=n+" km = <strong>"+fmtNum(n*0.621371)+" mile</strong>";
@@ -1956,7 +1980,19 @@
     [["পড়াশোনা","study tips","মনোযোগ","পরীক্ষার প্রস্তুতি","study help","porashona"],
      "পড়াশোনায় ভালো করার কিছু সহজ উপায়:\n<ul><li>প্রতিদিন নির্দিষ্ট সময়ে পড়ুন, অল্প হলেও নিয়মিত</li><li>পড়ার পর নিজের ভাষায় লিখে ফেলুন</li><li>মোবাইল দূরে রেখে ২৫ মিনিট পড়ুন, ৫ মিনিট বিরতি নিন</li><li>কঠিন বিষয়টা সকালে পড়ুন, মন তখন সতেজ থাকে</li></ul>\nকোন বিষয়ে সাহায্য লাগবে বলুন, চেষ্টা করছি বুঝিয়ে দিতে। 📚",
      "Simple study tips that work:\n<ul><li>Study at a fixed time daily — small but regular</li><li>After reading, write it in your own words</li><li>25 minutes focused, 5 minutes break, phone away</li><li>Tackle the hardest subject in the morning</li></ul>\nTell me the topic and I'll try to explain it. 📚",
-     "Porashonay valo korar kichu sohoj upay:\n<ul><li>Protidin nirdishto somoye porun, olpo holeo niyomito</li><li>Porar por nijer vashay likhe felun</li><li>Mobile dure rekhe 25 minute porun, 5 minute biroti nin</li><li>Kothin bishoy ta sokale porun, mon tokhon sotej thake</li></ul>\nKon bishoye sahajjo lagbe bolun, chesta korchi bujhiye dite. 📚"]
+     "Porashonay valo korar kichu sohoj upay:\n<ul><li>Protidin nirdishto somoye porun, olpo holeo niyomito</li><li>Porar por nijer vashay likhe felun</li><li>Mobile dure rekhe 25 minute porun, 5 minute biroti nin</li><li>Kothin bishoy ta sokale porun, mon tokhon sotej thake</li></ul>\nKon bishoye sahajjo lagbe bolun, chesta korchi bujhiye dite. 📚"],
+    [["সূর্য কোন দিকে","সূর্য ওঠে","sun rise","sun rises","surjo kon dike","surjo othe","পূর্ব দিকে ওঠে"],
+     "সূর্য <strong>পূর্ব দিকে</strong> ওঠে আর পশ্চিম দিকে অস্ত যায়। 🌅",
+     "The Sun rises in the <strong>east</strong> and sets in the west. 🌅",
+     "Surjo <strong>purbo dike</strong> othe ar poschim dike osto jay. 🌅"],
+    [["quantum physics","কোয়ান্টাম পদার্থ","quantum ki","কোয়ান্টাম কী"],
+     "<strong>Quantum physics</strong> হলো খুব ছোট জগতের (পরমাণু ও তার ভেতরের কণা) পদার্থবিজ্ঞান। সেখানে নিয়মগুলো আমাদের চেনা জগতের চেয়ে আলাদা — কণা একই সঙ্গে দুই জায়গায় থাকার মতো আচরণ করতে পারে, আর মাপলেই ফল বদলে যেতে পারে। ⚛️",
+     "<strong>Quantum physics</strong> studies the very small world — atoms and the particles inside them. There the rules differ from everyday life: particles can behave as if in two places at once, and measuring them can change the result. ⚛️",
+     "<strong>Quantum physics</strong> holo khub choto jogoter (poromanu o tar vitorer kona) podarthobiggan. Sekhane niyom gula amader chena jogoter cheye alada — kona eki sathe dui jaygay thakar moto achoron korte pare. ⚛️"],
+    [["einstein","আইনস্টাইন"],
+     "<strong>Albert Einstein</strong> (১৮৭৯–১৯৫৫) ছিলেন জার্মান পদার্থবিজ্ঞানী, আপেক্ষিকতার তত্ত্ব (E = mc²) দিয়ে বিখ্যাত। ১৯২১ সালে তিনি পদার্থবিজ্ঞানে নোবেল পুরস্কার পান।",
+     "<strong>Albert Einstein</strong> (1879–1955) was a German physicist famous for the theory of relativity (E = mc²). He won the Nobel Prize in Physics in 1921.",
+     "<strong>Albert Einstein</strong> (1879–1955) chilen German podarthobiggani, apekkhikotar totto (E = mc²) diye bikhyato. 1921 sale tini Physics e Nobel puraskar pan."]
   ];
 
   // Creator / identity questions — short answer, checked before every
@@ -1996,7 +2032,7 @@
       /^(tmi|tumi|apni|tme) (k|ke|ka)$/.test(n) ||
       /^bonkiq (k|ke)$/.test(n) || n==="bonkiq কে" ||
       /\b(tmr|tomar|tumar|apnar|your) (name|nam)\b/.test(n) ||
-      /(তুমি|আপনি) কে/.test(n) ||
+      /(তুমি|আপনি) কে(\s|$)/.test(n) ||
       /(তোমার|আপনার) নাম/.test(n)
     ) return identity;
 
@@ -2021,7 +2057,7 @@
     var t=" "+normalizeBanglish(text).trim()+" ";
     var trimmed=normalizeBanglish(text).trim().replace(/[!?.।,]+$/,"").trim();
     var asks = has(t,["mane ki","mane ta ki","what is","what does","meaning of","মানে কী","মানে কি","মানে"])
-      || /^(seo|responsive( design)?|wordpress|woocommerce|hosting) ki$/.test(trimmed)
+      || /^(seo|responsive( design)?|wordpress|woocommerce|hosting|html|css|javascript|domain|elementor) ki$/.test(trimmed)
       || /^(এসইও|রেসপন্সিভ( ডিজাইন)?|ওয়ার্ডপ্রেস|উকমার্স|হোস্টিং) কী$/.test(trimmed);
     if(!asks) return null;
     if(/\bseo\b/.test(t) || has(t,["এসইও"])){
@@ -2048,6 +2084,30 @@
         "<strong>WordPress</strong> holo website banano ar porichalona korar ekta popular system (CMS) — code na jeneo lekha, chobi ar page nije update kora jay. Bonkim WordPress + Elementor diye emon site banan, jate pore apni nijei shohoje update korte paren.",
         "<strong>WordPress</strong> হলো ওয়েবসাইট বানানো আর পরিচালনা করার একটা popular system (CMS) — code না জেনেও লেখা, ছবি আর page নিজে আপডেট করা যায়। Bonkim WordPress + Elementor দিয়ে এমন সাইট বানান, যাতে পরে আপনি নিজেই সহজে আপডেট করতে পারেন।");
     }
+    if(/\bhtml\b/.test(t)){
+      return L3(lang,
+        "<strong>HTML</strong> (HyperText Markup Language) is the language that structures a web page — where the headings, text, images and buttons go. Like the bricks and frame of a house; CSS then paints and decorates it. 🧱",
+        "<strong>HTML</strong> (HyperText Markup Language) holo web page er kathamo bananor language — heading, lekha, chobi ar button kothay thakbe seta thik kore. Barir it-kathamor moto; CSS pore rong-saj diye dey. 🧱",
+        "<strong>HTML</strong> (HyperText Markup Language) হলো web page-এর কাঠামো বানানোর language — heading, লেখা, ছবি আর button কোথায় থাকবে সেটা ঠিক করে। বাড়ির ইট-কাঠামোর মতো; CSS পরে রঙ-সাজ দিয়ে দেয়। 🧱");
+    }
+    if(/\bcss\b/.test(t)){
+      return L3(lang,
+        "<strong>CSS</strong> (Cascading Style Sheets) controls how a web page looks — colours, fonts, spacing and layout. HTML builds the structure, CSS makes it beautiful. 🎨",
+        "<strong>CSS</strong> (Cascading Style Sheets) web page dekhte kemon hobe seta thik kore — rong, font, faka jayga ar layout. HTML kathamo banay, CSS seta sundor kore. 🎨",
+        "<strong>CSS</strong> (Cascading Style Sheets) web page দেখতে কেমন হবে সেটা ঠিক করে — রঙ, font, ফাঁকা জায়গা আর layout। HTML কাঠামো বানায়, CSS সেটা সুন্দর করে। 🎨");
+    }
+    if(/\bjavascript\b/.test(t) || has(t,["জাভাস্ক্রিপ্ট"])){
+      return L3(lang,
+        "<strong>JavaScript</strong> is the programming language that makes web pages interactive — buttons that respond, menus that open, calculators, chatbots like me. HTML is the structure, CSS the look, JavaScript the behaviour. ⚙️",
+        "<strong>JavaScript</strong> holo web page ke interactive korar programming language — button chaple kaj, menu khola, calculator, amar moto chatbot. HTML kathamo, CSS saj, JavaScript achoron. ⚙️",
+        "<strong>JavaScript</strong> হলো web page-কে interactive করার programming language — button চাপলে কাজ, menu খোলা, calculator, আমার মতো chatbot। HTML কাঠামো, CSS সাজ, JavaScript আচরণ। ⚙️");
+    }
+    if(has(t,["domain","ডোমেইন"])){
+      return L3(lang,
+        "A <strong>domain</strong> is your website's address on the internet — like bonkim.digital. People type it to reach your site. Hosting is where the site lives; the domain is how they find it. 📍",
+        "<strong>Domain</strong> holo internet e apnar website er thikana — jemon bonkim.digital. Manush eta likhei apnar site e ashe. Hosting holo site rakhar jayga, domain holo khuje paoyar thikana. 📍",
+        "<strong>Domain</strong> হলো ইন্টারনেটে আপনার ওয়েবসাইটের ঠিকানা — যেমন bonkim.digital। মানুষ এটা লিখেই আপনার সাইটে আসে। Hosting হলো সাইট রাখার জায়গা, domain হলো খুঁজে পাওয়ার ঠিকানা। 📍");
+    }
     if(has(t,["hosting","হোস্টিং"])){
       return L3(lang,
         "<strong>Hosting</strong> is the space on the internet (server space) where your website is kept — its files and photos live there, so anyone can open the site anytime. The domain is the address, hosting is the place — two different things, with separate costs.",
@@ -2064,9 +2124,9 @@
     var idAns=identityAnswer(text,lang);
     if(idAns) return idAns;
     if(has(t,["কেমন আছ","how are you","kemon acho","kemon achen","ki khobor","khobor ki"])){
-      return lang==="en" ? "I'm doing great, thank you for asking! 😊 How are you? Ask me anything you'd like to know."
-           : lang==="bl" ? "Ami khub valo achi, dhonnobad! 😊 Apni kemon achen? Ja iccha jigges korun."
-           : "আমি খুব ভালো আছি, ধন্যবাদ! 😊 আপনি কেমন আছেন? যা ইচ্ছা জিজ্ঞেস করুন।";
+      return lang==="en" ? "I'm doing great, thank you for asking! 😊 How are you?"
+           : lang==="bl" ? "Ami khub valo achi, dhonnobad! 😊 Apni kemon achen?"
+           : "আমি খুব ভালো আছি, ধন্যবাদ! 😊 আপনি কেমন আছেন?";
     }
     if(has(t,["মজার কথা","joke","কৌতুক","হাসির","mojar kotha","mojar","moja bolo","hasi","golpo bolo","golpo shunao","funny"])){
       var arr=JOKES[lang]||JOKES.bn; var j=arr[jokeIdx++ % arr.length];
@@ -2077,7 +2137,7 @@
       return mArr[motivIdx++ % mArr.length];
     }
     // date / time
-    if(has(t,["আজ কী বার","আজ কি বার","কী বার","কি বার","আজকের তারিখ","ajker tarikh","aj ki bar","ki bar aj","aj koto tarikh","tarikh koto","aj ki tarikh","today's date","what day","কয়টা বাজে","কটা বাজে","koyta baje","kota baje","সময় কত","somoy koto","ekhon somoy","what time","current time","এখন সময়","তারিখ কত"])){
+    if(has(t,["আজ কী বার","আজ কি বার","কী বার","কি বার","আজকের তারিখ","ajker tarikh","aj ki bar","ajke ki bar","ajke koto tarikh","ajke tarikh koto","ki bar aj","aj koto tarikh","tarikh koto","aj ki tarikh","today's date","what day","কয়টা বাজে","কটা বাজে","koyta baje","kota baje","koto baje","ekhon koto baje","সময় কত","somoy koto","ekhon somoy","what time","current time","এখন সময়","তারিখ কত"])){
       return dhakaNow(lang);
     }
     // age from birth year — only the user's own age/birth year
@@ -2114,11 +2174,12 @@
         || /\b(boyosh|age)\s+(hisab|calculate|ber)\b/.test(t)
         || /\b(hisab|calculate)\b[^?.]{0,30}\b(boyosh|age|jonmo)\b/.test(t));
       if(!ownAge && !bareAge){
+        for(var gg=0;gg<GK.length;gg++){ if(has(t,GK[gg][0])) return lang==="en" ? GK[gg][2] : lang==="bl" ? (GK[gg][3]||GK[gg][1]) : GK[gg][1]; }
         return (lang==="en" ? "Honestly, I don't know that one yet 🙏 I won't guess — here's the exact answer on Google:"
               : lang==="bl" ? "Sotti bolte, eta ami ekhono thik jani na 🙏 Onuman kore bolbo na — Google e sothik uttor ta dekhun:"
               : "সত্যি বলতে, এটা আমি এখনো ঠিক জানি না 🙏 অনুমান করে বলব না — Google-এ সঠিক উত্তরটা দেখুন:")
           + googleBtn(raw,lang)
-          + (lang==="en" ? "\n\nOr ask me anything else you'd like to know."
+          + (lang==="en" ? "\n\nOr tell me what else you'd like to know."
              : lang==="bl" ? "\n\nBa onno kichu jante chaile jigges korun."
              : "\n\nবা অন্য কিছু জানতে চাইলে জিজ্ঞেস করুন।");
       }
@@ -2195,9 +2256,9 @@
       if(has(t,GK[g][0])) return lang==="en" ? GK[g][2] : lang==="bl" ? (GK[g][3]||GK[g][1]) : GK[g][1];
     }
     if(has(t,["train","training","shikhba","shikhte thak","onnoder ai","onno ai bot","chatgpt er moto","gemini er moto"])){
-      return lang==="en" ? "I'm learning every day — Bonkim keeps training me to understand Bangla, Banglish and English better, and to talk naturally like modern AI assistants. 😊 Try me: ask me anything."
-           : lang==="bl" ? "Ami protidin shikhchi — Bonkim amake train korchen jate Bangla, Banglish ar English aro valo bujhi, ar adhunik AI bot der moto savabik vabe kotha bolte pari. 😊 Test kore dekhun: ja iccha jigges korun."
-           : "আমি প্রতিদিন শিখছি — Bonkim আমাকে train করছেন যাতে বাংলা, Banglish আর English আরও ভালো বুঝি, আর আধুনিক AI bot-দের মতো স্বাভাবিকভাবে কথা বলতে পারি। 😊 Test করে দেখুন: যা ইচ্ছা জিজ্ঞেস করুন।";
+      return lang==="en" ? "I'm learning every day — Bonkim keeps training me to understand Bangla, Banglish and English better, and to talk naturally like modern AI assistants. 😊 Try me out."
+           : lang==="bl" ? "Ami protidin shikhchi — Bonkim amake train korchen jate Bangla, Banglish ar English aro valo bujhi, ar adhunik AI bot der moto savabik vabe kotha bolte pari. 😊 Test kore dekhun."
+           : "আমি প্রতিদিন শিখছি — Bonkim আমাকে train করছেন যাতে বাংলা, Banglish আর English আরও ভালো বুঝি, আর আধুনিক AI bot-দের মতো স্বাভাবিকভাবে কথা বলতে পারি। 😊 Test করে দেখুন।";
     }
     // capabilities / help
     if(has(t,["ki paro","ki ki paro","ki korte paro","what can you do","sahajjo koro","help koro","menu","তুমি কী পারো","কী কী পারো","সাহায্য করো"])){
@@ -2374,7 +2435,7 @@
       }
       if(noWords.indexOf(tt)>-1){
         pending=null;
-        botSay(pLang==="en" ? "No problem at all. 😊 Ask me anything else whenever you like."
+        botSay(pLang==="en" ? "No problem at all. 😊 I'm here whenever you need me."
              : pLang==="bl" ? "Thik ache, kono somossa nai. 😊 Onno kichu jante chaile jigges korun."
              : "ঠিক আছে, কোনো সমস্যা নেই। 😊 অন্য কিছু জানতে চাইলে জিজ্ঞেস করুন।");
         return;
@@ -2411,7 +2472,7 @@
     // "SEO mane ki" / "responsive design mane ki" — definitions win over
     // the translation branch below
     var defAns=definitionAnswer(text,lang);
-    if(defAns){ sayTopic("definition",defAns,lang); return; }
+    if(defAns){ var dTopic=/\bseo\b|এসইও/.test(t)?"seo":/wordpress|ওয়ার্ডপ্রেস/.test(t)?"wordpress":/hosting|হোস্টিং/.test(t)?"hosting":"definition"; sayTopic(dTopic,defAns,lang); return; }
 
     // name / budget statements — remember and respond like a person
     // name statements — greet by name; if the same message also asks for
@@ -2451,7 +2512,7 @@
         + (simple || (lang==="en" ? "Tell me which part was unclear, and I'll explain that part again." : lang==="bl" ? "Kon ongsho ta bujhen ni bolun, oi ongsho ta abar bujhiye dicchi." : "কোন অংশটা বোঝেননি বলুন, ওই অংশটা আবার বুঝিয়ে দিচ্ছি।")),lang);
       return;
     }
-    if(/^(r|ar|tahole|then|and)?\s*(dam|price|khoroch|koto|koto taka|দাম|কত)$/.test(trimmed) || trimmed==="দাম কত"){
+    if(/^(r|ar|tahole|then|and)?\s*(dam|price|khoroch|koto|koto taka|দাম|কত)$/.test(trimmed) || /^(dam|price|khoroch)\s+koto$/.test(trimmed) || trimmed==="দাম কত"){
       if(ctx.topic || ctx.siteType){ sayTopic("price",priceAnswer(lang),lang); pending="brief"; pendingLang=lang; return; }
       sayTopic("price", lang==="en" ? "Price of what exactly — a business website, an online shop, or a landing page? Tell me the type and I'll explain how the price is worked out."
         : lang==="bl" ? "Kiser dam jante chan — business website, online shop, naki landing page? Dhoron ta bolun, dam kivabe hisab hoy bujhiye dicchi."
@@ -2485,10 +2546,10 @@
     }
     if(has(t,["সাধারণ প্রশ্ন","general questions","sadharon proshno"])){
       sayTopic("general",lang==="en"
-        ? "Of course! Ask me anything — Bangladesh, the world, science, technology… For example: “What is the capital of Bangladesh?”, “How many planets are there?”, “What is HTML?” 💡"
+        ? "Of course! I can help with Bangladesh, the world, science, technology… For example: “What is the capital of Bangladesh?”, “How many planets are there?”, “What is HTML?” 💡"
         : lang==="bl"
-        ? "Obosshoi! Ja iccha jigges korun — Bangladesh, bishwa, biggan, technology… Jemon: “Bangladesher rajdhani kothay?”, “HTML ki?” 💡"
-        : "অবশ্যই! যা ইচ্ছা জিজ্ঞেস করুন — বাংলাদেশ, বিশ্ব, বিজ্ঞান, প্রযুক্তি… যেমন: “বাংলাদেশের রাজধানী কোথায়?”, “কয়টা গ্রহ আছে?”, “HTML কী?” 💡",lang);
+        ? "Obosshoi! Bangladesh, bishwa, biggan, technology niye sahajjo korte pari… Jemon: “Bangladesher rajdhani kothay?”, “HTML ki?” 💡"
+        : "অবশ্যই! বাংলাদেশ, বিশ্ব, বিজ্ঞান, প্রযুক্তি নিয়ে সাহায্য করতে পারি… যেমন: “বাংলাদেশের রাজধানী কোথায়?”, “কয়টা গ্রহ আছে?”, “HTML কী?” 💡",lang);
       return;
     }
     if(has(t,["হিসাব করো","do a calculation","hisab koro","হিসাব"]) && !has(t,["courier","কুরিয়ার","delivery charge","ডেলিভারি চার্জ"])){
@@ -2830,7 +2891,7 @@
 
     // greetings / thanks / bye (varied, remembers name)
     if(has(t,["আসসালামু","assalamu","hello","হাই"," hi "," hey ","হ্যালো","salam","good morning","good evening","shuvo sokal","শুভ সকাল"])){
-      sayTopic("greeting",greetingReply(lang),lang); return;
+      sayTopic("greeting",greetingReply(lang, has(t,["আসসালামু","assalamu","salam"])),lang); return;
     }
     if(has(t,["ধন্যবাদ","thank","dhonnobad","শুকরিয়া","shukriya","thanks"])){
       sayTopic("thanks",thanksReply(lang),lang); return;
